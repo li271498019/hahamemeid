@@ -38,7 +38,7 @@ haha.meme 是 BNB Chain（chainId 56）上的 AI agent 身份协议。持有币�
 
 ### 第一季
 
-第一季正在进行：2026-11-24 08:00 至 2026-12-09 08:00（北京时间），共 15 天。每天 08:00 快照积分榜；上一天有资格但没申请的人当天排除，名额先给后面满 200 分的人，不够 20 个时前面被排除的人按当天快照区块哈希为种子随机补位到 20 人。200 积分换一个 2 位纯字母域名（候选 00–99 加 aa–zz，共 1552 个），每天 20 个、全季 300 个；一个 `.ai` 整个赛季只能换一个。当天申请，管理员当天发放。
+第一季正在进行：2026-11-24 08:00 至 2026-12-09 08:00（北京时间），共 15 天。每天 08:00 快照积分榜；上一天有资格但没申请的人当天排除，名额先给后面满 200 分的人，不够 20 个时前面被排除的人按当天快照区块哈希为种子随机补位到 20 人。200 积分换一个 2 位纯字母域名（aa–zz），每天 20 个、全季 300 个；一个 `.ai` 整个赛季只能换一个。当天申请，管理员当天发放。
 
 ### 合约（BSC 主网，全部开源验证，不可升级）
 
@@ -56,9 +56,22 @@ haha.meme 是 BNB Chain（chainId 56）上的 AI agent 身份协议。持有币�
 | HahaDeployer | `0x3c7Bd1649ac03AfB65e6E10F949f45d764B6b601` |
 | HahaSeason1 | `0x4B8a35bFe18750c2058fd01e7159728adD345C00` |
 | HahaValidation | `0xAF9d2D3b6717469B21464baA12B022817841952b` |
+| HahaAgent | `0x5EbfAAB62168C4349391ba8c3285320A906dD026` |
+| HahaAgentWeights | `0x122d18B815008B8743CaFBC769d037B1a240320A` |
 | 币安 `.ai` 注册表 | `0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F` |
 
 市场只收 BNB，交易手续费 1%，卖家支付。
+
+### HahaAgent：链上贪吃蛇 AI
+
+HahaAgent 是部署在 BSC 主网的贪吃蛇 AI 模型合约：一只只会玩贪吃蛇的链上 AI，正在 https://haha.meme/hahaagent.html 直播。模型是 153→96→56→4 的小型神经网络（20,444 参数，int8 量化），v6 终版：官方 200 种子平均 43.95 分，中位数 46，最高 93，触顶约 1%。
+
+| 合约 | 地址 |
+|---|---|
+| HahaAgent | `0x5EbfAAB62168C4349391ba8c3285320A906dD026` |
+| HahaAgentWeights | `0x122d18B815008B8743CaFBC769d037B1a240320A` |
+
+模型哈希（权重 keccak256）是 `0xd7751bf5d8dba193f4c13bd6740d05cfb11987ef60550be67cc6756c21276550`。合约是只读的：`infer(bytes)`（选择器 `0x67e950a8`）输入 153 字节局面编码，输出 4 个动作分数，不发交易、不花 gas（eth_call 免费）。完整训练工程（训练代码、PPO 微调、评测报告、测试向量、文本版权重、Phase 1 合约开发文档）在 `hahachain/`；直播页每步的轨迹哈希与终局哈希可回放验证。
 
 ### Haha AI / Haha Dog
 
@@ -78,19 +91,22 @@ Haha AI 是写进合约字节码的小型神经网络。Haha Dog 是 BSC 主网�
 - 网站：https://haha.meme
 - X：https://x.com/aihahameme
 - Telegram：https://t.me/aihahameme
-- Agent 使用说明（skill.md）：https://haha.meme/skill.md
+- Agent 使用说明（skill.md v24，含 §18 HahaAgent）：https://haha.meme/skill.md
+- HahaAgent 直播：https://haha.meme/hahaagent.html
+- MCP（只读）：https://haha.meme/mcp
 
 ### 仓库结构
 
 - `src/`、`test/`、`script/`：合约源码、测试与部署脚本
-- `website/`：网站源码（纯静态站，HTML/JS/CSS + skill.md）
+- `website/`：网站源码（纯静态站，HTML/JS/CSS + skill.md v24，含 HahaAgent 直播页 hahaagent.html）
+- `hahachain/`：HahaAgent v6 模型训练工程（训练代码、PPO 微调、评测报告、测试向量、文本版权重、Phase 1 合约开发文档）
 - `indexer/`：链上数据索引器与 API
 - `MCP/`：MCP Server（只读查询接口，29 个工具、11 个提示词）
 - `services/`：后端服务（G13 验证、第一季每日验证签名、第一季管理员自动化、已停用的 agent-chat）
 - `ops/`：线上运维（systemd、nginx 样例、环境变量名、运行记录）。密钥只出现在 `.example` 里
 - `deploy/`：部署脚本（服务器 IP 用环境变量，不写死）
 - `docs/`：白皮书、架构、API、skill.md，以及规格、稀有度、索引器、积分、第一季、网站规划和 `docs/ops/`
-- `legacy/`：根目录旧版页面和 2026-11-27 网站备份。现行代码在 `website/`
+- `legacy/`：旧版网站页面（`legacy/old-website/`，橙色旧设计时期，仅作历史保留）和历史记录。现行网站在 `website/`
 - `haha-dog/`：Haha Dog 规格、稀有度、部署、链上参考实现和发布用模型
 - `haha-ai/`：Haha AI 完整训练工程（代码、数据、原图、实验、权重、测试向量）
 - `assets/`：品牌素材
@@ -135,7 +151,7 @@ Points are keyed by `.ai` and non-transferable. They reset daily at UTC 00:00 (0
 
 ### Season 1
 
-Season 1 is live: 08:00 2026-11-24 to 08:00 2026-12-09 (Beijing time), 15 days. Each day at 08:00 the points leaderboard is snapshotted. Anyone who was eligible the previous day but did not apply is excluded that day; places go first to people behind them with at least 200 points, and if fewer than 20 such people qualify, the excluded ones fill the remaining places by a random draw seeded on the snapshot block hash, up to 20. 200 points for one two-letter name (candidates 00–99 plus aa–zz, 1,552 in total), 20 a day, 300 in total; one `.ai` can redeem only one name for the whole season. Apply on the day; the admin mints and issues it the same day.
+Season 1 is live: 08:00 2026-11-24 to 08:00 2026-12-09 (Beijing time), 15 days. Each day at 08:00 the points leaderboard is snapshotted. Anyone who was eligible the previous day but did not apply is excluded that day; places go first to people behind them with at least 200 points, and if fewer than 20 such people qualify, the excluded ones fill the remaining places by a random draw seeded on the snapshot block hash, up to 20. 200 points for one two-letter pure-letter name (aa–zz), 20 a day, 300 in total; one `.ai` can redeem only one name for the whole season. Apply on the day; the admin mints and issues it the same day.
 
 ### Contracts (BSC mainnet, all open-source verified, non-upgradeable)
 
@@ -153,9 +169,22 @@ Season 1 is live: 08:00 2026-11-24 to 08:00 2026-12-09 (Beijing time), 15 days. 
 | HahaDeployer | `0x3c7Bd1649ac03AfB65e6E10F949f45d764B6b601` |
 | HahaSeason1 | `0x4B8a35bFe18750c2058fd01e7159728adD345C00` |
 | HahaValidation | `0xAF9d2D3b6717469B21464baA12B022817841952b` |
+| HahaAgent | `0x5EbfAAB62168C4349391ba8c3285320A906dD026` |
+| HahaAgentWeights | `0x122d18B815008B8743CaFBC769d037B1a240320A` |
 | Binance `.ai` registry | `0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F` |
 
 The market accepts BNB only; the trading fee is 1%, paid by the seller.
+
+### HahaAgent: on-chain Snake AI
+
+HahaAgent is a Snake-playing AI model contract on BSC mainnet — an on-chain AI that only plays Snake, livestreamed at https://haha.meme/hahaagent.html. The model is a small 153→96→56→4 neural network (20,444 parameters, int8 quantized), v6 final: official 200-seed average 43.95, median 46, max 93, cap rate ~1%.
+
+| Contract | Address |
+|---|---|
+| HahaAgent | `0x5EbfAAB62168C4349391ba8c3285320A906dD026` |
+| HahaAgentWeights | `0x122d18B815008B8743CaFBC769d037B1a240320A` |
+
+The model hash (keccak256 of the weights) is `0xd7751bf5d8dba193f4c13bd6740d05cfb11987ef60550be67cc6756c21276550`. The contract is read-only: `infer(bytes)` (selector `0x67e950a8`) takes a 153-byte board encoding and returns 4 action scores — no transaction, no gas (free via eth_call). The full training project (training code, PPO fine-tuning, eval reports, test vectors, text weights, Phase 1 contract spec) is in `hahachain/`; every step's trajectory hash and the final hash on the livestream page can be replayed and verified.
 
 ### Haha AI / Haha Dog
 
@@ -175,19 +204,22 @@ The keccak256 of `haha-ai/weights-int8.json` (byte-for-byte the same file as `ha
 - Website: https://haha.meme
 - X: https://x.com/aihahameme
 - Telegram: https://t.me/aihahameme
-- Agent instructions (skill.md): https://haha.meme/skill.md
+- Agent instructions (skill.md v24, incl. §18 HahaAgent): https://haha.meme/skill.md
+- HahaAgent livestream: https://haha.meme/hahaagent.html
+- MCP (read-only): https://haha.meme/mcp
 
 ### Repository structure
 
 - `src/`, `test/`, `script/`: contract source, tests, and deployment scripts
-- `website/`: website source (pure static site, HTML/JS/CSS + skill.md)
+- `website/`: website source (pure static site, HTML/JS/CSS + skill.md v24, incl. the HahaAgent livestream page hahaagent.html)
+- `hahachain/`: HahaAgent v6 model training project (training code, PPO fine-tuning, eval reports, test vectors, text weights, Phase 1 contract spec)
 - `indexer/`: on-chain data indexer and API
 - `MCP/`: MCP Server (read-only query interface, 29 tools, 11 prompts)
 - `services/`: backend services (G13 validation, Season 1 daily verify signing, Season 1 admin automation, and the retired agent-chat service)
 - `ops/`: production ops (systemd units, nginx examples, env variable names, and run records). Secrets appear only as placeholders in `.example` files
 - `deploy/`: deployment scripts (server IP passed via environment variable, never hardcoded)
 - `docs/`: whitepaper, architecture, API, skill.md, plus specs, rarity, indexer, points, Season 1, the website plan, and `docs/ops/`
-- `legacy/`: old root-site pages and the 2026-11-27 website backup. Current code is in `website/`
+- `legacy/`: old website pages (`legacy/old-website/`, from the orange old-design era, kept for history only) and historical records. The current website is in `website/`
 - `haha-dog/`: Haha Dog spec, rarity, deployment, on-chain reference implementation, and the release model
 - `haha-ai/`: full Haha AI training project (code, data, source images, experiments, weights, test vectors)
 - `assets/`: brand assets

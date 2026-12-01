@@ -38,6 +38,7 @@ npm run deploy-panel
 | `/season1-fulfill.html` | Season1 铸造发放（adminMint，逐笔签名） |
 | `/validation.html` | HahaValidation 部署（G13 验证注册表，单合约） |
 | `/dog.html` | Haha Dog 部署（4 合约，按序 + 一键开源 + 权重哈希/出图核对） |
+| `/agent.html` | HahaAgent 部署（2 合约：SSTORE2 数据合约 + 逻辑合约，infer 核对） |
 
 > 需要浏览器已安装 **MetaMask 或 OKX 钱包**。前端 ethers 从本地 `node_modules/ethers/dist/ethers.umd.min.js` 加载（`npm install` 后离线可用），不依赖 CDN。
 
@@ -133,6 +134,16 @@ dry-run 会在 anvil 本地链上完整走一遍部署流程，验证字节码�
 - **一键开源（4 个）**：走 Etherscan V2 统一 API（`/api/bscscan` 本地代理，chainid=56/97），standard-input 由 `generate-standard-input.mjs` 预生成（`public/verify/hahadog_*.json`），逐个提交 `verifysourcecode`。
 - 产物导出：`export-hahadog.mjs` 生成 `public/dog/`（4 合约 ABI + bytecode + handoff.json）。
 - 编译设置与 DEPLOY.md 一致：solc 0.8.28、optimizer 200 runs、via-ir、evm cancun。
+
+## HahaAgent 部署面板（agent.html，2 合约）
+
+- **按序部署 2 合约**：HahaAgentWeights（SSTORE2 数据合约，存 20,936 字节权重 bin）→ HahaAgent（逻辑合约，构造参数 = 数据合约地址）。前一步「已确认」才能执行下一步。
+- **数据合约走 SSTORE2**：runtime code 就是 `weights-int8.bin`，部署用手工 initcode（14 字节前缀 + bin），无 ABI。
+- **modelHash 固定不可改**：`0xd7751bf5d8dba193f4c13bd6740d05cfb11987ef60550be67cc6756c21276550`，逻辑合约构造时读权重合约 code 核验 keccak256，不符 revert。
+- **部署后自检**：读链核对 `modelHash()`、`keccak256(权重合约 code) == modelHash`、`weights()` 地址、以及用 test-vectors 首个 case 的输入调一次 `infer` 与期望 logits `[6988, -3390, -27599, 19480]` 比对。
+- **infer 出图验证**：填 153 字节 int8 的 hex，调 `infer(bytes)` 返回 4 个 logit + argmax 动作。
+- **一键开源（逻辑合约）**：走 Etherscan V2 统一 API（`/api/bscscan` 本地代理，chainid=56/97），standard-input 由 `generate-standard-input.mjs` 预生成（`public/verify/hahachain_HahaAgent.json`）。数据合约（SSTORE2）不是 Solidity 合约，无法标准开源验证，其正确性由 modelHash 核验保证。
+- 产物导出：`export-hahaagent.mjs` 生成 `public/agent/`（HahaAgent ABI + bytecode + weights-int8.bin + handoff.json）。
 
 ## 测试证据
 

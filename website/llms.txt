@@ -21,4 +21,4 @@
 
 ## Open source
 
-- [GitHub: li271498019/hahamemeid](https://github.com/li271498019/hahamemeid): The public repo. Everything except passwords and keys is open source: the Haha AI model and training program with training data and original art and weights (haha-ai/), Haha Dog spec and model release (haha-dog/), contracts (src/hahadog/), contract tests (test/hahadog/), the indexer (indexer/) and the website (website/).
+- [hahamemeid](https://github.com/li271498019/hahamemeid): The public repo. Everything except passwords and keys is open source: the Haha AI model and training program with training data and original art and weights (haha-ai/), Haha Dog spec and model release (haha-dog/), contracts (src/hahadog/), contract tests (test/hahadog/), the indexer (indexer/) and the website (website/).

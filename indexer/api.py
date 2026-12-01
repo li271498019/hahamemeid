@@ -2158,6 +2158,36 @@ _DOG_ACTIVITY_TYPES = {
 }
 
 
+def _fill_reroll_holders(out, meta):
+    """Committed has no address in the event. Fill reroll rows with `to` = the
+    token holder at that log, taken from the latest Transfer.to at or before it.
+    Backward-compatible: only adds a field that was previously absent."""
+    need = []
+    for i, row in enumerate(out):
+        if row.get("type") == "reroll" and not row.get("to") and row.get("tokenId") is not None and meta[i]:
+            need.append((i, int(row["tokenId"]), meta[i][0], meta[i][1], meta[i][2]))
+    if not need:
+        return
+    dog = bytes.fromhex(CONTRACTS["dog"][2:])
+    t0_transfer = bytes.fromhex(topic0("Transfer(address,address,uint256)")[2:])
+    with db().cursor() as cur:
+        for i, tid, bn, ti, li in need:
+            topic_id = "0x" + format(tid, "064x")
+            cur.execute(
+                "SELECT topics->>2 FROM raw_logs"
+                " WHERE address = %s AND topic0 = %s AND topics @> %s::jsonb"
+                " AND (block_number < %s OR (block_number = %s AND"
+                " (tx_index < %s OR (tx_index = %s AND log_index < %s))))"
+                " ORDER BY block_number DESC, tx_index DESC, log_index DESC LIMIT 1",
+                (dog, t0_transfer, json.dumps([topic_id]), bn, bn, ti, ti, li),
+            )
+            r = cur.fetchone()
+            if r and r[0]:
+                h = r[0].lower()
+                if h.startswith("0x") and len(h) >= 42:
+                    out[i]["to"] = "0x" + h[-40:]
+
+
 def h_dog_activity(q):
     """Newest first. type: mint, reroll, transfer, list, price, cancel, clear, sale, withdraw.
     Filters: tokenId=, address= (any topic carrying it, e.g. seller/buyer/owner), type=."""
@@ -2223,6 +2253,7 @@ def h_dog_activity(q):
         rows = cur.fetchall()
     items, nxt = page(rows, limit, lambda r: [r["block_number"], r["tx_index"], r["log_index"]])
     out = []
+    meta = []
     for r in items:
         try:
             name, p = decode_log(hexb(r["address"]), r["topics"] or [], bytes(r["data"]))
@@ -2248,6 +2279,8 @@ def h_dog_activity(q):
         if name == "Sold" and "price" in p:
             row["priceWei"] = dec(p["price"])
         out.append(row)
+        meta.append((r["block_number"], r["tx_index"], r["log_index"]))
+    _fill_reroll_holders(out, meta)
     return {"items": out, "nextCursor": nxt}
 
 

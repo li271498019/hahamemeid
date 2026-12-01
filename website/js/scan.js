@@ -284,7 +284,7 @@
 
   var state = {
     stats: null, health: null,
-    latestEvents: null, latestNames: null,
+    latestNames: null,
     names: {items: [], cursor: null, done: false},
     events: {items: [], cursor: null, done: false, contract: "", event: "", address: ""},
     agents: null, reputation: null,
@@ -327,18 +327,25 @@
       + esc(h.ok ? T("scan.syncOk") : T("scan.syncBad")) + "</p></div>";
     html += shortSections(s);
     html += dogOverviewHtml();
-    html += "<h3>" + esc(T("scan.latestEvents")) + "</h3>";
-    html += state.latestEvents ? eventTable(state.latestEvents, false) : '<p class="note skel">' + esc(T("scan.loading")) + "</p>";
-    html += "<h3>" + esc(T("scan.latestNames")) + "</h3>";
-    if (state.latestNames) {
-      html += '<div class="lb-scroll"><table><thead><tr><th>' + esc(T("scan.colName")) + "</th><th>" + esc(T("scan.colOwner")) + "</th><th>" + esc(T("scan.colMintedAt")) + "</th><th>" + esc(T("scan.colBlock")) + "</th></tr></thead><tbody>"
-        + state.latestNames.map(function (n) {
-          return "<tr><td>" + nameTokenLink(n.tokenId, n.fullName) + "</td><td>" + aiAddrLink(n.owner) + "</td><td>" + esc(fmtTime(n.mintedAt)) + "</td><td>" + blockLink(n.blockNumber) + "</td></tr>";
-        }).join("") + "</tbody></table></div>";
-    } else {
-      html += '<p class="note skel">' + esc(T("scan.loading")) + "</p>";
-    }
     el.innerHTML = html;
+    resolveAiNames(el);
+  }
+  /* haha id mint events: used to live inside the overview, now its own panel after the site-wide event stream. */
+  function renderLatestNames() {
+    var el = $("scan-latest-names-body");
+    if (!el) return;
+    if (!state.latestNames) {
+      el.innerHTML = '<p class="note skel">' + esc(T("scan.loading")) + "</p>";
+      return;
+    }
+    if (!state.latestNames.length) {
+      el.innerHTML = '<p class="note">' + esc(T("scan.empty")) + "</p>";
+      return;
+    }
+    el.innerHTML = '<div class="lb-scroll"><table><thead><tr><th>' + esc(T("scan.colName")) + "</th><th>" + esc(T("scan.colOwner")) + "</th><th>" + esc(T("scan.colMintedAt")) + "</th><th>" + esc(T("scan.colBlock")) + "</th></tr></thead><tbody>"
+      + state.latestNames.map(function (n) {
+        return "<tr><td>" + nameTokenLink(n.tokenId, n.fullName) + "</td><td>" + aiAddrLink(n.owner) + "</td><td>" + esc(fmtTime(n.mintedAt)) + "</td><td>" + blockLink(n.blockNumber) + "</td></tr>";
+      }).join("") + "</tbody></table></div>";
     resolveAiNames(el);
   }
   /* 3 位短名 / 3 位字母剩余（从数据看板迁移过来）：一行并排两个卡片，
@@ -365,10 +372,9 @@
       .catch(function () { var el = $("scan-overview-body"); if (el && !state.stats) el.innerHTML = errHtml(); });
     api("/health").then(function (d) { state.health = d; renderOverview(); })
       .catch(function () {});
-    api("/v1/events?limit=10").then(function (d) { state.latestEvents = d.events || []; renderOverview(); })
-      .catch(function () {});
-    api("/v1/names?limit=10").then(function (d) { state.latestNames = d.names || []; renderOverview(); })
-      .catch(function () {});
+    api("/v1/names?limit=10").then(function (d) { state.latestNames = d.names || []; renderLatestNames(); })
+      .catch(function () { var el = $("scan-latest-names-body"); if (el && !state.latestNames) el.innerHTML = errHtml(); });
+    renderLatestNames();
   }
 
   /* ---------------- 名字 ---------------- */
@@ -613,23 +619,26 @@
     var d = state.dog.stats;
     if (!d) return "";
     var c = dogStatCards(d);
-    return "<h3>Haha Dog</h3>" + statCardsHtml([c[0], c[1], c[2], c[6], c[4], c[8]]);
+    return '<div id="scan-dog-summary"><h3><a href="#scan-dog">' + esc(T("scan.dogTitle")) + "</a></h3>" + statCardsHtml([c[0], c[1], c[2], c[4]]) + "</div>";
   }
   var DOG_TYPE_KEY = {mint: "scan.dogTMint", reroll: "scan.dogTReroll", transfer: "scan.dogTTransfer", list: "scan.dogTList",
     price: "scan.dogTPrice", cancel: "scan.dogTCancel", clear: "scan.dogTClear", sale: "scan.dogTSale", withdraw: "scan.dogTWithdraw"};
   function dogWho(a) {
-    if (a.type === "mint") return aiAddrLink(a.to);
+    /* mint: minter; reroll: holder; transfer: from→to; sale: seller→buyer; list/cancel/price: seller; withdraw: account; clear: seller. */
+    if (a.type === "mint" || a.type === "reroll") return aiAddrLink(a.to);
     if (a.type === "transfer") return aiAddrLink(a.from) + " → " + aiAddrLink(a.to);
     if (a.type === "sale") return aiAddrLink(a.seller) + " → " + aiAddrLink(a.buyer);
     if (a.type === "withdraw") return aiAddrLink(a.account);
-    if (a.type === "clear") return aiAddrLink(a.seller);
-    return aiAddrLink(a.seller || a.currentOwner || a.account);
+    if (a.type === "clear") return aiAddrLink(a.seller || a.currentOwner);
+    return aiAddrLink(a.seller || a.currentOwner || a.account || a.to);
   }
   function dogAmount(a) {
+    /* Column title is "次数" / Count: mint and reroll show a count label; market rows keep the price in the same cell. */
+    if (a.type === "mint") return T("scan.dogNewMint");
+    if (a.type === "reroll") return fill("scan.dogRerollN", {n: a.rerolls});
     if (a.type === "sale" || a.type === "list") return bnbText(a.priceWei);
     if (a.type === "price") return bnbText(a.oldPriceWei) + " → " + bnbText(a.newPriceWei);
     if (a.type === "withdraw") return bnbText(a.amountWei);
-    if (a.type === "reroll") return fill("scan.dogRerollN", {n: a.rerolls});
     return "—";
   }
   function dogActivityTable(items) {
@@ -643,10 +652,12 @@
     var el = $("scan-dog-body");
     if (!el) return;
     var d = state.dog, skel = '<p class="note skel">' + esc(T("scan.loading")) + "</p>";
-    if (d.failed && !d.stats) { el.innerHTML = '<p class="note">' + esc(T("scan.dogNoIndex")) + "</p>"; return; }
-    var html = d.stats ? statCardsHtml(dogStatCards(d.stats)) : skel;
-    if (d.stats) html += '<p class="note">' + esc(fill("scan.dogStart", {t: "2026-11-28 10:47:48"})) + " · " + blockLink(136153154) + "</p>";
-    html += "<h3>" + esc(T("scan.dogActivity")) + "</h3>" + (d.activity ? dogActivityTable(d.activity) : skel);
+    if (d.failed && !d.stats && !d.activity) { el.innerHTML = '<p class="note">' + esc(T("scan.dogNoIndex")) + "</p>"; return; }
+    var html = d.stats ? '<p class="note">' + esc(fill("scan.dogStart", {t: "2026-11-28 10:47:48"})) + " · " + blockLink(136153154) + "</p>" : "";
+    html += "<h3>" + esc(T("scan.latestEvents")) + "</h3>" + (d.activity ? dogActivityTable(d.activity) : skel);
+    if (d.activity && !d.activityDone) {
+      html += '<p><button class="btn scan-more" type="button" id="scan-dog-activity-more">' + esc(T("scan.loadMore")) + "</button></p>";
+    }
     html += "<h3>" + esc(T("scan.dogListings")) + "</h3>";
     if (!d.listings) html += skel;
     else if (!d.listings.length) html += '<p class="note">' + esc(T("scan.empty")) + "</p>";
@@ -664,11 +675,25 @@
     el.innerHTML = html;
     resolveAiNames(el);
   }
+  function loadDogActivity(more) {
+    if (!more) { state.dog.activity = null; state.dog.activityCursor = null; state.dog.activityDone = false; }
+    if (state.dog.activityDone) { renderDog(); return; }
+    var url = "/v1/dog/activity?limit=24" + (state.dog.activityCursor ? "&cursor=" + encodeURIComponent(state.dog.activityCursor) : "");
+    api(url).then(function (d) {
+      var items = d.items || [];
+      state.dog.activity = (more && state.dog.activity) ? state.dog.activity.concat(items) : items;
+      state.dog.activityCursor = d.nextCursor || null;
+      state.dog.activityDone = !d.nextCursor;
+      renderDog();
+    }).catch(function () {
+      if (!more && !state.dog.activity) { state.dog.failed = true; renderDog(); }
+    });
+  }
   function loadDog() {
     renderDog();
     api("/v1/dog/stats").then(function (d) { state.dog.stats = d; renderDog(); renderOverview(); })
       .catch(function () { state.dog.failed = true; renderDog(); });
-    api("/v1/dog/activity?limit=15").then(function (d) { state.dog.activity = d.items || []; renderDog(); }).catch(function () {});
+    loadDogActivity(false);
     api("/v1/dog/listings?limit=12").then(function (d) { state.dog.listings = d.items || []; renderDog(); }).catch(function () {});
     api("/v1/dog/trades?limit=12").then(function (d) { state.dog.trades = d.items || []; renderDog(); }).catch(function () {});
   }
@@ -876,7 +901,7 @@
     rows += "<tr><td>" + esc(T("scan.cSeason1") + " " + T("scan.cnSeason1")) + "</td><td>" + addrLink(SEASON1) + "</td><td>" + esc(T("scan.season1Note")) + "</td></tr>";
     el.innerHTML = '<div class="lb-scroll"><table><thead><tr><th>' + esc(T("scan.colContractName")) + "</th><th>" + esc(T("scan.colAddress")) + "</th><th>" + esc(T("scan.colNote")) + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>"
       + '<p class="note">' + esc(T("scan.contractsNote")) + "</p>"
-      + '<p class="note">' + esc(T("repo.scanSrc")) + ' <a href="https://github.com/li271498019/hahamemeid" target="_blank" rel="noopener noreferrer">github.com/li271498019/hahamemeid</a></p>';
+      + '<p class="note">' + esc(T("repo.scanSrc")) + ' <a href="https://github.com/li271498019/hahamemeid" target="_blank" rel="noopener noreferrer">hahamemeid</a></p>';
   }
 
   /* ---------------- 搜索 ---------------- */
@@ -1020,6 +1045,7 @@
   /* ---------------- 初始化 ---------------- */
   function renderAll() {
     renderOverview();
+    renderLatestNames();
     renderNames();
     renderEvents();
     renderAgents();
@@ -1055,6 +1081,11 @@
         loadEvents(false);
       });
     }
+    var dogBody = $("scan-dog-body");
+    if (dogBody) dogBody.addEventListener("click", function (e) {
+      var b = e.target.closest("#scan-dog-activity-more");
+      if (b) loadDogActivity(true);
+    });
     if (window.HahaI18n && HahaI18n.onChange) {
       HahaI18n.onChange(function () { renderAll(); });
     }

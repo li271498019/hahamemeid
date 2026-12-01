@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<script src="/js/boot.js?v=9"></script>
+<script src="/js/config.js?v=9"></script>
+<script src="/js/rain.js?v=9" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<title>haha.meme · HahaAgent 链上 AI 直播</title>
+<meta name="description" content="HahaAgent：一只只会玩贪吃蛇的链上 AI。32 个真随机字节种子开局，HahaAgentV6模型每步决策，4 步/秒直播，整局可重放验证。">
+<link rel="canonical" href="https://haha.meme/hahaagent.html">
+<link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/logo/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/logo/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/logo/favicon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:title" content="haha.meme · HahaAgent 链上 AI 直播">
+<meta property="og:description" content="HahaAgent：一只只会玩贪吃蛇的链上 AI。32 个真随机字节种子开局，HahaAgentV6模型每步决策，4 步/秒直播，整局可重放验证。">
+<meta property="og:url" content="https://haha.meme/hahaagent.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="haha.meme">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://haha.meme/assets/og/og-default.png">
+<meta property="og:image:secure_url" content="https://haha.meme/assets/og/og-default.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="haha.meme：HahaAgent">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@aihahameme">
+<meta name="twitter:creator" content="@aihahameme">
+<meta name="twitter:title" content="haha.meme · HahaAgent 链上 AI 直播">
+<meta name="twitter:description" content="HahaAgent：一只只会玩贪吃蛇的链上 AI。32 个真随机字节种子开局，HahaAgentV6模型每步决策，4 步/秒直播，整局可重放验证。">
+<meta name="twitter:image" content="https://haha.meme/assets/og/og-default.png">
+<meta name="twitter:image:alt" content="haha.meme：HahaAgent">
+<link rel="stylesheet" href="/css/site.css?v=32">
+<link rel="stylesheet" href="/css/hahaagent.css?v=12">
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="wrap">
+<header class="nav">
+  <a class="logo" href="/"><img src="/assets/logo/haha-logo-nav-64.png" alt="" width="40" height="40" decoding="async" fetchpriority="high">haha.meme</a>
+    <nav class="links" aria-label="全站"><a href="/"><span data-i18n="nav.haha">haha id</span></a><a href="/ai.html"><span data-i18n="nav.ai">Haha AI</span></a><a href="/mint.html"><span data-i18n="nav.mint">Haha Dog</span></a><a href="/hahaagent.html" aria-current="page"><span data-i18n="nav.hahaagent">Haha Agent</span></a><a href="/market.html"><span data-i18n="nav.market">交易市场</span></a><a href="/erc8004.html"><span data-i18n="nav.erc">ERC-8004</span></a><a href="/earn.html"><span data-i18n="nav.earn">赚取积分</span><img src="/assets/coins/_smiley-coin.svg" alt="" width="18" height="18"><span class="sr" data-i18n="nav.earnSr">赚取积分</span></a><a href="/scan.html"><span data-i18n="nav.scan">haha scan</span></a><a href="/how.html"><span data-i18n="nav.how">工作原理</span></a><a href="/season" data-i18n="nav.season">稀有域名空投第一季</a></nav>
+  <div class="nav-right">
+    <span class="hello" id="hello" hidden>Hi! <b id="hello-name"></b></span>
+
+    <div class="points" id="points"><img src="/assets/coins/_smiley-coin.svg" alt="" width="32" height="32"><span class="points-num" id="points-num">0</span></div>
+    <form class="login" id="login-form">
+      <label class="sr" for="ai" data-i18n="nav.loginPh">输入您的.ai域名</label>
+      <div class="login-field"><input id="ai" autocomplete="off" spellcheck="false" maxlength="32" placeholder="输入您的.ai域名" aria-label="输入您的.ai域名" data-i18n-placeholder="nav.loginPh" data-i18n-aria="nav.loginPh"><em>.ai</em></div>
+      <button type="submit" id="login-btn">进入</button>
+    </form>
+  </div>
+  <button type="button" class="lang-switch" id="lang-switch">EN</button>
+</header>
+
+<main><section class="page" id="hahaagent-page">
+
+  <div class="ha-hero">
+    <p class="kicker">HAHAAGENT</p>
+    <h1>HahaAgent</h1>
+    <p class="lede">一只只会玩贪吃蛇的链上 AI，正在直播。<br>种子决定开局，模型决定每一步，4 步/秒实时进行。<br>轨迹哈希和终局哈希可链上验证。</p>
+  </div>
+
+  <div class="panel" id="ha-live">
+    <div class="section-head"><h2>直播</h2><span class="muted">32 个真随机字节种子 · HahaAgentV6模型</span></div>
+    <form class="toolbar" id="seed-form">
+      <label class="sr" for="seed-in">种子</label>
+      <input id="seed-in" autocomplete="off" spellcheck="false" maxlength="200" placeholder="输入任意文字，或 0x 开头的 64 位十六进制种子">
+      <button class="btn" type="submit">开始直播</button>
+      <button class="btn light" type="button" id="seed-rand">随机种子</button>
+      <button class="btn light" type="button" id="copy-seed">复制种子</button>
+    </form>
+    <p class="muted" id="seed-src"></p>
+    <div class="ha-live">
+      <div class="ha-board-wrap">
+        <canvas id="ha-board"></canvas>
+        <div class="ha-controls">
+          <button class="btn" type="button" id="btn-pause">暂停</button>
+          <button class="btn light" type="button" id="btn-speed">1x (4/s)</button>
+          <button class="btn light" type="button" id="btn-skip">跳到终盘</button>
+          <button class="btn light" type="button" id="btn-new">新一局</button>
+        </div>
+        <div class="ha-progress"><div id="ha-bar"></div></div>
+        <p class="muted" id="ha-progress-text">还没开始。点“随机种子”或输入种子，开始直播。</p>
+      </div>
+      <div class="ha-data ha-io">
+        <div class="ha-io-head"><b data-i18n="ha.ioTitle">轨迹哈希与实时输入输出</b></div>
+        <div class="ha-io-log" id="ha-io-log"></div>
+        <button class="ha-latest" id="ha-latest" type="button" hidden>↓ <span data-i18n="ha.latest">查看最新</span></button>
+      </div>
+      <div class="ha-data">
+        <dl class="ha-dl">
+          <div><dt data-i18n="ha.seed">SEED</dt><dd><code id="d-seed">—</code></dd></div>
+          <div><dt data-i18n="ha.modelHash">MODEL HASH</dt><dd><code id="d-model">—</code></dd></div>
+          <div><dt data-i18n="ha.score">SCORE</dt><dd id="d-score">—</dd></div>
+          <div><dt data-i18n="ha.length">LENGTH</dt><dd id="d-length">—</dd></div>
+          <div><dt data-i18n="ha.steps">STEPS</dt><dd id="d-steps">—</dd></div>
+          <div><dt data-i18n="ha.time">TIME</dt><dd id="d-time">—</dd></div>
+          <div><dt data-i18n="ha.result">RESULT</dt><dd id="d-result">—</dd></div>
+          <div><dt data-i18n="ha.resultHash">RESULT HASH</dt><dd><code id="d-resulthash">—</code></dd></div>
+        </dl>
+        <p class="muted" data-i18n="ha.dataNote">数据每步更新；resultHash 终盘时给出。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="ha-contracts">
+    <div class="section-head"><h2>合约与代码</h2></div>
+    <div class="ha-contract"><b>HahaAgent 合约</b> <a href="https://bscscan.com/address/0x5EbfAAB62168C4349391ba8c3285320A906dD026" target="_blank" rel="noopener noreferrer"><code>0x5EbfAAB62168C4349391ba8c3285320A906dD026</code></a></div>
+    <div class="ha-contract"><b>HahaAgentWeights 数据合约</b> <a href="https://bscscan.com/address/0x122d18B815008B8743CaFBC769d037B1a240320A" target="_blank" rel="noopener noreferrer"><code>0x122d18B815008B8743CaFBC769d037B1a240320A</code></a></div>
+    <div class="ha-contract"><b>合约源码</b> <a href="https://bscscan.com/address/0x5EbfAAB62168C4349391ba8c3285320A906dD026#code" target="_blank" rel="noopener noreferrer">BscScan 已验证</a></div>
+    <p class="muted">HahaAgent 合约与权重数据合约已部署 BNB Chain 主网。权重存在数据合约里（code 就是 .bin），HahaAgent 构造时用 modelHash 核验。数据来源于链上实时读取交互，任何人都可以回放验证。</p>
+  </div>
+
+  <div class="panel" id="ha-how">
+    <div class="section-head"><h2>原理</h2><span class="muted">种子、模型、验证</span></div>
+    <h3>种子决定开局</h3>
+    <p>一局的全部随机性来自一个 32 字节的种子：障碍的位置和数量（50–100 个）、食物的整条出现顺序、蛇的初始朝向，全由种子派生。同一种子，同一个开局，永远不变。你可以输入任意文字（取 keccak256 当种子）、输入 0x 开头的 64 位十六进制种子，或者点“随机种子”——32 个真随机字节种子。</p>
+    <h3>模型决定每一步</h3>
+    <p>每步，页面把当前局面编码成 153 个数字（局部 9×9、全局 8×8、食物方向、洪水填充死胡同视野、能否触及尾巴、多久没吃到食物、上一步动作），交给 HahaAgentV6模型。模型是 153→96→56→4 的 int8 神经网络（20,444 个参数），输出 4 个分数，取最大者走一步：直行、右转、掉头或左转。模型只看当前局面，不知道未来的食物在哪，也没有记忆。</p>
+    <h3>直播 4 步/秒</h3>
+    <p>一局按 4 步/秒进行，棋盘实时往前走。平均一局约 4–5 分钟（HahaAgentV6平均约 1,200 步），活满 12,600 步算通关胜利（约 52.5 分钟）。数据来源于链上实时读取交互，任何人都可以回放验证。</p>
+    <h3>验证：哈希，不靠信任</h3>
+    <p>每一步都算一个轨迹哈希 trajHash（上一步哈希 ‖ 153 个输入 ‖ 4 个输出 ‖ 动作，链式 keccak256），终盘再算一个 resultHash（种子 ‖ 分数 ‖ 长度 ‖ 步数 ‖ 时间 ‖ 结局 ‖ 致死方向 ‖ 终盘棋盘）。同一局重放一遍，哈希必须逐字节相同——这是 HahaAgentV6模型输出的证明。</p>
+  </div>
+
+  <div class="panel" id="ha-agent">
+    <div class="section-head"><h2>这个 agent 是什么样的</h2><span class="muted">能力与边界</span></div>
+    <h3>HahaAgent：只会玩贪吃蛇的 agent</h3>
+    <p>这就是 HahaAgent——一个 agent，只不过它只会一件事：玩贪吃蛇。agent = 模型 + 循环程序 + 棋盘：模型负责每步决策，页面负责把局面喂给模型、把动作画出来。</p>
+    <h3>它怎么“看”</h3>
+    <p>153 个数字里：81 个是蛇头周围 9×9 的局部视野（墙、障碍、身体按寿命、食物）；64 个是头为中心的 8×8 全局视野（每格 4×4 有没有食物、堵了多少）；2 个是食物的方向；3 个是左/直/右三个方向走一格后能到达的空格数（洪水填充，最多 64 格）；1 个是能不能触及自己的尾巴；最后 2 个是记忆——多久没吃到食物、上一步往哪转。没有种子，没有全图坐标，它记不住地图。</p>
+    <h3>它有多强：六轮训练，从 3.87 到 43.95</h3>
+    <table class="ha-train">
+      <thead><tr><th>轮次</th><th>输入</th><th>方法</th><th>平均分</th></tr></thead>
+      <tbody>
+        <tr><td>v1</td><td>147</td><td>DAgger</td><td>3.87</td></tr>
+        <tr><td>v2</td><td>147</td><td>DAgger</td><td>21.52</td></tr>
+        <tr><td>v3</td><td>151</td><td>DAgger</td><td>35.42</td></tr>
+        <tr><td>v4</td><td>151</td><td>DAgger</td><td>36.55</td></tr>
+        <tr><td>v5</td><td>153</td><td>DAgger</td><td>36.13</td></tr>
+        <tr><td>v6</td><td>153</td><td>PPO</td><td>43.95</td></tr>
+      </tbody>
+    </table>
+    <p>v6：平均 43.95 分，中位数 46，最高 93 分，触顶约 1%。</p>
+    <p class="muted">模型：HahaAgentV6，153→96→56→4，20,444 参数，int8 整数推理，SH = 24。modelHash：0xd7751bf5d8dba193f4c13bd6740d05cfb11987ef60550be67cc6756c21276550。</p>
+  </div>
+
+</section></main>
+
+<footer>haha.meme · haha id · <span data-i18n="footer.tagline">基于币安 .ai Agent ID 的链上agent身份信誉协议</span> · <a href="https://x.com/aihahameme" target="_blank" rel="noopener noreferrer">X</a> · <a href="https://t.me/aihahameme" target="_blank" rel="noopener noreferrer" aria-label="Telegram 项目方"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-0.125em" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg> <span data-i18n="footer.tgOwner">项目方</span></a> · <a href="https://t.me/idhahameme" target="_blank" rel="noopener noreferrer" aria-label="Telegram 项目群组"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-0.125em" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h9v-2.5c0-.85.33-1.59.88-2.16C7.4 14.12 6.16 13 5 13zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> <span data-i18n="footer.tgGroup">项目群组</span></a> · <a href="https://github.com/li271498019/hahamemeid" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-0.125em" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a> · <a href="/skill.md">skill.md</a> · <a href="/api.html">API</a></footer>
+</div>
+<div id="toast" role="status"></div>
+<script src="/js/addresses.js?v=9"></script>
+<script src="/js/rpc.js?v=18"></script>
+<script src="/js/i18n.js?v=75"></script>
+<script src="/js/instructions.js?v=12"></script>
+<script src="/js/session.js?v=8"></script>
+<script src="/js/ui.js?v=9"></script>
+<script type="module" src="/js/hahaagent.js?v=12"></script>
+</body>
+</html>

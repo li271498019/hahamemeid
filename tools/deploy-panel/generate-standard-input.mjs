@@ -31,6 +31,11 @@ const HAHA_DOG_CONTRACTS = [
   "hahadog/HahaDogModel", "hahadog/HahaDogRenderer", "hahadog/HahaDog", "hahadog/HahaDogMarket",
 ];
 
+// HahaAgent 逻辑合约（src/hahachain/ 目录）
+const HAHA_AGENT_CONTRACTS = [
+  "hahachain/HahaAgent",
+];
+
 // 逻辑路径 -> 绝对路径。返回 null 表示找不到。
 function logicalToAbsolute(logicalPath) {
   // remapping 前缀
@@ -110,6 +115,12 @@ function main() {
     console.log(`  ${name}.json  -> ${Object.keys(input.sources).length} 个源文件`);
   }
   for (const name of HAHA_DOG_CONTRACTS) {
+    const input = buildStandardInput(name);
+    const file = join(outDir, `${name.replace(/\//g, "_")}.json`);
+    writeFileSync(file, JSON.stringify(input));
+    console.log(`  ${name}.json  -> ${Object.keys(input.sources).length} 个源文件`);
+  }
+  for (const name of HAHA_AGENT_CONTRACTS) {
     const input = buildStandardInput(name);
     const file = join(outDir, `${name.replace(/\//g, "_")}.json`);
     writeFileSync(file, JSON.stringify(input));

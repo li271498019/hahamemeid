@@ -1,0 +1,24 @@
+{
+  "kind": "haha-agent-handoff",
+  "specCommit": "dd63179",
+  "compiler": "0.8.28",
+  "viaIr": true,
+  "optimizerRuns": 200,
+  "evmVersion": "cancun",
+  "modelHash": "0xd7751bf5d8dba193f4c13bd6740d05cfb11987ef60550be67cc6756c21276550",
+  "weightsBytes": 20936,
+  "weightsBinPath": "tools/deploy-panel/public/agent/weights-int8.bin",
+  "weightsContract": {
+    "name": "HahaAgentWeights",
+    "ctorTypes": [],
+    "isSstore2": true
+  },
+  "logicContract": {
+    "name": "HahaAgent",
+    "source": "src/hahachain/HahaAgent.sol:HahaAgent",
+    "ctorTypes": [
+      "address"
+    ],
+    "bytecodeBytes": 1793
+  }
+}

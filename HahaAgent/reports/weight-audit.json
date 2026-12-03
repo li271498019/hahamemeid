@@ -1,0 +1,84 @@
+{
+  "rng_seed": 20261130,
+  "init": "kaiming_relu",
+  "layers": [
+    {
+      "name": "W1",
+      "count": 14688,
+      "nonzero_pct": 96.95,
+      "unique_values": 148,
+      "min": -127,
+      "max": 126
+    },
+    {
+      "name": "W2",
+      "count": 5376,
+      "nonzero_pct": 96.86,
+      "unique_values": 208,
+      "min": -127,
+      "max": 126
+    },
+    {
+      "name": "W3",
+      "count": 224,
+      "nonzero_pct": 96.43,
+      "unique_values": 113,
+      "min": -127,
+      "max": 90
+    }
+  ],
+  "biases": [
+    {
+      "name": "b1",
+      "count": 96,
+      "nonzero_pct": 100.0,
+      "unique_values": 94,
+      "min": -334,
+      "max": 1766
+    },
+    {
+      "name": "b2",
+      "count": 56,
+      "nonzero_pct": 100.0,
+      "unique_values": 54,
+      "min": -239,
+      "max": 704
+    },
+    {
+      "name": "b3",
+      "count": 4,
+      "nonzero_pct": 100.0,
+      "unique_values": 4,
+      "min": -355,
+      "max": 69
+    }
+  ],
+  "W1_group_l2": {
+    "local_9x9": 1206.69,
+    "global_8x8": 1110.84,
+    "food_dxdy": 519.1,
+    "flood": 338.76,
+    "memory": 237.74
+  },
+  "dev": {
+    "n": 200,
+    "mean_score": 45.215,
+    "median_score": 45,
+    "mean_steps": 1371.195,
+    "mean_steps_live": 1142.0357142857142,
+    "median_steps": 1108,
+    "cap_rate": 0.02,
+    "early_rate": 0.005,
+    "spf": 24.333106602419292
+  },
+  "loop_pool_size": 18,
+  "ppo": {
+    "best_round": 65,
+    "method": "PyTorch PPO fine-tuning from v5 DAgger-19 float weights (dry_steps//2)",
+    "kl_beta": 0.05,
+    "clip": 0.1,
+    "lr": 0.0001
+  },
+  "modelHash": "0xd7751bf5d8dba193f4c13bd6740d05cfb11987ef60550be67cc6756c21276550",
+  "weights_bytes": 20936
+}

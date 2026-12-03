@@ -74,6 +74,8 @@ let speed = 1; // 1 = 4/s, 4 = 16/s
 let board = null;
 let currentSeedHex = "";
 let modelHashHex = "";
+let traceSteps = [];
+let traceOpening = null;
 
 function randomSeedBytes() {
   const b = new Uint8Array(32);
@@ -203,9 +205,47 @@ function stepOnce() {
     stopTimer();
     return;
   }
-  sim.step();
+  stepRecorded();
   paint();
   if (sim.done) stopTimer();
+}
+
+// Record every decision (including the fatal one) for the downloadable hash
+// package. Step numbers are 0-based decision indices, matching the Python
+// reference trace: a game of N successful steps has N + 1 entries.
+function stepRecorded() {
+  const stepIndex = sim.state.steps;
+  const headCell = sim.state.snake[0];
+  const scoreBefore = sim.state.score;
+  const r = sim.step();
+  traceSteps.push({
+    step: stepIndex,
+    input: sim.lastInput.slice(),
+    logits: sim.lastLogits.slice(),
+    relativeAction: sim.lastRel,
+    relativeActionName: E.relName(sim.lastRel, "en"),
+    worldDirection: sim.lastWorld,
+    worldDirectionName: ["up", "right", "down", "left"][sim.lastWorld],
+    head: [headCell & 31, headCell >> 5],
+    ate: sim.state.score > scoreBefore,
+    score: sim.state.score,
+    trajHash: hex(sim.trajHash),
+  });
+  return r;
+}
+
+function openingOf(st) {
+  let obstacleCount = 0;
+  for (let i = 0; i < st.obst.length; i++) if (st.obst[i]) obstacleCount += 1;
+  const heading = E.facingOf(st);
+  return {
+    obstacleCount,
+    initialHeading: heading,
+    initialHeadingName: ["up", "right", "down", "left"][heading],
+    snakeStart: st.snake.slice(0, 3).map((c) => [c & 31, c >> 5]),
+    firstFood: st.food >= 0 ? [st.food & 31, st.food >> 5] : null,
+    fur: st.fur,
+  };
 }
 
 function startTimer() {
@@ -225,6 +265,8 @@ function startLive(seedBytes) {
   stopTimer();
   skipping = false;
   sim = E.createSimulator(seedBytes, model);
+  traceSteps = [];
+  traceOpening = openingOf(sim.state);
   lastLoggedStep = -1;
   const log = $("ha-io-log");
   if (log) { log.querySelectorAll(".io-entry").forEach((el) => el.remove()); }
@@ -288,6 +330,58 @@ $("copy-seed").addEventListener("click", () => {
   if (currentSeedHex) copy(currentSeedHex);
 });
 
+// Download the hash package for verification: seed + opening + every step's
+// input/logits/action/trajHash + the final result (with board and resultHash
+// when the game is over). Same format as the Python reference trace, so the
+// package can be replayed and every hash recomputed offline.
+$("download-trace").addEventListener("click", () => {
+  if (!sim) return;
+  const r = sim.done ? sim.result() : null;
+  const pkg = {
+    description:
+      "HahaAgent live game hash package. Replay the steps from the seed with the HahaAgentV6 model to verify every trajHash and the resultHash.",
+    model: "HahaAgentV6",
+    architecture: "153→96→56→4",
+    params: 20444,
+    modelHash: modelHashHex,
+    game: {
+      seed: currentSeedHex,
+      finished: sim.done,
+      opening: traceOpening,
+      steps: traceSteps,
+      result: r
+        ? {
+            score: r.score,
+            length: r.length,
+            steps: r.steps,
+            gameTimeSec: r.gameTime,
+            outcome: r.outcome,
+            outcomeZh: OUTCOME_ZH[r.outcome] || "—",
+            fatal: r.fatal,
+            fatalDirection:
+              r.fatal === 255 ? "none" : ["up", "right", "down", "left"][r.fatal],
+            finalHead: [r.snake[0] & 31, r.snake[0] >> 5],
+            finalFood: r.food >= 0 ? [r.food & 31, r.food >> 5] : null,
+            board: Array.from(r.board),
+            resultHash: hex(r.resultHash),
+            trajHash: hex(r.trajHash),
+          }
+        : null,
+    },
+  };
+  const blob = new Blob([JSON.stringify(pkg, null, 2)], {
+    type: "application/json",
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "hahaagent-trace-" + currentSeedHex.slice(2, 10) + ".json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
 $("btn-pause").addEventListener("click", () => {
   if (!sim || sim.done) return;
   if (paused) {
@@ -318,7 +412,7 @@ $("btn-skip").addEventListener("click", () => {
       paint();
       return;
     }
-    for (let i = 0; i < 200 && !sim.done; i++) sim.step();
+    for (let i = 0; i < 200 && !sim.done; i++) stepRecorded();
     paint();
     if (!sim.done) setTimeout(chunk, 0);
     else skipping = false;

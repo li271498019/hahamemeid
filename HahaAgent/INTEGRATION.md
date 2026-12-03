@@ -10,7 +10,7 @@ python3 -m http.server 8765
 
 浏览器访问 `http://127.0.0.1:8765/web/hahachain/`。
 
-默认 `mode: "demo"`。页面自己拉取 `hahachain/weights/weights-int8.json`，用和 `infer_int.py` / `rules.py` / `chain.py` 同一套整数，在浏览器里从 `#00001` 开始一直接块，4 步/秒。不需要后端，也不需要已部署的合约。
+默认 `mode: "demo"`。页面自己拉取 `HahaAgent/weights/weights-int8.json`，用和 `infer_int.py` / `rules.py` / `chain.py` 同一套整数，在浏览器里从 `#00001` 开始一直接块，4 步/秒。不需要后端，也不需要已部署的合约。
 
 校对命令：
 
@@ -248,4 +248,4 @@ HahaChainConfig.mint.customMintHandler = async (blockHeight, ctx) => {
 
 ## 部署到站点时
 
-这个目录要和 `hahachain/weights/weights-int8.json`、`hahachain/previews/chain.json` 一起能被访问到。默认 URL 是相对配置模块解析的，静态服务器的根是仓库根就能工作。如果只发布 `web/hahachain/`，把 `model.weightsUrl` 和 `demo.publishedChainUrl` 改成那台机器上的真实地址。不要把这个页面写进现有的 `web/site/*.html` 导航，除非单独决定要上线。
+这个目录要和 `HahaAgent/weights/weights-int8.json`、`HahaAgent/previews/chain.json` 一起能被访问到。默认 URL 是相对配置模块解析的，静态服务器的根是仓库根就能工作。如果只发布 `web/hahachain/`，把 `model.weightsUrl` 和 `demo.publishedChainUrl` 改成那台机器上的真实地址。不要把这个页面写进现有的 `web/site/*.html` 导航，除非单独决定要上线。

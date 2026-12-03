@@ -4,7 +4,7 @@
 - **作者**：C
 - **决定**：L 在 2026-12-01 17:51 定下——这件事分两期做。**一期：部署 v6 模型合约上链（D 负责）+ 直播网页（C 负责）**；二期待定（L 再定）。**本文是合约部分，是 D 的开发底本**；网页要求 L 另行给 C，不在本文。
 - **模型名**：**hahaagent**（L 定）。合约名 **HahaAgent**（PascalCase，见 §6.1），取代之前的 HahaAgentModel。
-- **底本**：v6 SPEC.md（`hahachain-continued/SPEC.md`，PR #141）+ v6 终版权重（PR #141，已合并）+ 模型-only 部署文档 v1.0（`~/workspace/hahachain-model-only-deploy-spec-20261201.md`，本文是它的详细版）+ 种子数据人最初提交的 hahachain（PR #134，`hahachain/`）+ 深度通读报告（`~/workspace/hahachain-seed-vs-v6-deep-read-20261201.md`）。
+- **底本**：v6 SPEC.md（`hahachain-continued/SPEC.md`，PR #141）+ v6 终版权重（PR #141，已合并）+ 模型-only 部署文档 v1.0（`~/workspace/hahachain-model-only-deploy-spec-20261201.md`，本文是它的详细版）+ 种子数据人最初提交的 hahachain（PR #134，`HahaAgent/`）+ 深度通读报告（`~/workspace/hahachain-seed-vs-v6-deep-read-20261201.md`）。
 - **目标**：部署 HahaAgent（逻辑合约 + SSTORE2 权重数据合约），BscScan 验证开源；D 照着本文写合约，测试全过才能上主网。
 
 ## 0. 这次不做什么（L 已定）
@@ -222,11 +222,11 @@ finalBodyPacked：2 * (score + 3) 字节，大端 uint16(y * 32 + x)，下标 0 
 - v6 测试向量：`hahachain-continued/weights/test-vectors.json`（锁版基准）
 - v6 权重审计：`hahachain-continued/reports/weight-audit.json`（2026-12-01 已重跑，含 modelHash）
 - v6 训练记录：`hahachain-continued/TRAINING_NOTES.md` + `TRAINING_HISTORY.md`
-- 种子（PR #134）：`hahachain/`（推理代码、art.py、render_svg.py、INTEGRATION.md）
+- 种子（PR #134）：`HahaAgent/`（推理代码、art.py、render_svg.py、INTEGRATION.md）
 - 深度通读报告：`~/workspace/hahachain-seed-vs-v6-deep-read-20261201.md`（363 行）
 - 轨迹数据格式样例：`~/workspace/hahachain-v6-1-game-trace.json`（1 局，1,342 次交互）与 `~/workspace/hahachain-v6-5-games-trace.json`（5 局，5,905 次交互）——§4.3 的比对格式以此为准
 - 直播前端原型（种子数据人，一期，C 负责更新到 v6）：`web/hahachain/`（index.html + js/ + css/ + test/；INTEGRATION.md 为接入文档）
-- 静态预览页：`hahachain/previews/hgd-block-1/2/3.html` + `hgd-sprite-sheet.html` + `chain.json`
+- 静态预览页：`HahaAgent/previews/hgd-block-1/2/3.html` + `hgd-sprite-sheet.html` + `chain.json`
 - 网页推理（待更新到 v6，一期，C 负责）：PR #135（147 维 / 18.02 权重，须换成 v6 的 153 维 + 新 bin）
 
 ## 7. 本地部署面板网页（D 做，合约开发通过后）

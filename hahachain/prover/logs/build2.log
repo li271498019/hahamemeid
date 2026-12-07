@@ -1,0 +1,7 @@
+   Compiling hahachain-script v0.1.0 (/workspace/haha-chain/prover/script)
+   Compiling hahachain-core v0.1.0 (/workspace/haha-chain/prover/lib)
+warning: hahachain-script@0.1.0: rustc +succinct --version: "rustc 1.93.0-dev\n"
+warning: hahachain-script@0.1.0: hahachain-program built at 2026-12-05 11:25:32
+    Finished `release` profile [optimized] target(s) in 12.00s
+warning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`

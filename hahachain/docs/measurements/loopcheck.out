@@ -1,0 +1,16 @@
+cap seeds [84, 230, 402, 498, 604, 638, 682, 713, 899, 925]
+0 report [49, 1149, 3, False] loop (49, 1149, 3, 'd97f740d43be') literal (49, 1149, 3, 'd97f740d43be') same 0.6s/0.6s
+1 report [40, 910, 3, False] loop (40, 910, 3, 'e07872ebc290') literal (40, 910, 3, 'e07872ebc290') same 0.5s/0.5s
+2 report [61, 1744, 3, False] loop (61, 1744, 3, '0557a33f31fa') literal (61, 1744, 3, '0557a33f31fa') same 0.9s/0.9s
+3 report [40, 1066, 2, False] loop (40, 1066, 2, 'bd21ce6f5efb') literal (40, 1066, 2, 'bd21ce6f5efb') same 0.6s/0.6s
+4 report [50, 1192, 3, False] loop (50, 1192, 3, 'fb988343e2f7') literal (50, 1192, 3, 'fb988343e2f7') same 0.6s/0.6s
+84 report [12, 12600, 4, True] loop (12, 12600, 4, '141d6737fe64') literal (12, 12600, 4, '103bd55d1fb7') DIFF 0.1s/5.4s
+230 report [7, 12600, 4, True] loop (7, 12600, 4, '2d73a3317e72') literal (8, 283, 2, '5b72a5b50048') DIFF 0.1s/0.1s
+402 report [1, 12600, 4, True] loop (1, 12600, 4, 'e4146324c499') literal (2, 250, 2, 'c88cde5096f8') DIFF 0.0s/0.1s
+498 report [1, 12600, 4, True] loop (1, 12600, 4, '7b17ae9ab1fa') literal (1, 12600, 4, 'becf51375c51') DIFF 0.0s/5.4s
+604 report [9, 12600, 4, True] loop (9, 12600, 4, '768daebc4189') literal (9, 372, 2, 'c0bbb87884fe') DIFF 0.1s/0.2s
+638 report [7, 12600, 4, True] loop (7, 12600, 4, '03688fcad002') literal (7, 12600, 4, '5cc010ab6a61') DIFF 0.1s/6.4s
+682 report [3, 12600, 4, True] loop (3, 12600, 4, '3aa4c0d9257c') literal (3, 12600, 4, '07b39e7066d3') DIFF 0.1s/5.6s
+713 report [16, 12600, 4, True] loop (16, 12600, 4, '5cbdc3eaca62') literal (17, 724, 2, '879565daee82') DIFF 0.3s/0.4s
+899 report [5, 12600, 4, True] loop (5, 12600, 4, '001f3ed871b6') literal (8, 202, 2, 'c7c76ce0decb') DIFF 0.1s/0.1s
+925 report [16, 12600, 4, True] loop (16, 12600, 4, '0fe9ccbe78d5') literal (16, 12600, 4, 'e1da409e700b') DIFF 0.3s/6.3s

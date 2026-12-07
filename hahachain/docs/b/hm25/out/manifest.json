@@ -1,0 +1,192 @@
+[
+  {
+    "file": "/workspace/hm25/out/h81-score45-silver.svg",
+    "score": 45,
+    "scoreTier": "Silver",
+    "traitPoints": 32,
+    "traitTier": "Epic",
+    "tags": [
+      "S_30_49",
+      "D_SELF",
+      "D_FATAL_RIGHT",
+      "G_COMPACT",
+      "W_START_DOWN",
+      "W_FAR_START",
+      "H_EARLY_100",
+      "H_EARLY_1000",
+      "H_SQUARE"
+    ],
+    "badges": [
+      "H_EARLY_100",
+      "H_SQUARE",
+      "H_EARLY_1000",
+      "G_COMPACT",
+      "W_FAR_START"
+    ],
+    "bytes": 17821
+  },
+  {
+    "file": "/workspace/hm25/out/chain-1-score66-gold.svg",
+    "score": 66,
+    "scoreTier": "Gold",
+    "traitPoints": 104,
+    "traitTier": "Mythic",
+    "tags": [
+      "S_50_69",
+      "S_PALINDROME",
+      "S_REPDIGIT",
+      "D_SELF",
+      "D_FATAL_LEFT",
+      "W_START_DOWN",
+      "H_GENESIS",
+      "H_FOUNDER",
+      "H_EARLY_100",
+      "H_EARLY_1000",
+      "H_POW2",
+      "H_FIBONACCI",
+      "H_SQUARE",
+      "H_CUBE",
+      "R_STEPS_SUFFIX",
+      "X_LONG_RUN_25"
+    ],
+    "badges": [
+      "H_GENESIS",
+      "H_FOUNDER",
+      "H_POW2",
+      "H_FIBONACCI",
+      "H_CUBE",
+      "H_EARLY_100"
+    ],
+    "bytes": 20969
+  },
+  {
+    "file": "/workspace/hm25/out/chain-4-score19-bronze.svg",
+    "score": 19,
+    "scoreTier": "Bronze",
+    "traitPoints": 58,
+    "traitTier": "Mythic",
+    "tags": [
+      "S_10_29",
+      "S_PRIME",
+      "D_OBSTACLE",
+      "D_FATAL_RIGHT",
+      "W_START_UP",
+      "H_FOUNDER",
+      "H_EARLY_100",
+      "H_EARLY_1000",
+      "H_POW2",
+      "H_SQUARE",
+      "M_STRAIGHT8"
+    ],
+    "badges": [
+      "H_FOUNDER",
+      "H_POW2",
+      "H_EARLY_100",
+      "H_SQUARE",
+      "H_EARLY_1000",
+      "M_STRAIGHT8"
+    ],
+    "bytes": 15448
+  },
+  {
+    "file": "/workspace/hm25/out/chain-31-score80-platinum.svg",
+    "score": 80,
+    "scoreTier": "Platinum",
+    "traitPoints": 21,
+    "traitTier": "Rare",
+    "tags": [
+      "S_70_89",
+      "S_TEN_MULT",
+      "D_SELF",
+      "D_FATAL_LEFT",
+      "G_TALL",
+      "W_START_DOWN",
+      "H_EARLY_100",
+      "H_EARLY_1000",
+      "X_LONG_RUN_25"
+    ],
+    "badges": [
+      "H_EARLY_100",
+      "H_EARLY_1000",
+      "G_TALL",
+      "S_TEN_MULT",
+      "X_LONG_RUN_25"
+    ],
+    "bytes": 21598
+  },
+  {
+    "file": "/workspace/hm25/out/chain-7-score2-bronze.svg",
+    "score": 2,
+    "scoreTier": "Bronze",
+    "traitPoints": 34,
+    "traitTier": "Legendary",
+    "tags": [
+      "S_1_9",
+      "S_POW2",
+      "S_PRIME",
+      "T_SPRINT",
+      "D_OBSTACLE",
+      "D_FATAL_LEFT",
+      "D_BORDER",
+      "W_START_UP",
+      "H_FOUNDER",
+      "H_EARLY_100",
+      "H_EARLY_1000"
+    ],
+    "badges": [
+      "H_FOUNDER",
+      "H_EARLY_100",
+      "H_EARLY_1000",
+      "T_SPRINT",
+      "S_POW2",
+      "S_PRIME"
+    ],
+    "bytes": 15174
+  },
+  {
+    "file": "/workspace/hm25/out/testv2-93-diamond.svg",
+    "score": 93,
+    "scoreTier": "Diamond",
+    "traitPoints": 7,
+    "traitTier": "Common",
+    "tags": [
+      "S_90_99",
+      "D_SELF",
+      "D_FATAL_UP",
+      "G_WIDE",
+      "W_START_RIGHT",
+      "M_STRAIGHT8",
+      "X_DROUGHT_100"
+    ],
+    "badges": [
+      "G_WIDE",
+      "X_DROUGHT_100",
+      "M_STRAIGHT8"
+    ],
+    "bytes": 23545
+  },
+  {
+    "file": "/workspace/hm25/out/testv2-score44-par.svg",
+    "score": 44,
+    "scoreTier": "Silver",
+    "traitPoints": 4,
+    "traitTier": "Common",
+    "tags": [
+      "S_30_49",
+      "S_PAR",
+      "S_PALINDROME",
+      "S_REPDIGIT",
+      "D_SELF",
+      "D_FATAL_RIGHT",
+      "W_START_LEFT",
+      "X_LONG_RUN_25"
+    ],
+    "badges": [
+      "S_PAR",
+      "S_REPDIGIT",
+      "S_PALINDROME",
+      "X_LONG_RUN_25"
+    ],
+    "bytes": 17862
+  }
+]

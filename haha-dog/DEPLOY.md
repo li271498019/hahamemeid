@@ -23,8 +23,9 @@ Haha AI，链上运行的 AI 大模型。本文件给部署人（D）按顺序�
 ## 1. 拉取
 
 ```bash
-git clone https://github.com/li271498019/hahamemeid.git
-cd hahamemeid
+git clone https://github.com/li271498019/hahameme.git
+cd hahameme
+git checkout <PR 分支>
 ```
 
 ## 2. 测试
@@ -82,18 +83,9 @@ forge verify-contract <MARKET> src/hahadog/HahaDogMarket.sol:HahaDogMarket --cha
   --constructor-args $(cast abi-encode "constructor(address,address)" <DOG> 0x57A76124bC919F7509bEb54924E8448258De90df)
 ```
 
-## 5. 公布哈希与主网地址
+## 5. 公布哈希
 
-BSC 主网（chainId 56）已部署，四个合约均不可升级：
-
-| 合约 | 地址 |
-|---|---|
-| HahaDogModel | `0x3277990797Ed8B15B3674ee0C557011F5a1eCCC9` |
-| HahaDogRenderer | `0xCA760D9D3E76DcDC7AC6bcc55D53346b8a2c107E` |
-| HahaDog | `0x26f88A5db4925e9aFa35B1096FdD6DBa09f056c6` |
-| HahaDogMarket | `0xD7F5502Bd7a52E17959bF4b7F1180f6e3611fd49` |
-
-同时公布以下哈希（任何人可自行核对）：
+部署后公布以下内容（任何人可自行核对）：
 
 - 模型权重 keccak256：`0x1d2239644b5273c4f1925c489d32900a564262bce6597f94a929489cfbe58078`
   （文件 `haha-dog/model/weights-int8.json` 原始字节的 keccak256）

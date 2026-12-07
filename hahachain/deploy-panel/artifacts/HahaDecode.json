@@ -1,0 +1,182 @@
+{
+  "name": "HahaDecode",
+  "abi": [
+    {
+      "type": "function",
+      "name": "decodePublicValues",
+      "inputs": [
+        {
+          "name": "pvBytes",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pv",
+          "type": "tuple",
+          "internalType": "struct HahaDecode.PublicValues",
+          "components": [
+            {
+              "name": "version",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "chainId",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "chain",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "height",
+              "type": "uint64",
+              "internalType": "uint64"
+            },
+            {
+              "name": "seed",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "modelHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "maxSteps",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "score",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "length",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "steps",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "outcome",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "fatal",
+              "type": "uint8",
+              "internalType": "uint8"
+            },
+            {
+              "name": "finalFood",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "finalBodyPacked",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "actionsPacked",
+              "type": "bytes",
+              "internalType": "bytes"
+            },
+            {
+              "name": "stateRoot",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "actionsHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "gameHash",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "stats",
+              "type": "tuple",
+              "internalType": "struct HahaDecode.ExtraStats",
+              "components": [
+                {
+                  "name": "longestDry",
+                  "type": "uint32",
+                  "internalType": "uint32"
+                },
+                {
+                  "name": "longestStraight",
+                  "type": "uint16",
+                  "internalType": "uint16"
+                },
+                {
+                  "name": "turns",
+                  "type": "uint32",
+                  "internalType": "uint32"
+                },
+                {
+                  "name": "firstFoodStep",
+                  "type": "uint32",
+                  "internalType": "uint32"
+                },
+                {
+                  "name": "foodsIn100",
+                  "type": "uint16",
+                  "internalType": "uint16"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "stats",
+          "type": "tuple",
+          "internalType": "struct HahaDecode.ExtraStats",
+          "components": [
+            {
+              "name": "longestDry",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "longestStraight",
+              "type": "uint16",
+              "internalType": "uint16"
+            },
+            {
+              "name": "turns",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "firstFoodStep",
+              "type": "uint32",
+              "internalType": "uint32"
+            },
+            {
+              "name": "foodsIn100",
+              "type": "uint16",
+              "internalType": "uint16"
+            }
+          ]
+        }
+      ],
+      "stateMutability": "pure"
+    }
+  ],
+  "bytecode": "0x60808060405234601957610636908161001e823930815050f35b5f80fdfe60806040526004361015610011575f80fd5b5f3560e01c632a5ceeff14610024575f80fd5b60203660031901126104825760043567ffffffffffffffff8111610482573660238201121561048257806004013567ffffffffffffffff8111610482578101906024820191368311610482576100786104ef565b5f81525f60208201525f60408201525f60608201525f60808201525f60a08201525f60c08201525f60e08201525f6101008201525f6101208201525f6101408201525f6101608201525f61018082015260606101a082015260606101c08201525f6101e08201525f6102008201525f6102208201526102406100f8610544565b910152610103610544565b506020828203126104825760248201359267ffffffffffffffff8411610482576102e0838501830312610482576101386104ef565b9161014760248686010161056a565b835283850160448101356020850152606401356001600160a01b03811681036104825760408401526084858501013567ffffffffffffffff8116810361048257606084015283850160a4810135608085015260c481013560a08501526101af9060e40161056a565b60c08401526101c36101048686010161057b565b60e08401526101d76101248686010161057b565b6101008401526101ec6101448686010161056a565b6101208401526102016101648686010161058a565b6101408401526102166101848686010161058a565b61016084015261022b6101a48686010161057b565b6101808401526101c4858501013567ffffffffffffffff811161048257826024610259928888010101610598565b6101a08401526101e4858501013567ffffffffffffffff81116104825760a0926024610289928888010101610598565b6101c08401528385016102048101356101e0850152610224810135610200850152610244810135610220850152900361023f190112610482576103296102e461047e946102d4610524565b946102e46102648383010161056a565b86526102f56102848383010161057b565b60208701526103096102a48383010161056a565b604087015261031d6102c48383010161056a565b6060870152010161057b565b60808301528161024082015260405192839260c0845263ffffffff83511660c0850152602083015160e085015260018060a01b0360408401511661010085015267ffffffffffffffff606084015116610120850152608083015161014085015260a083015161016085015263ffffffff60c08401511661018085015261ffff60e0840151166101a085015261ffff610100840151166101c085015263ffffffff610120840151166101e085015260ff6101408401511661020085015260ff6101608401511661022085015261ffff6101808401511661024085015261047461024061044261042a6101a08701516102e06102608a01526103a0890190610486565b6101c087015188820360bf19016102808a0152610486565b946101e08101516102a08801526102008101516102c08801526102208101516102e088015201516103008601906104aa565b60208401906104aa565b0390f35b5f80fd5b805180835260209291819084018484015e5f828201840152601f01601f1916010190565b61ffff6080809263ffffffff815116855282602082015116602086015263ffffffff604082015116604086015263ffffffff6060820151166060860152015116910152565b60405190610260820182811067ffffffffffffffff82111761051057604052565b634e487b7160e01b5f52604160045260245ffd5b6040519060a0820182811067ffffffffffffffff82111761051057604052565b61054c610524565b905f82525f60208301525f60408301525f60608301525f6080830152565b359063ffffffff8216820361048257565b359061ffff8216820361048257565b359060ff8216820361048257565b81601f820112156104825780359067ffffffffffffffff82116105105760405192601f8301601f19908116603f0116840167ffffffffffffffff811185821017610510576040528284526020838301011161048257815f92602080930183860137830101529056fea2646970667358221220d14afb8f4fb0b684ccf66c2322adc5230df998be97db59e2031be005deefc03764736f6c634300081c0033",
+  "linkReferences": []
+}

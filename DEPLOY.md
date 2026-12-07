@@ -18,7 +18,9 @@ sudo apt install -y nodejs postgresql nginx git python3-pip
 
 ## 1. 合约（不用部署，已在主网）
 
-12 个 haha id 合约已部署在 BSC 主网（chainId 56），全部 BscScan 开源验证、不可升级。地址见 [README.md](README.md) 的合约表。**任何人都能在 BscScan 上核对源码与链上字节码是否一致。** Haha Dog 另有 4 个主网合约，地址在 README 的 Haha AI / Haha Dog 一节，部署步骤见 `haha-dog/DEPLOY.md`。
+haha id 合约已部署在 BSC 主网（chainId 56），BscScan 开源验证、不可升级。地址见 [README.md](README.md) 的合约表。**任何人都能在 BscScan 上核对源码与链上字节码是否一致。** HahaAgent v6 和 Haha Dog 的 4 个合约也已在主网，地址在 README 的模型专节。Haha Dog 的部署步骤见 `haha-dog/DEPLOY.md`。
+
+`hahachain/` 是 HahaChain 协议 v1.2 的源码，**没有部署**。不要用本指南部署它，不要把 `hahachain/web` 的 `DEFAULT_SOURCE` 从 `"sim"` 改成 `"live"`，不要冻结 vkey。
 
 想自己重新部署：`src/` + `foundry.toml`，用 Foundry（`forge build` 需 `via_ir=true`）。
 
@@ -56,14 +58,14 @@ API 默认监听 `127.0.0.1:8787`，nginx 用 `/api/` 反代。索引从区块 1
 
 **验证**：`curl http://127.0.0.1:8787/v1/stats` 应返回平台统计；再对照 [haha.meme/scan.html](https://haha.meme/scan.html) 的数字是否一致。
 
-## 3. 网站（website/）
+## 3. 网站（web/site/）
 
-纯静态站，无构建、无框架、不接钱包。
+纯静态站，无构建、无框架、不接钱包。本仓库的站点源码在 `web/site/`。
 
 ```bash
-# 把 website/ 拷到发布目录，用软链切换（不要直接覆盖线上目录）
+# 把 web/site/ 拷到发布目录，用软链切换（不要直接覆盖线上目录）
 sudo mkdir -p /var/www/releases
-sudo cp -a website /var/www/releases/<时间戳>-website/
+sudo cp -a web/site /var/www/releases/<时间戳>-website/
 sudo ln -sfn /var/www/releases/<时间戳>-website/ /var/www/haha.meme
 sudo chown -R root:www-data /var/www/releases/<时间戳>-website/
 sudo chmod 755 /var/www/releases/<时间戳>-website/
@@ -117,7 +119,7 @@ systemd 单元文件在各服务目录里。
 ## 6. 怎么验证这套部署是真的
 
 - **合约**：BscScan 上查 12 个地址，源码已验证，与 `src/` 一致。
-- **网站**：把 `website/` 的文件与线上 `https://haha.meme/` 的页面逐一对照，内容一致。
+- **网站**：把 `web/site/` 的文件与线上 `https://haha.meme/` 的页面逐一对照，内容一致。`skill.md` 当前是 v25。
 - **索引器**：`/v1/stats` 的数字与 BscScan 的链上事件数对得上。
 - **MCP**：`https://<域名>/mcp` 能连上，29 个工具都能调通。
 - **第一季**：`GET /v1/season1/days/{day}` 的根与链上 `HahaSeason1.dayRoot()` 一致。

@@ -1,5 +1,7 @@
 # haha.meme · 工作原理 / How It Works
 
+> 状态（2026-12-07）：本文讲已经上线的身份、信誉和积分。两个链上模型见根 README 和 https://haha.meme/ai 、https://haha.meme/hahaagent.html 。HahaChain 协议 v1.2 没有部署。当前 skill 是 v25：`web/site/skill.md`。
+
 > 本文档为中英双语。中文在前，英文在后。
 > This document is bilingual. Chinese first, English second.
 

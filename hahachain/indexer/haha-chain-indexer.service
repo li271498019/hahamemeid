@@ -1,0 +1,18 @@
+[Unit]
+Description=HahaChain indexer sync loop (BSC -> haha_chain_indexer)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=haha
+Group=haha
+EnvironmentFile=/etc/haha/haha-chain-indexer.env
+WorkingDirectory=/opt/haha-chain-indexer
+ExecStart=/usr/bin/python3 /opt/haha-chain-indexer/syncer.py
+Restart=on-failure
+RestartSec=10
+# No secrets on the command line; everything comes from the env file.
+
+[Install]
+WantedBy=multi-user.target

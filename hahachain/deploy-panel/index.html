@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HahaChain 部署面板（BSC 主网）</title>
+<script src="vendor/ethers-5.7.2.umd.min.js"></script>
+<script src="deploy-logic.js"></script>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --border: #30363d; --fg: #e6edf3;
+    --muted: #8b949e; --accent: #f0b90b; --ok: #3fb950; --err: #f85149; --warn: #d29922;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.5; padding: 24px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 0 0 12px; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 16px; margin-bottom: 16px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  button { background: var(--accent); color: #000; border: none; border-radius: 6px;
+    padding: 8px 16px; font-weight: 600; cursor: pointer; font-size: 14px; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button.secondary { background: #21262d; color: var(--fg); border: 1px solid var(--border); }
+  .muted { color: var(--muted); font-size: 12px; }
+  .mono { font-family: "SF Mono", Consolas, monospace; font-size: 12px; word-break: break-all; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+  .tag.ok { background: #12261e; color: var(--ok); }
+  .tag.pending { background: #2a2414; color: var(--warn); }
+  .tag.err { background: #2d1b1b; color: var(--err); }
+  .arg-label { color: var(--muted); font-size: 12px; display: block; margin-top: 8px; }
+  .arg-input { width: 100%; background: #0d1117; color: var(--fg); border: 1px solid var(--border);
+    border-radius: 6px; padding: 8px; font-family: "SF Mono", Consolas, monospace; font-size: 13px; }
+  .arg-help { color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .addr { color: #58a6ff; }
+  .banner { border-left: 4px solid var(--warn); background: #2a2414; padding: 12px 16px;
+    border-radius: 6px; margin-bottom: 16px; font-size: 13px; white-space: pre-wrap; }
+  .banner.ok { border-left-color: var(--ok); background: #12261e; }
+  .banner.err { border-left-color: var(--err); background: #2d1b1b; }
+  .step { display: flex; justify-content: space-between; gap: 12px; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .step-title { display: flex; align-items: center; gap: 10px; }
+  .step-num { background: #21262d; border-radius: 50%; width: 24px; height: 24px;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+  .step-num.active { background: var(--accent); color: #000; }
+  pre { background: #0d1117; border: 1px solid var(--border); border-radius: 6px; padding: 12px;
+    overflow-x: auto; font-size: 12px; white-space: pre-wrap; word-break: break-all; }
+  .review-row { display: grid; grid-template-columns: 42px 160px 1fr; gap: 8px; padding: 6px 0;
+    border-bottom: 1px solid var(--border); font-size: 13px; }
+</style>
+</head>
+<body>
+  <h1>HahaChain 部署面板</h1>
+  <div class="sub">BSC 主网（chainId 56）· 浏览器钱包签名 · 无私钥 · v1.2 十五个构造参数</div>
+
+  <div class="banner" id="safetyBanner">
+    本面板只在 chainId 56 上签名。Runner 和 Renderer 若是 address(0) 或没有代码，会被硬性阻止。
+    programVkey 留空，空值或全 0 也会被硬性阻止。没有任何「仍然继续」的入口。
+    Vault 用 CREATE 预测（HahaChain 的下一笔 nonce + 1），预测时它还没有代码，所以不做无代码检查。
+  </div>
+  <div class="banner err" id="errorBanner" style="display:none"></div>
+
+  <div class="card">
+    <div class="row">
+      <button id="connectBtn" type="button">连接钱包</button>
+      <button id="disconnectBtn" class="secondary" type="button" disabled>断开</button>
+      <span id="accountLabel" class="muted">未连接</span>
+    </div>
+    <div class="muted" style="margin-top:8px" id="networkLabel"></div>
+  </div>
+
+  <div class="card">
+    <h2>部署清单</h2>
+    <div class="muted" style="margin-bottom:8px">HahaDecode 是链接进 HahaChain 的库，先部署它。五个业务合约的顺序是 Tags → Runner → Renderer → 预测 Vault → HahaChain → Vault。</div>
+    <div id="steps"></div>
+    <div id="predictOut" class="mono" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card" id="argCard" style="display:none">
+    <h2 id="argTitle">构造参数</h2>
+    <div id="argForm"></div>
+    <div class="row" style="margin-top:12px">
+      <button id="reviewBtn" type="button">核对参数（不发交易）</button>
+      <button id="cancelBtn" class="secondary" type="button">取消</button>
+    </div>
+  </div>
+
+  <div class="card" id="reviewCard" style="display:none">
+    <h2>签名前核对</h2>
+    <div class="muted" style="margin-bottom:8px">下面是将要送进构造函数的值和 ABI 编码。交易使用原始创建字节码，由 ethers v5 的 deploy(...参数) 编码一次。这段编码不会再拼进字节码。</div>
+    <div id="reviewBody"></div>
+    <div class="row" style="margin-top:12px">
+      <button id="signBtn" type="button" disabled>签名并部署</button>
+      <button id="reviseBtn" class="secondary" type="button">返回修改</button>
+    </div>
+  </div>
+
+  <div class="card" id="resultCard" style="display:none">
+    <h2>已部署地址</h2>
+    <table id="resultTable">
+      <thead><tr><th>合约</th><th>地址</th><th>交易</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="row" style="margin-top:12px">
+      <button id="copyListBtn" class="secondary" type="button">复制地址清单</button>
+    </div>
+    <pre id="verifyOut" style="display:none"></pre>
+  </div>
+
+<script>
+var BSC_CHAIN_ID = 56;
+var manifest = null;
+var artifacts = {};
+var activeStep = null;
+var state = {
+  provider: null,
+  signer: null,
+  deployed: {},
+  previewVault: "",
+  pinnedVault: "",
+  reviewed: null,
+  records: [],
+  hahaToken: ""
+};
+
+function $(id) { return document.getElementById(id); }
+
+function el(tag, className, text) {
+  var node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+function keccak(hex) { return ethers.utils.keccak256(hex); }
+
+function showError(messages) {
+  var banner = $("errorBanner");
+  var text = Array.isArray(messages) ? messages.join("\n") : String(messages || "");
+  if (!text) {
+    banner.style.display = "none";
+    banner.textContent = "";
+    return;
+  }
+  banner.style.display = "block";
+  banner.textContent = text;
+}
+
+function currentStepIndex() {
+  for (var i = 0; i < manifest.order.length; i++) {
+    if (!state.deployed[manifest.order[i].name]) return i;
+  }
+  return manifest.order.length;
+}
+
+function short(value) {
+  if (!value) return "";
+  return value.slice(0, 6) + "…" + value.slice(-4);
+}
+
+async function loadArtifacts() {
+  manifest = await fetch("artifacts/manifest.json", { cache: "no-store" }).then(function (r) { return r.json(); });
+  var chain = manifest.order.find(function (step) { return step.name === "HahaChain"; });
+  var shape = HahaDeploy.assertV12HahaChain(chain);
+  if (!shape.ok) throw new Error(shape.error);
+  for (var i = 0; i < manifest.order.length; i++) {
+    var step = manifest.order[i];
+    if (step.kind !== "deploy") continue;
+    artifacts[step.name] = await fetch("artifacts/" + step.name + ".json", { cache: "no-store" }).then(function (r) { return r.json(); });
+    var match = HahaDeploy.assertManifestMatchesAbi(step, artifacts[step.name].abi);
+    if (!match.ok) throw new Error(match.error);
+  }
+}
+
+async function connect() {
+  if (!window.ethereum) {
+    showError("没有检测到浏览器钱包。");
+    return;
+  }
+  state.provider = new ethers.providers.Web3Provider(window.ethereum);
+  await state.provider.send("eth_requestAccounts", []);
+  state.signer = state.provider.getSigner();
+  bindChainListener();
+  var addr = await state.signer.getAddress();
+  var net = await state.provider.getNetwork();
+  $("accountLabel").textContent = "已连接：" + addr;
+  setNetworkLabel(net);
+  $("connectBtn").disabled = true;
+  $("disconnectBtn").disabled = false;
+  renderSteps();
+}
+
+function bindChainListener() {
+  if (!window.ethereum || window.ethereum.__hahaChainBound) return;
+  window.ethereum.__hahaChainBound = true;
+  window.ethereum.on("chainChanged", async function () {
+    state.provider = new ethers.providers.Web3Provider(window.ethereum);
+    state.signer = state.provider.getSigner();
+    state.reviewed = null;
+    $("signBtn").disabled = true;
+    var net = await state.provider.getNetwork();
+    setNetworkLabel(net);
+  });
+}
+
+function setNetworkLabel(net) {
+  var id = Number(net.chainId);
+  $("networkLabel").textContent = id === BSC_CHAIN_ID
+    ? "chainId 56（BSC 主网）"
+    : "chainId " + id + "。此面板只在 chainId 56 上签名。";
+}
+
+function disconnect() {
+  state.provider = null;
+  state.signer = null;
+  state.deployed = {};
+  state.previewVault = "";
+  state.pinnedVault = "";
+  state.reviewed = null;
+  state.records = [];
+  state.hahaToken = "";
+  activeStep = null;
+  $("accountLabel").textContent = "未连接";
+  $("networkLabel").textContent = "";
+  $("connectBtn").disabled = false;
+  $("disconnectBtn").disabled = true;
+  $("argCard").style.display = "none";
+  $("reviewCard").style.display = "none";
+  $("resultCard").style.display = "none";
+  $("predictOut").textContent = "";
+  showError("");
+  renderSteps();
+}
+
+function renderSteps() {
+  var root = $("steps");
+  root.textContent = "";
+  var current = currentStepIndex();
+  manifest.order.forEach(function (step, index) {
+    var row = el("div", "step");
+    var title = el("div", "step-title");
+    var num = el("span", "step-num" + (index === current ? " active" : ""), String(index + 1));
+    var text = el("div");
+    text.appendChild(el("div", null, step.title));
+    var detail = step.kind === "predict"
+      ? "不发交易 · 计算 nonce+1"
+      : step.name + " · " + step.args.length + " 个参数";
+    text.appendChild(el("div", "muted", detail));
+    title.appendChild(num);
+    title.appendChild(text);
+    row.appendChild(title);
+    var side = el("div", "row");
+    if (state.deployed[step.name]) {
+      side.appendChild(el("span", "tag ok", step.kind === "predict" ? "已预测" : "已部署 " + short(state.deployed[step.name])));
+    } else if (index === current) {
+      side.appendChild(el("span", "tag pending", "当前"));
+      var button = el("button", null, step.kind === "predict" ? "预测地址" : "填写参数");
+      button.type = "button";
+      button.addEventListener("click", function () {
+        if (step.kind === "predict") runPredict();
+        else openArgForm(step.name);
+      });
+      side.appendChild(button);
+    } else {
+      side.appendChild(el("span", "tag pending", "排队"));
+    }
+    row.appendChild(side);
+    root.appendChild(row);
+  });
+}
+
+function resolveDefault(arg) {
+  if (arg.source === "predictedVault") return state.previewVault || "";
+  if (arg.source && state.deployed[arg.source]) return state.deployed[arg.source];
+  if (arg.default == null) return "";
+  return String(arg.default);
+}
+
+async function openArgForm(name) {
+  if (!state.signer) { showError("请先连接钱包。"); return; }
+  activeStep = manifest.order.find(function (step) { return step.name === name; });
+  showError("");
+  state.reviewed = null;
+  $("signBtn").disabled = true;
+  $("reviewCard").style.display = "none";
+  if (activeStep.name === "HahaChain") await refreshVaultPreview();
+  $("argTitle").textContent = activeStep.title;
+  var form = $("argForm");
+  form.textContent = "";
+  activeStep.args.forEach(function (arg, index) {
+    var wrap = el("div");
+    var labelText = (activeStep.name === "HahaChain" ? (index + 1) + ". " : "") + arg.name + " (" + arg.type + ")";
+    var label = el("label", "arg-label", labelText);
+    var input = document.createElement("input");
+    input.className = "arg-input";
+    input.dataset.arg = arg.name;
+    input.dataset.type = arg.type;
+    input.value = resolveDefault(arg);
+    input.spellcheck = false;
+    input.autocomplete = "off";
+    if (arg.name === "programVkey") input.placeholder = "冻结后粘贴，不要预填";
+    if (arg.readonly || arg.check === "predicted-vault") input.readOnly = true;
+    label.appendChild(input);
+    wrap.appendChild(label);
+    wrap.appendChild(el("div", "arg-help", arg.help || ""));
+    form.appendChild(wrap);
+  });
+  $("argCard").style.display = "block";
+}
+
+async function refreshVaultPreview() {
+  var addr = await state.signer.getAddress();
+  var nonce = await state.provider.getTransactionCount(addr, "pending");
+  state.previewVault = HahaDeploy.predictCreateAddress(addr, HahaDeploy.vaultNonce(nonce), keccak);
+  var input = document.querySelector('#argForm input[data-arg="vault"]');
+  if (input) input.value = state.previewVault;
+  return { deployer: addr, nonce: nonce, vault: state.previewVault };
+}
+
+function readForm() {
+  var raw = {};
+  var inputs = document.querySelectorAll("#argForm .arg-input");
+  inputs.forEach(function (input) {
+    var value = input.value.trim();
+    if (input.dataset.type === "address" && value && ethers.utils.isAddress(value)) {
+      value = ethers.utils.getAddress(value);
+    }
+    raw[input.dataset.arg] = value;
+  });
+  return raw;
+}
+
+async function prepare(step) {
+  if (!state.signer) return { ok: false, errors: ["请先连接钱包。"] };
+  var net = await state.provider.getNetwork();
+  if (Number(net.chainId) !== BSC_CHAIN_ID) {
+    return { ok: false, errors: ["当前不是 BSC 主网（chainId 56）。面板不会发送这笔交易。"] };
+  }
+  var raw = readForm();
+  var deployer = await state.signer.getAddress();
+  var nonce = await state.provider.getTransactionCount(deployer, "pending");
+  var predictedVault = null;
+  if (step.name === "HahaChain") {
+    predictedVault = HahaDeploy.predictCreateAddress(deployer, HahaDeploy.vaultNonce(nonce), keccak);
+    raw.vault = ethers.utils.getAddress(predictedVault);
+    state.previewVault = predictedVault;
+    var vaultInput = document.querySelector('#argForm input[data-arg="vault"]');
+    if (vaultInput) vaultInput.value = predictedVault;
+  }
+  if (step.name === "HahaChainVault") {
+    var freshVault = HahaDeploy.predictCreateAddress(deployer, nonce, keccak);
+    if (!state.pinnedVault || freshVault !== state.pinnedVault.toLowerCase()) {
+      return { ok: false, errors: ["当前 nonce 的 CREATE 地址已经不是 HahaChain 里钉住的 Vault。不要部署。请确认中间没有从同一个地址发出别的交易。"] };
+    }
+  }
+  var codeMap = {};
+  async function remember(address) {
+    if (!HahaDeploy.isHexAddress(address) || HahaDeploy.isZeroAddress(address)) return;
+    var key = address.toLowerCase();
+    if (codeMap[key] == null) codeMap[key] = await state.provider.getCode(address);
+  }
+  for (var i = 0; i < step.args.length; i++) {
+    if (step.args[i].check === "linked-code" || step.args[i].check === "deployed-chain") {
+      await remember(raw[step.args[i].name]);
+    }
+  }
+  var artifact = artifacts[step.name];
+  var linkErrors = [];
+  var links = artifact.linkReferences || [];
+  for (var j = 0; j < links.length; j++) {
+    var linkAddr = state.deployed[links[j].name];
+    await remember(linkAddr);
+    var linkedCheck = HahaDeploy.validateLinkedCode(links[j].name, linkAddr, codeMap[(linkAddr || "").toLowerCase()]);
+    if (!linkedCheck.ok) linkErrors.push(linkedCheck.error);
+  }
+  var validated = HahaDeploy.validateStep(step, raw, {
+    predictedVault: predictedVault,
+    deployedChain: state.deployed.HahaChain,
+    codeAt: function (address) { return codeMap[String(address || "").toLowerCase()]; }
+  });
+  var errors = linkErrors.concat(validated.errors || []);
+  if (!validated.ok || linkErrors.length) return { ok: false, errors: errors };
+  var abiMatch = HahaDeploy.assertManifestMatchesAbi(step, artifact.abi);
+  if (!abiMatch.ok) return { ok: false, errors: [abiMatch.error] };
+  var linked = HahaDeploy.linkLibraries(artifact.bytecode, links, state.deployed);
+  if (!linked.ok) return { ok: false, errors: [linked.error] };
+  var iface = new ethers.utils.Interface(artifact.abi);
+  var ethersValues = validated.values.map(function (value, index) {
+    return step.args[index].type === "uint256" ? ethers.BigNumber.from(value) : value;
+  });
+  var encoded = ethersValues.length ? iface.encodeDeploy(ethersValues) : "0x";
+  var fingerprint = ethers.utils.keccak256(ethers.utils.toUtf8Bytes(JSON.stringify({
+    name: step.name,
+    values: validated.values,
+    encoded: encoded,
+    bytecode: linked.bytecode,
+    predictedVault: predictedVault,
+    pinnedVault: state.pinnedVault || ""
+  })));
+  return {
+    ok: true,
+    errors: [],
+    step: step,
+    values: validated.values,
+    ethersValues: ethersValues,
+    display: validated.display,
+    bytecode: linked.bytecode,
+    encoded: encoded,
+    predictedVault: predictedVault,
+    nonce: nonce,
+    deployer: deployer,
+    fingerprint: fingerprint,
+    abi: artifact.abi
+  };
+}
+
+function renderReview(packet) {
+  var body = $("reviewBody");
+  body.textContent = "";
+  body.appendChild(el("div", "muted", "部署者 " + packet.deployer + " · 下一笔 nonce " + packet.nonce));
+  if (packet.predictedVault) {
+    body.appendChild(el("div", "mono", "预测 Vault（nonce " + HahaDeploy.vaultNonce(packet.nonce) + "）" + packet.predictedVault));
+  }
+  packet.display.forEach(function (row) {
+    var line = el("div", "review-row");
+    line.appendChild(el("span", "muted", String(row.index)));
+    line.appendChild(el("span", null, row.name));
+    line.appendChild(el("span", "mono", row.value));
+    body.appendChild(line);
+  });
+  body.appendChild(el("div", "arg-label", "ABI 编码后的构造参数"));
+  body.appendChild(el("pre", null, packet.encoded));
+  body.appendChild(el("div", "muted", "创建字节码 " + ((packet.bytecode.length - 2) / 2) + " 字节（已链接，不含构造参数）。"));
+  $("reviewCard").style.display = "block";
+  $("signBtn").disabled = false;
+}
+
+async function onReview() {
+  showError("");
+  var packet = await prepare(activeStep);
+  if (!packet.ok) {
+    state.reviewed = null;
+    $("signBtn").disabled = true;
+    $("reviewCard").style.display = "none";
+    showError(packet.errors);
+    return;
+  }
+  state.reviewed = packet;
+  renderReview(packet);
+}
+
+async function onSign() {
+  if (!activeStep || !state.reviewed) {
+    showError("请先核对参数。交易没有发送。");
+    return;
+  }
+  $("signBtn").disabled = true;
+  var packet;
+  try {
+    packet = await prepare(activeStep);
+  } catch (error) {
+    showError(error.message || String(error));
+    return;
+  }
+  if (!packet.ok) {
+    state.reviewed = null;
+    showError(packet.errors);
+    return;
+  }
+  if (packet.fingerprint !== state.reviewed.fingerprint) {
+    state.reviewed = null;
+    $("reviewCard").style.display = "none";
+    showError("参数或 nonce 已经变了。请重新核对。这笔交易没有发送。");
+    return;
+  }
+  try {
+    // ethers v5 encodes constructor args inside deploy(). Pass the raw
+    // creation bytecode (library-linked, no args) and the values once.
+    var factory = new ethers.ContractFactory(packet.abi, packet.bytecode, state.signer);
+    var child = await factory.deploy(...packet.ethersValues);
+    var receipt = await child.deployTransaction.wait();
+    var address = ethers.utils.getAddress(receipt.contractAddress);
+    state.deployed[activeStep.name] = address;
+    var record = {
+      name: activeStep.name,
+      address: address,
+      txHash: receipt.transactionHash,
+      display: packet.display,
+      encoded: packet.encoded
+    };
+    if (activeStep.name === "HahaChain") {
+      var onchainVault = await child.VAULT();
+      record.vault = onchainVault;
+      if (onchainVault.toLowerCase() !== packet.predictedVault) {
+        state.records.push(record);
+        renderSteps();
+        renderResults();
+        showError("HahaChain 已上链，但 VAULT() 与预测地址不一致。不要继续部署 Vault。");
+        return;
+      }
+      state.pinnedVault = packet.predictedVault;
+    }
+    if (activeStep.name === "HahaChainVault") {
+      if (address.toLowerCase() !== state.pinnedVault) {
+        state.records.push(record);
+        renderSteps();
+        renderResults();
+        showError("Vault 的实际地址与 HahaChain 钉住的预测地址不一致。");
+        return;
+      }
+      state.hahaToken = await child.HAHA_TOKEN();
+      record.hahaToken = state.hahaToken;
+    }
+    state.records.push(record);
+    state.reviewed = null;
+    $("argCard").style.display = "none";
+    $("reviewCard").style.display = "none";
+    showError("");
+    renderSteps();
+    renderResults();
+  } catch (error) {
+    $("signBtn").disabled = false;
+    showError(error.reason || error.message || String(error));
+  }
+}
+
+async function runPredict() {
+  if (!state.signer) { showError("请先连接钱包。"); return; }
+  showError("");
+  var addr = await state.signer.getAddress();
+  var nonce = await state.provider.getTransactionCount(addr, "pending");
+  var chain = HahaDeploy.predictCreateAddress(addr, nonce, keccak);
+  var vault = HahaDeploy.predictCreateAddress(addr, HahaDeploy.vaultNonce(nonce), keccak);
+  state.previewVault = vault;
+  state.deployed.PredictVault = vault;
+  $("predictOut").textContent = "部署者 " + addr + "\n下一笔 nonce " + nonce + " → HahaChain " + chain +
+    "\nnonce " + HahaDeploy.vaultNonce(nonce) + " → Vault " + vault +
+    "\nVault 这时还没有代码。HahaChain 签名时会再算一次。";
+  renderSteps();
+}
+
+function renderResults() {
+  if (!state.records.length) return;
+  $("resultCard").style.display = "block";
+  var body = document.querySelector("#resultTable tbody");
+  body.textContent = "";
+  state.records.forEach(function (record) {
+    var row = document.createElement("tr");
+    row.appendChild(el("td", null, record.name));
+    row.appendChild(el("td", "addr mono", record.address));
+    row.appendChild(el("td", "mono", record.txHash));
+    body.appendChild(row);
+  });
+  if (state.pinnedVault) {
+    var vaultRow = document.createElement("tr");
+    vaultRow.appendChild(el("td", null, "预测的 Vault"));
+    vaultRow.appendChild(el("td", "addr mono", state.pinnedVault));
+    vaultRow.appendChild(el("td", "muted", "钉在 HahaChain 里"));
+    body.appendChild(vaultRow);
+  }
+  if (state.hahaToken) {
+    var tokenRow = document.createElement("tr");
+    tokenRow.appendChild(el("td", null, "HAHA（Vault 构造时创建）"));
+    tokenRow.appendChild(el("td", "addr mono", state.hahaToken));
+    tokenRow.appendChild(el("td", "muted", "不是单独一笔部署"));
+    body.appendChild(tokenRow);
+  }
+  var lines = ["# chainId 56", ""];
+  state.records.forEach(function (record) {
+    lines.push(record.name + " " + record.address);
+    lines.push("tx " + record.txHash);
+    lines.push("constructor " + record.encoded);
+    lines.push("");
+  });
+  if (state.deployed.HahaDecode) {
+    lines.push("forge verify 时给 HahaChain 加上 --libraries src/HahaDecode.sol:HahaDecode:" + state.deployed.HahaDecode);
+  }
+  var out = $("verifyOut");
+  out.style.display = "block";
+  out.textContent = lines.join("\n");
+}
+
+function copyList() {
+  var text = $("verifyOut").textContent;
+  navigator.clipboard.writeText(text).then(function () {
+    showError("");
+  }, function () {
+    showError("复制失败。地址清单已经显示在下面。");
+  });
+}
+
+$("connectBtn").addEventListener("click", function () { connect().catch(function (error) { showError(error.message || String(error)); }); });
+$("disconnectBtn").addEventListener("click", disconnect);
+$("reviewBtn").addEventListener("click", function () { onReview().catch(function (error) { showError(error.message || String(error)); }); });
+$("cancelBtn").addEventListener("click", function () {
+  $("argCard").style.display = "none";
+  $("reviewCard").style.display = "none";
+  state.reviewed = null;
+  $("signBtn").disabled = true;
+});
+$("signBtn").addEventListener("click", function () { onSign().catch(function (error) { showError(error.message || String(error)); }); });
+$("reviseBtn").addEventListener("click", function () {
+  $("reviewCard").style.display = "none";
+  state.reviewed = null;
+  $("signBtn").disabled = true;
+});
+$("copyListBtn").addEventListener("click", copyList);
+
+loadArtifacts().then(renderSteps).catch(function (error) {
+  $("steps").appendChild(el("span", "tag err", "加载 artifacts 失败：" + (error.message || error) + "。请先在 hahachain/contracts 运行 forge build，再运行 python3 deploy-panel/export_artifacts.py。"));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+ "note": "Decoded fields of fixtures/h3_groth16.json publicValues. Binds PLACEHOLDER chain 0x...c0de and chainId 56 (not the real HahaChain). height 3 of the placeholder chain.",
+ "version": 1,
+ "chainId": 56,
+ "chain": "0x000000000000000000000000000000000000c0de",
+ "height": 3,
+ "prevGameHash": "0x92ecb224936d69a48b0ae47a9638e811aac2631b1b9171e8fa8f591f12078a3a",
+ "seed": "0xdfcc967a26dce36f3722685bfe2050f831420c90bcfb4992eb3e6319f044433c",
+ "modelHash": "0xd7751bf5d8dba193f4c13bd6740d05cfb11987ef60550be67cc6756c21276550",
+ "maxSteps": 12600,
+ "score": 7,
+ "length": 10,
+ "steps": 143,
+ "outcome": 2,
+ "fatal": 3,
+ "finalFood": 739,
+ "finalBodyPacked": "0x0518061806170616061506140714071308130812",
+ "stateRoot": "0xcadc88c8944a588109a0e0ebc0c639ce5b14925d4388c10a30031892e5d65520",
+ "actionsHash": "0x961389e8e5ae1461a4d6f1800930bdf607ca26487ae88b92d2be6196ca442dc6",
+ "gameHash": "0x4d5eea9e5173523f8c22d0e5a8a582eb7d76f62b22df41fe95c6c553aeb7af2d",
+ "stats": {
+  "longestDry": 43,
+  "longestStraight": 11,
+  "turns": 70,
+  "firstFoodStep": 25,
+  "foodsIn100": 5
+ },
+ "programVkey": "0x008dc8e85879d0f63457adb8f9edf98fba4086fb2ebb4929a7e3fcc6e80a24d2",
+ "publicValuesBytes": 960,
+ "proofBytes": 356,
+ "verifierGas": 260209,
+ "verifier": "0xb69f2584CBcFf99a58C4e7002E8b89Af54a6f4e2"
+}

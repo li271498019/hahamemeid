@@ -1,0 +1,8 @@
+{
+  "name": "hahachain-deploy-panel",
+  "private": true,
+  "description": "Local open-source panel for a later BSC mainnet signing. No secrets and no broadcast targets.",
+  "dependencies": {
+    "ethers": "5.7.2"
+  }
+}

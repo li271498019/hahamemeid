@@ -1,0 +1,85 @@
+name: HahaChain Contracts
+
+on:
+  push:
+    paths:
+      - "hahachain/contracts/**"
+      - "hahachain/prover/fixtures/**"
+      - "hahachain/prover/lib/**"
+  pull_request:
+    paths:
+      - "hahachain/contracts/**"
+      - "hahachain/prover/fixtures/**"
+      - "hahachain/prover/lib/**"
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+
+      - name: Show Forge version
+        run: forge --version
+
+      - name: Build
+        working-directory: hahachain/contracts
+        run: forge build
+        env:
+          FOUNDRY_PROFILE: ci
+
+      - name: Check HahaChain runtime size <= 20480 B
+        working-directory: hahachain/contracts
+        run: |
+          set -euo pipefail
+          forge build --sizes --json > sizes.json
+          # HahaChain 运行时字节码预算 ≤ 20 KB（20,480 B）。其他合约照常受 EIP-170 的 24,576 B 限制。
+          # forge build --sizes --json 输出顶层键为合约名（如 .HahaChain.runtime_size）。
+          haha_size=$(jq -r '.HahaChain.runtime_size // empty' sizes.json)
+          if [ -z "$haha_size" ]; then
+            echo "::error::HahaChain runtime size not found in sizes.json"
+            exit 1
+          fi
+          echo "HahaChain runtime size: $haha_size B (limit 20480 B)"
+          if [ "$haha_size" -gt 20480 ]; then
+            echo "::error::HahaChain runtime size $haha_size B exceeds 20480 B budget"
+            exit 1
+          fi
+        env:
+          FOUNDRY_PROFILE: ci
+
+      - name: Run tests
+        working-directory: hahachain/contracts
+        run: forge test
+        env:
+          FOUNDRY_PROFILE: ci
+
+  slither:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+
+      - name: Install Slither
+        run: pip3 install slither-analyzer
+
+      - name: Run Slither on src/
+        working-directory: hahachain/contracts
+        run: |
+          slither . --filter-paths "test/|script/" --exclude-dependencies
+        env:
+          FOUNDRY_PROFILE: ci

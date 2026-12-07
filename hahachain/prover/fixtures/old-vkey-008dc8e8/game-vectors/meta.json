@@ -1,0 +1,52 @@
+{
+  "files": [
+    {
+      "corpus": "testv2",
+      "games": 500,
+      "path": "testv2-000-499.json",
+      "seedMode": "explicit"
+    },
+    {
+      "corpus": "testv2",
+      "games": 500,
+      "path": "testv2-500-999.json",
+      "seedMode": "explicit"
+    },
+    {
+      "corpus": "genesis-chain",
+      "games": 32,
+      "path": "chain-1-32.json",
+      "seedMode": "chained"
+    },
+    {
+      "corpus": "checkpoints",
+      "every": 20,
+      "games": 20,
+      "path": "steps.json"
+    }
+  ],
+  "genesisSeed": "0x98bd5f74b3de60112d763c48396460a0d4315f4042e28f16b999d79a34f40295",
+  "loopDisagreeSeeds": [
+    84,
+    230,
+    402,
+    498,
+    604,
+    638,
+    682,
+    713,
+    899,
+    925
+  ],
+  "modelHash": "0xd7751bf5d8dba193f4c13bd6740d05cfb11987ef60550be67cc6756c21276550",
+  "placeholder": {
+    "chain": "0x000000000000000000000000000000000000c0de",
+    "chainId": 56,
+    "note": "PLACEHOLDER bindings used for gameHash (not a deployed HahaChain). For test-v2 games seedMode=explicit: height=1, prevGameHash=0, but seed is the test-v2 seed, NOT seed_of(1)=GENESIS_SEED. For the genesis chain seedMode=chained: seed_1=keccak256(\"haha.meme\"), seed_k=keccak256(abi.encode(DOMAIN_SEED, gameHash_{k-1}, k)). Recompute gameHash in Solidity with the same programVkey.",
+    "programVkey": "0x008dc8e85879d0f63457adb8f9edf98fba4086fb2ebb4929a7e3fcc6e80a24d2"
+  },
+  "regenerate": "from prover/:  cargo run --release -p hahachain-tools --bin vectors -- games --out-dir fixtures/game-vectors",
+  "spec": "HAHA_CHAIN_SPEC v1.1 §13.6",
+  "testv2Tag": "haha-greedy-dog-test-v2",
+  "version": 1
+}

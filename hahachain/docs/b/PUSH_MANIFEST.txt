@@ -1,0 +1,257 @@
+HahaChain — B work not yet on main (or newer than main)
+Packed: 2026-12-06 07:35:25 CST (Asia/Shanghai, UTC+8)
+Repo: li271498019/hahameme  (private)  target folder: hahachain/
+Compared against main tree SHA e392b58f5882455de5b1cf7fa21ae3345a30c5a3
+
+IMPORTANT
+  The explorer page (hahachain/web/hahachain.html and siblings) is SOURCE ONLY.
+  Do NOT add it to the public site navigation, sitemap, or skill.md.
+  Do NOT deploy it. L has not approved a HahaChain nav entry or a live deploy.
+  web/README.md already states nav/sitemap/skill.md and server deploy need L's OK.
+
+  prover/M1_NOTES.md is an UPDATE of the file already on main: the local copy is a
+  strict superset (adds HM-19 equivalence-vector and HM-20 optimization sections).
+
+Files in this tarball: 142
+Uncompressed total: 28064930 bytes (26.76 MiB)
+Archive member paths are relative to hahachain/ (extract inside hahachain/).
+MANIFEST.txt sits at the archive root and is not itself a repo path.
+
+COLUMNS: dest-path-relative-to-hahachain/ | bytes | sha256 | source-on-box | note
+--------------------------------------------------------------------------------
+
+## docs/b  (2 files, 2.9 KiB)
+docs/b/kickoff-C.md	1503	0f7582e2f1326f8c4599cf1be1521ce0f28b4d59ffa62f924f3723daec9b43bc	/workspace/haha-chain/kickoff-C.md	B's kickoff note to C
+docs/b/kickoff-D.md	1458	2658218dba5d1ee8d3846b8a568ec31bb72ab39c0d666c5f809a655b51f97af4	/workspace/haha-chain/kickoff-D.md	B's kickoff note to D
+
+## docs/b/hm20  (34 files, 820.7 KiB)
+docs/b/hm20/Cargo.lock.bak	172682	d89a433d23ee4058927f67c6f325a316a14b1d97ea454ba6e3de0844430a001b	/workspace/haha-chain/hm20/Cargo.lock.bak	lockfile backup before guest opt
+docs/b/hm20/proof-pipeline-spec.md	5388	f46aa50af6fb55f58a70a1496cfd27d9b023c379e604f524d50bd11caa427710	/workspace/haha-chain/hm20/proof-pipeline-spec.md	draft of seal/prove split (later became spec v1.2)
+docs/b/hm20/run_exec.sh	478	b0451d1706ae81839b46798e98e2bccdafb9130b59cf9de8d07d26c66eb5b399	/workspace/haha-chain/hm20/run_exec.sh	execute timing helper
+docs/b/hm20/run_mem.sh	457	733c1b7358f387141c3496fd2c20236a8b88dd2b006e31ace2dd1b327ab22f13	/workspace/haha-chain/hm20/run_mem.sh	memory-measure helper
+docs/b/hm20/baseline-src/lib/Cargo.toml	323	172b569c3e966a454b3a76286ca9d36732b146950e48cb5ed1f4d542cc4f6dad	/workspace/haha-chain/hm20/baseline-src/lib/Cargo.toml	pre-optimization prover source snapshot
+docs/b/hm20/baseline-src/lib/src/game.rs	17958	5276d367bd42c89187a5eb750676ba10b3c31b07b91363d2166e985589a260d5	/workspace/haha-chain/hm20/baseline-src/lib/src/game.rs	pre-optimization prover source snapshot
+docs/b/hm20/baseline-src/lib/src/lib.rs	1292	23cc1b65e5bc418ae6017f949f67ab340be743b6386b73f388f9276d3d4a89e3	/workspace/haha-chain/hm20/baseline-src/lib/src/lib.rs	pre-optimization prover source snapshot
+docs/b/hm20/baseline-src/lib/src/model.rs	5996	d9bbca344d865ac8421bd1fd6973641464f8753068e26d1b42070756f3078211	/workspace/haha-chain/hm20/baseline-src/lib/src/model.rs	pre-optimization prover source snapshot
+docs/b/hm20/baseline-src/lib/src/pv.rs	6674	993f92d6087518d768d4b768d571620aa03af73a4fee4cf67349d609f4b4c701	/workspace/haha-chain/hm20/baseline-src/lib/src/pv.rs	pre-optimization prover source snapshot
+docs/b/hm20/baseline-src/lib/src/tag_table.rs	4568	048f7bec0f8d1f0daa8e373ea77db5cf48b1dc167072509450720566c872ab08	/workspace/haha-chain/hm20/baseline-src/lib/src/tag_table.rs	pre-optimization prover source snapshot
+docs/b/hm20/baseline-src/lib/src/tags.rs	12835	335bfaedcf9da5a71aea15bd10bcc350704370f684f1e5abde9c3de7b4c65d36	/workspace/haha-chain/hm20/baseline-src/lib/src/tags.rs	pre-optimization prover source snapshot
+docs/b/hm20/baseline-src/program/Cargo.toml	159	0506338ef8cbd58b0dd58990d2c82b9c37a56e48c20bf5fbbf888977c56e83fc	/workspace/haha-chain/hm20/baseline-src/program/Cargo.toml	pre-optimization prover source snapshot
+docs/b/hm20/baseline-src/program/src/main.rs	529	c37de8f4751067b4ba5bd028fcab40dd3b62588ea5d002aeb624db227c01a9f6	/workspace/haha-chain/hm20/baseline-src/program/src/main.rs	pre-optimization prover source snapshot
+docs/b/hm20/baseline-src/script/Cargo.toml	507	3db9d6b9da1b158d9494b0a5da6a9f103b398dd26b122c58f7beb5193066aff3	/workspace/haha-chain/hm20/baseline-src/script/Cargo.toml	pre-optimization prover source snapshot
+docs/b/hm20/baseline-src/script/build.rs	87	f661e2a562c673fb87a65d735f1e7ddf209bbc72562d8be3f5982f85e034deb2	/workspace/haha-chain/hm20/baseline-src/script/build.rs	pre-optimization prover source snapshot
+docs/b/hm20/baseline-src/script/src/bin/haha_prove.rs	6964	b59ebc9709724ba64f03585d652c6972400f21000a8391d0c0909b93e5b4399d	/workspace/haha-chain/hm20/baseline-src/script/src/bin/haha_prove.rs	pre-optimization prover source snapshot
+docs/b/hm20/round3/prover-interface.pre-v12.md	11012	e3e71147994caf689297f42f25387d72cbbe677951df7ad758c07be2c1307de1	/workspace/haha-chain/hm20/round3/prover-interface.pre-v12.md	v1.2 transition notes / patch
+docs/b/hm20/round3/spec_after_t210u_and_h81.patch	33354	cebaa03e15ce49198b41cceff1f03e101b12f79a90ff2daa5943d29ec54b51cb	/workspace/haha-chain/hm20/round3/spec_after_t210u_and_h81.patch	v1.2 transition notes / patch
+docs/b/hm20/spec12/HAHA_CHAIN_SPEC.v1.2.md	148699	c1bfb206bd5a94155c2de4eb5b735eb6c6b2dbb3397cf574cb02132ad1b6aa75	/workspace/haha-chain/hm20/spec12/HAHA_CHAIN_SPEC.v1.2.md	v1.2 spec assemble scripts and drafts
+docs/b/hm20/spec12/HAHA_CHAIN_SPEC.v1.2.pre-t210u.md	148699	c1bfb206bd5a94155c2de4eb5b735eb6c6b2dbb3397cf574cb02132ad1b6aa75	/workspace/haha-chain/hm20/spec12/HAHA_CHAIN_SPEC.v1.2.pre-t210u.md	v1.2 spec assemble scripts and drafts
+docs/b/hm20/spec12/MSG_TO_D.md	5668	f52399d131cdb40a5f62986c5deb24b3e8b2a804804711fd1b94f81125899bbd	/workspace/haha-chain/hm20/spec12/MSG_TO_D.md	v1.2 spec assemble scripts and drafts
+docs/b/hm20/spec12/MSG_TO_L.md	1518	ea0b5cf96d01c4b6f4f9fe8a3c2f23a55ca356f00785fb0e3d6a87ae7468d4fb	/workspace/haha-chain/hm20/spec12/MSG_TO_L.md	v1.2 spec assemble scripts and drafts
+docs/b/hm20/spec12/build.py	236	f4cdb13f1d8da2e9267192a520e6cee8d0f5816a344e1854ce3c912ae7d5e301	/workspace/haha-chain/hm20/spec12/build.py	v1.2 spec assemble scripts and drafts
+docs/b/hm20/spec12/partA.py	21986	61303bb3591d335e2992dca0d3725f59376b2fdc3f582c7156d491b8b0ba1b65	/workspace/haha-chain/hm20/spec12/partA.py	v1.2 spec assemble scripts and drafts
+docs/b/hm20/spec12/partB.py	21600	7f03b020541bb13c911983b51e15e234c65ac9e9cc79e2c046fc4f7ede746a73	/workspace/haha-chain/hm20/spec12/partB.py	v1.2 spec assemble scripts and drafts
+docs/b/hm20/spec12/partC.py	14746	6dabb12ae1f53c0cee48855cae8d58f5edc6c9b1159e82408420eb9fb3393458	/workspace/haha-chain/hm20/spec12/partC.py	v1.2 spec assemble scripts and drafts
+docs/b/hm20/spec12/partD.py	1120	5b8d7d5e392bc74677ecf9077f76ccd5b293bdcadcd5c358b9d01f33b0538599	/workspace/haha-chain/hm20/spec12/partD.py	v1.2 spec assemble scripts and drafts
+docs/b/hm20/spec12/partE.py	9450	b3acf6a6e3441272ed2adddcb657b1314a9adff30b2c67690bd59d73ff3e10ac	/workspace/haha-chain/hm20/spec12/partE.py	v1.2 spec assemble scripts and drafts
+docs/b/hm20/spec12/splice.py	1234	350b03fae88fa48c9d0f573de385dcf3890f8da61948f1d83fd545aa695b153f	/workspace/haha-chain/hm20/spec12/splice.py	v1.2 spec assemble scripts and drafts
+docs/b/hm20/src/HahaChain.183.sol	28215	770ee430a503f059117a5fc7d39206489a875d8f0b779e6269cea0a5c484d663	/workspace/haha-chain/hm20/src/HahaChain.183.sol	historical contract/spec snapshot used in review
+docs/b/hm20/src/HahaChain.sol	27334	d31e94a436a2860e86f6e187cec1d899c0bb04a62267d959d2e5e0b7affb7e49	/workspace/haha-chain/hm20/src/HahaChain.sol	historical contract/spec snapshot used in review
+docs/b/hm20/src/HahaChain.t.sol.txt	7777	82621baf6d8b8096514d0359ed2e6db0b0fb21c3c84e19c9377aa54fc2f769ad	/workspace/haha-chain/hm20/src/HahaChain.t.sol.txt	historical contract/spec snapshot used in review
+docs/b/hm20/src/HahaConstants.sol	2712	023cf0d763f3e878db187d11b75aa821880ec1310880e05438ea8e48d81f8fd7	/workspace/haha-chain/hm20/src/HahaConstants.sol	historical contract/spec snapshot used in review
+docs/b/hm20/src/SPEC_main.md	118187	512c02de937ce614ebdf96949ce21814a1e15213c01c87e5ceb763eecea1c580	/workspace/haha-chain/hm20/src/SPEC_main.md	historical contract/spec snapshot used in review
+
+## docs/b/spec-history  (9 files, 324.3 KiB)
+docs/b/spec-history/HAHA_CHAIN_SPEC.v0.1.bak.md	57749	0dec73f50b923827bb05c41e5a2293303e8bff219effbdd9f8a38d599b2de482	/workspace/haha-chain/tools/HAHA_CHAIN_SPEC.v0.1.bak.md	historical spec draft / section
+docs/b/spec-history/HAHA_CHAIN_SPEC.v0.2.bak.md	104807	ba420eceeaf5b7205a4168ee317165cba0edb42cfae751d57befe53c4ae7d08a	/workspace/haha-chain/tools/HAHA_CHAIN_SPEC.v0.2.bak.md	historical spec draft / section
+docs/b/spec-history/HAHA_CHAIN_SPEC.v1.1.md	118187	512c02de937ce614ebdf96949ce21814a1e15213c01c87e5ceb763eecea1c580	/workspace/haha-chain/tools/HAHA_CHAIN_SPEC.v1.1.md	historical spec draft / section
+docs/b/spec-history/sec9b.md	8068	bea8ee0c141c295916892027c385912f1206c372ab1960a2d2dd319d5d0dbb93	/workspace/haha-chain/tools/sec9b.md	historical spec draft / section
+docs/b/spec-history/sec10a.md	12456	2dbc56775911eb2212edf4c1e49cc236cfff56fe5fe770e38370951c10b8dd4f	/workspace/haha-chain/tools/sec10a.md	historical spec draft / section
+docs/b/spec-history/sec10b.md	9556	99955f0ca86060a54f8cd2dd7601e46d485df6444a39058f7ff81d7840befa67	/workspace/haha-chain/tools/sec10b.md	historical spec draft / section
+docs/b/spec-history/table_sc.md	4484	523de89e39676cd0d227b6781c1745281b569610afefdc97d04ae48743308ec5	/workspace/haha-chain/tools/table_sc.md	historical spec draft / section
+docs/b/spec-history/table_si.md	7755	986345b795098773a67dad16d63f83948cf80cb91737407e39cfc9e8d57b7b98	/workspace/haha-chain/tools/table_si.md	historical spec draft / section
+docs/b/spec-history/tags_table.md	9010	4e5dfa8da0911ab662261c0c622b2c77bd34d1d3a415d4081ef63e74e6fc3e1e	/workspace/haha-chain/tools/tags_table.md	historical spec draft / section
+
+## measurements  (4 files, 2168.9 KiB)
+measurements/retarget_intervals.npz	40984	af948899fd1e2538d9726f30a4287c264c278d62e2b3d95b8894bd6901ccd0b8	/workspace/haha-chain/measurements/retarget_intervals.npz	retarget simulation raw intervals; not in repo
+measurements/tagfacts_1000_7000.json	2179960	70c676b37cdf80448f6b55b44fbea9490f48f9120057d5bc49cbd78533180b2f	/workspace/haha-chain/measurements/tagfacts_1000_7000.json	tag facts for games 1000-6999; 20k set already in hahachain/measurements/
+measurements/tagfacts.log	10	80f308322f8cca6f786ad81dbb5501801dd9ffc5ea58bbaa6cd6dd5bef28d3d5	/workspace/haha-chain/measurements/tagfacts.log	short run log
+measurements/tagfacts_more.log	10	5d39bec091405733bad14a545d3428c8b391e9ed2ffe05562d5523350b4dad5c	/workspace/haha-chain/measurements/tagfacts_more.log	short run log
+
+## prover/M1_NOTES.md  (1 files, 14.5 KiB)
+prover/M1_NOTES.md	14833	8096cfdacf8c1de3230039a6ab74e03da5248168675be34fcfb301d1e34841d7	/workspace/haha-chain/prover/M1_NOTES.md	UPDATE: local is a superset of main (adds HM-19 / HM-20 sections)
+
+## prover/equiv  (2 files, 506.9 KiB)
+prover/equiv/onchain_report.json	236	2e83308c97e81f0b08fe5a6e261cef20d889e4284b6d052702ee1f07b290cdf5	/workspace/haha-chain/prover/equiv/onchain_report.json	on-chain infer check report, not on main
+prover/equiv/steps_sample.json	518804	9bd27f152eb27d1cf2c31c2f997ccfbcf260d6845acaf7a2921d6d3575e1153b	/workspace/haha-chain/prover/equiv/steps_sample.json	step-trace sample, not on main
+
+## prover/fixtures  (21 files, 13355.7 KiB)
+prover/fixtures/old-vkey-002bda89/game-vectors/chain-1-32.json	125041	965efbe9145949b6defe265e19bb6a6757a0a79e58d4986006732678a6003838	/workspace/haha-chain/prover/fixtures/old-vkey-002bda89/game-vectors/chain-1-32.json	historical fixtures for superseded vkey (old-vkey-002bda89)
+prover/fixtures/old-vkey-002bda89/game-vectors/meta.json	1608	42f4408d8ab6a1a31bdc04a9a0904f26ee0e26e8e80af2ccbbae0ec700ab8f6a	/workspace/haha-chain/prover/fixtures/old-vkey-002bda89/game-vectors/meta.json	historical fixtures for superseded vkey (old-vkey-002bda89)
+prover/fixtures/old-vkey-002bda89/game-vectors/steps.json	1844755	5656de235bb4b7e542681ff55aa5950353cab5adcad1ca67f42190472854703a	/workspace/haha-chain/prover/fixtures/old-vkey-002bda89/game-vectors/steps.json	historical fixtures for superseded vkey (old-vkey-002bda89)
+prover/fixtures/old-vkey-002bda89/game-vectors/testv2-000-499.json	1981852	6ad2a1092716da55829610df448cc0e2c03424c05259a2fb2c5e587e4eca0090	/workspace/haha-chain/prover/fixtures/old-vkey-002bda89/game-vectors/testv2-000-499.json	historical fixtures for superseded vkey (old-vkey-002bda89)
+prover/fixtures/old-vkey-002bda89/game-vectors/testv2-500-999.json	1993597	e455ad8bacc6b902ce8a31d0fdf65a18f34db10d5bc2d4346813d2daa01c1532	/workspace/haha-chain/prover/fixtures/old-vkey-002bda89/game-vectors/testv2-500-999.json	historical fixtures for superseded vkey (old-vkey-002bda89)
+prover/fixtures/old-vkey-002bda89/h3.decoded.json	1649	7a4a2cc9a93df9b5a50df6663b6e7c0ba252cb9ee56e9e43257a816051c99091	/workspace/haha-chain/prover/fixtures/old-vkey-002bda89/h3.decoded.json	historical fixtures for superseded vkey (old-vkey-002bda89)
+prover/fixtures/old-vkey-002bda89/h3.proof.hex	715	a93d39e4f19f3852f2e17d95d9a8ba05ead25771c9083babd7e22fda154cc7b4	/workspace/haha-chain/prover/fixtures/old-vkey-002bda89/h3.proof.hex	historical fixtures for superseded vkey (old-vkey-002bda89)
+prover/fixtures/old-vkey-002bda89/h3.publicValues.hex	2563	3db347a6fbe03051d439a65e7b3266aaf644d7327d63b7baea1dce8268df9d61	/workspace/haha-chain/prover/fixtures/old-vkey-002bda89/h3.publicValues.hex	historical fixtures for superseded vkey (old-vkey-002bda89)
+prover/fixtures/old-vkey-002bda89/h3.vkey	67	4e0bcde1318e20ba984c3763e160460a9f3169e5e3ae9d71dbdbbd1ae67557da	/workspace/haha-chain/prover/fixtures/old-vkey-002bda89/h3.vkey	historical fixtures for superseded vkey (old-vkey-002bda89)
+prover/fixtures/old-vkey-002bda89/h3_groth16.json	3543	2913ddb91d8605ea78e82cbe45961238d1b5272eb19f18fd875fc300f6ccee92	/workspace/haha-chain/prover/fixtures/old-vkey-002bda89/h3_groth16.json	historical fixtures for superseded vkey (old-vkey-002bda89)
+prover/fixtures/old-vkey-002bda89/tag-vectors.json	1785644	45b593f5ab50dd79f7cb202f466a979e648b04b405948e7282e53e6a15bc98b0	/workspace/haha-chain/prover/fixtures/old-vkey-002bda89/tag-vectors.json	historical fixtures for superseded vkey (old-vkey-002bda89)
+prover/fixtures/old-vkey-008dc8e8/game-vectors/chain-1-32.json	127702	ce3733378e33c4d123e6702bdcb1f05b7b029d45d19bdb8c738bee5a22cfd8b0	/workspace/haha-chain/prover/fixtures/old-vkey-008dc8e8/game-vectors/chain-1-32.json	historical fixtures for superseded vkey (old-vkey-008dc8e8)
+prover/fixtures/old-vkey-008dc8e8/game-vectors/meta.json	1608	257125e7b6e4028370a6d4afdd7834f49a6e586efbe5c8652f483f8ff66ab44f	/workspace/haha-chain/prover/fixtures/old-vkey-008dc8e8/game-vectors/meta.json	historical fixtures for superseded vkey (old-vkey-008dc8e8)
+prover/fixtures/old-vkey-008dc8e8/game-vectors/steps.json	1823546	06229c846957e55f617fc44cf5778e3b7421927d3216988c588df450bc15f647	/workspace/haha-chain/prover/fixtures/old-vkey-008dc8e8/game-vectors/steps.json	historical fixtures for superseded vkey (old-vkey-008dc8e8)
+prover/fixtures/old-vkey-008dc8e8/game-vectors/testv2-000-499.json	1981852	d3b42880d6e7e0b6099757e26d1004da2aa362bd5a95cab870f583d3edfad798	/workspace/haha-chain/prover/fixtures/old-vkey-008dc8e8/game-vectors/testv2-000-499.json	historical fixtures for superseded vkey (old-vkey-008dc8e8)
+prover/fixtures/old-vkey-008dc8e8/game-vectors/testv2-500-999.json	1993597	469d9c440d9ea82be4e69917700802f30039c79ea99bfa5ec36c748bc5bcf593	/workspace/haha-chain/prover/fixtures/old-vkey-008dc8e8/game-vectors/testv2-500-999.json	historical fixtures for superseded vkey (old-vkey-008dc8e8)
+prover/fixtures/old-vkey-008dc8e8/h3.decoded.json	1294	1a4afcee058ec1f07877cadd930c3f9d17251a63da9e7fcc58bdf0e4ee66e619	/workspace/haha-chain/prover/fixtures/old-vkey-008dc8e8/h3.decoded.json	historical fixtures for superseded vkey (old-vkey-008dc8e8)
+prover/fixtures/old-vkey-008dc8e8/h3.proof.hex	715	ee0482dd2e1976bccc3af63fb19a85519a98bf04d8fefd572d9792bdcecba866	/workspace/haha-chain/prover/fixtures/old-vkey-008dc8e8/h3.proof.hex	historical fixtures for superseded vkey (old-vkey-008dc8e8)
+prover/fixtures/old-vkey-008dc8e8/h3.publicValues.hex	1923	c930e4666b793b4f4053f986dfef8f157440b8c6a838e28b0f2294b650e721d7	/workspace/haha-chain/prover/fixtures/old-vkey-008dc8e8/h3.publicValues.hex	historical fixtures for superseded vkey (old-vkey-008dc8e8)
+prover/fixtures/old-vkey-008dc8e8/h3.vkey	67	df152b559e4cfbfeb6b2a01f26ac4001c1793c9788ca5467bb927b224b23ce9a	/workspace/haha-chain/prover/fixtures/old-vkey-008dc8e8/h3.vkey	historical fixtures for superseded vkey (old-vkey-008dc8e8)
+prover/fixtures/old-vkey-008dc8e8/h3_groth16.json	2911	bf5cbf2eee1828a9de513e9b0ecfa0a441643da3de13ed99528977a462f88624	/workspace/haha-chain/prover/fixtures/old-vkey-008dc8e8/h3_groth16.json	historical fixtures for superseded vkey (old-vkey-008dc8e8)
+
+## prover/logs  (25 files, 841.9 KiB)
+prover/logs/build.log	1044	1e4ba68f3f144e38efa767851554ff76ea85bd36e32c3ea2a0f9a808e4a3c7ef	/workspace/haha-chain/prover/logs/build.log	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/build2.log	624	129f463de93919e26f54dae20c3bb4d3bbd94b36d6149ddfc353c27754586816	/workspace/haha-chain/prover/logs/build2.log	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/execute_100.log	19001	ab4faf57260fdff0b3512acfea778acc169e7b2d46495e4fb7e8cf674c6c8c3f	/workspace/haha-chain/prover/logs/execute_100.log	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/execute_77_100.log	6111	6ec74f2207f089460d1caaad49b13a22541316fc338cc9fbeb9695c9ed9a021f	/workspace/haha-chain/prover/logs/execute_77_100.log	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/hm20_build_prof.log	630	1102fc3eb75588451d0cfc3257357b014d18f5e5defb35958ccd336e7bc547cc	/workspace/haha-chain/prover/logs/hm20_build_prof.log	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/hm20_build_prof2.log	18443	7a2a57005a75b2d8ac2c642489933ed840deecf50d77038a4a69b11759cba5c4	/workspace/haha-chain/prover/logs/hm20_build_prof2.log	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/hm20_equiv.log	283	31f0980526da0c034e6f527d89a3ff8d7b7bfeabd6728084eaa627c854f4fb0e	/workspace/haha-chain/prover/logs/hm20_equiv.log	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/hm20_exec_new.log	25044	df6731fe9c4984b49dc7a6e286182747242bb72393f949c31031534ffa336536	/workspace/haha-chain/prover/logs/hm20_exec_new.log	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/hm20_exec_old.log	25014	3c7def4a2772d4f37121fe7be2a9db970fb2f3b099e05d02400e10356bc894ac	/workspace/haha-chain/prover/logs/hm20_exec_old.log	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/hm20_exec_v12.log	484716	5a34efd53ebe4dd5a399d1412968211ea0c2a0619101507fedf7b52bb8db67b3	/workspace/haha-chain/prover/logs/hm20_exec_v12.log	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/hm20_fastcheck.log	71	72d400a998f20167a4808573fcb2219fa40fc5da9809e7f03b3ddcab4e461fa1	/workspace/haha-chain/prover/logs/hm20_fastcheck.log	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/hm20_mem_A_compressed_lowmem.log	8903	f527ae794e883b64c09409690040592cbb235eee7ec118d0d572519126f4e7fc	/workspace/haha-chain/prover/logs/hm20_mem_A_compressed_lowmem.log	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/hm20_prof_exec.err	91	1e503d3ed2c14c0af78c1514b398f5083e2f45d9d2ba775e7a8ba433af2c5910	/workspace/haha-chain/prover/logs/hm20_prof_exec.err	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/hm20_prof_exec.log	1249	221f80abb55c6741fe557d3b958546ce2dfd55ffbf582ff2ff78b3af86bc357b	/workspace/haha-chain/prover/logs/hm20_prof_exec.log	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/hm20_prof_new.err	91	f391a5db95e1e05b41bf354b68ce8ae0a11cbd70c5ba59f8939787a576981e81	/workspace/haha-chain/prover/logs/hm20_prof_new.err	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/hm20_prof_new.log	2992	4b81bd478346c6f21b75395c5a38e3ee725c04902e98a57240e86b2d4f8274ec	/workspace/haha-chain/prover/logs/hm20_prof_new.log	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/hm20_prof_old.err	91	09d57541ee06bd20118610bd2dcb151b4cdc25475f53039bf945deadcba54477	/workspace/haha-chain/prover/logs/hm20_prof_old.err	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/hm20_prof_old.log	951	daa6b839c19f0f7601de75c2c87b4f9e08a8f58813c333a3a91fbcb67cae983a	/workspace/haha-chain/prover/logs/hm20_prof_old.log	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/hm20_prove_h3_groth16_lowmem.log	68321	d4177ce6eac40472486ae8016cccdccfdfa47b8fd8c7488aca2e173a78bad853	/workspace/haha-chain/prover/logs/hm20_prove_h3_groth16_lowmem.log	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/hm20_prove_v12_h81.log	66344	086245e57383e1d3e6369184e05676e9a6f1bc63a4325d8a0dad01d52267ea8a	/workspace/haha-chain/prover/logs/hm20_prove_v12_h81.log	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/prove_h3_core.log	3724	e171d250c23897ef7819c3be1e8868d0011086da300e9beeb7e07ded6d52ec2f	/workspace/haha-chain/prover/logs/prove_h3_core.log	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/prove_h3_core_s21.log	3723	ae28fd3d196abad0bcb875b01eb6c6b10320e44ab2e01119570dd629529fc72d	/workspace/haha-chain/prover/logs/prove_h3_core_s21.log	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/prove_h3_core_swap.log	61219	2c4f229f052a79680493ace8490a04a3f06ee2b0158141f7f4bf1bd408131db5	/workspace/haha-chain/prover/logs/prove_h3_core_swap.log	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/prove_h3_groth16.log	63384	307d86d5277e6900093cf1917ceb6c3411a5bf1b2a0e7e189a6335aad28931a3	/workspace/haha-chain/prover/logs/prove_h3_groth16.log	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+prover/logs/py_ref.log	10	80f308322f8cca6f786ad81dbb5501801dd9ffc5ea58bbaa6cd6dd5bef28d3d5	/workspace/haha-chain/prover/logs/py_ref.log	prove/execute/profile log (may mention /home/box/.sp1 cache path)
+
+## prover/measurements  (4 files, 80.2 KiB)
+prover/measurements/execute_h1_75.jsonl	18561	8e6d3319ec92ff21bd840be83311090f9a30a9d2f1f9dc2fed0fe69837753b3a	/workspace/haha-chain/prover/measurements/execute_h1_75.jsonl	per-height execute timings h1-75, not on main
+prover/measurements/hm20_execute_newvkey_1_100.json	31548	aa091f159d7ea0dbb7554b307746533f208d3f2d5787b75882abbdc6e6110447	/workspace/haha-chain/prover/measurements/hm20_execute_newvkey_1_100.json	execute 1-100 after first opt vkey, not on main
+prover/measurements/hm20_execute_oldchain_1_100.json	31518	4e9aad6096cc70735a8c89ad6bbb0a1e4372326e3f3df683129273d895c520a1	/workspace/haha-chain/prover/measurements/hm20_execute_oldchain_1_100.json	execute 1-100 old seed chain, not on main
+prover/measurements/hm20_onchain_verify_h3.json	453	13ed9439602c975776d8f75d2e1dbb537e77c5a899dc6a453c062a8afec2fb28	/workspace/haha-chain/prover/measurements/hm20_onchain_verify_h3.json	BSC verify of post-opt h3 proof, not on main
+
+## prover/proofs  (2 files, 5.6 KiB)
+prover/proofs/h3_core.json	2193	8ead15e8291289507f87ce236c4b409bc2649494504ed3904b853e51a0e1c2a6	/workspace/haha-chain/prover/proofs/h3_core.json	core-mode proof metadata (binary proof excluded)
+prover/proofs/hm20_h3_groth16.json	3553	57ff0699449ebd767accdb46cf210e1e787d73ab0048bad1df86b9425a8a143a	/workspace/haha-chain/prover/proofs/hm20_h3_groth16.json	post-opt h3 groth16 metadata (differs slightly from old-vkey fixture)
+
+## prover/run_measured2.sh  (1 files, 0.8 KiB)
+prover/run_measured2.sh	805	80c8410510fc322ee4d35ffd33b578ae08c5b3070d07dae7fb6c9fe570a1ebaa	/workspace/haha-chain/prover/run_measured2.sh	second measured-prove wrapper, not on main
+
+## tools  (7 files, 66.0 KiB)
+tools/assemble1.py	6478	2ace3dd0bc8a95e1c345900245cfd0a943311d679aa799a1ddc5535629c5d817	/workspace/haha-chain/tools/assemble1.py	spec-build / tag helper script, not on main
+tools/assemble2.py	9513	52473f4ac6048f47c72832d2db4a5511587792acf0606b39905fcde0b1b17f72	/workspace/haha-chain/tools/assemble2.py	spec-build / tag helper script, not on main
+tools/assemble3.py	3602	7d10985629193a0db1e29246400231783776bc69304ec9d695d6a949c9caacd5	/workspace/haha-chain/tools/assemble3.py	spec-build / tag helper script, not on main
+tools/gentable.py	1348	09a07ef10bb0ea3d6da0ace14da253ac30507b8f3254b1f92bbc3e547a456368	/workspace/haha-chain/tools/gentable.py	spec-build / tag helper script, not on main
+tools/gentable2.py	1308	f3a1118baa8a15708b048574f0704afdd3f419dea15c37d15fb8bec5c34c0a43	/workspace/haha-chain/tools/gentable2.py	spec-build / tag helper script, not on main
+tools/to_v1.py	43263	e277087e6b31e8a168067c7d3866ce73937dfbe8a75058d71c4f3617edb803b1	/workspace/haha-chain/tools/to_v1.py	spec-build / tag helper script, not on main
+tools/tagfreq_more.py	2121	73f3cd7b1d4901c8459bc82a3f84e36a71065ef4bc883c342e3cd3b7f7786b3a	/workspace/haha-chain/tools/tagfreq_more.py	spec-build / tag helper script, not on main
+
+## web/README.md  (1 files, 2.7 KiB)
+web/README.md	2726	16bf37d160bbaaa9c8f6b064613c6811f2aac673b10dcb94b8544d66c0a3b121	/workspace/haha-chain/web/README.md	explorer page source (do not add to site nav or deploy)
+
+## web/css  (1 files, 23.2 KiB)
+web/css/hahachain.css	23734	8115ace283e66d97f81b1f5ca5a1b35125c3943d464cf9395b5b1af378113547	/workspace/haha-chain/web/css/hahachain.css	explorer page source (do not add to site nav or deploy)
+
+## web/hahachain-sim  (3 files, 554.3 KiB)
+web/hahachain-sim/actions.json	372286	22e087dd9466c7c07e2c8be51172c2f6a121f7ea0ac9cbbc6d984df58c75fc25	/workspace/haha-chain/web/hahachain-sim/actions.json	explorer page source (do not add to site nav or deploy)
+web/hahachain-sim/games.json	194344	d1dda58b091994e414de8d8ed90a2c8bc3a5b17328725e506f85eb98cda92e14	/workspace/haha-chain/web/hahachain-sim/games.json	explorer page source (do not add to site nav or deploy)
+web/hahachain-sim/genesis.json	985	14f74e7e1a40754ab6d6f05d806e543d1a669e11473b59d791b873b275674a4c	/workspace/haha-chain/web/hahachain-sim/genesis.json	explorer page source (do not add to site nav or deploy)
+
+## web/hahachain.html  (1 files, 20.7 KiB)
+web/hahachain.html	21160	0f6cab7136e247d572650fed84b683cb6a4da20552ed52115e9fe5cc22268438	/workspace/haha-chain/web/hahachain.html	explorer page source (do not add to site nav or deploy)  [scan: ipv4-false-positive 5.92.42.36 (numeric path)]
+
+## web/js  (5 files, 104.1 KiB)
+web/js/hahachain-data.js	3182	239c4f80ab1557cb9e6dc8aca2e80f6b7b309ab3f805365a8fa4df1c0447e37c	/workspace/haha-chain/web/js/hahachain-data.js	explorer page source (do not add to site nav or deploy)
+web/js/hahachain-i18n.js	25489	676cec909381f189778a2d390ac6762ee3b01c0150000f7544b4b3ef726377a8	/workspace/haha-chain/web/js/hahachain-i18n.js	explorer page source (do not add to site nav or deploy)
+web/js/hahachain-live.js	1329	438ccf2da3a459da52a1c32a0b39fae5f1984ed45b6b204b1d0b370b5c30d685	/workspace/haha-chain/web/js/hahachain-live.js	explorer page source (do not add to site nav or deploy)
+web/js/hahachain-sim.js	29695	9b30761bb63a8772e976db91469c1565244841372851969f7df80410c0e10b88	/workspace/haha-chain/web/js/hahachain-sim.js	explorer page source (do not add to site nav or deploy)
+web/js/hahachain.js	46939	18461d397a7643477ada02bb61e7e3dc9aa9f4f1c4f9781f0f9c985e0a090582	/workspace/haha-chain/web/js/hahachain.js	explorer page source (do not add to site nav or deploy)
+
+## web/shots  (13 files, 8489.6 KiB)
+web/shots/desktop-en-full.png	1089703	243c93369955c13a47326d829675134a22b39e51ace3662f8f815ff4c6f817a8	/workspace/haha-chain/web-shots/desktop-en-full.png	explorer screenshots, unpublished
+web/shots/desktop-en-map-pastblock.png	71973	bed268c6c26fe469e177dbec0ca09c76ae42f61ee9186c528cc38d2d5237e6b9	/workspace/haha-chain/web-shots/desktop-en-map-pastblock.png	explorer screenshots, unpublished
+web/shots/desktop-zh-full.png	1124015	4c67201d97127a999f2ac2282831dfeaf7ff9cc611b7ca53b9b13543a4251174	/workspace/haha-chain/web-shots/desktop-zh-full.png	explorer screenshots, unpublished
+web/shots/desktop-zh-hats.png	276249	717809f48009b2f29fd4956be409fe51826356d8d808832215e80f0cfe11bcc0	/workspace/haha-chain/web-shots/desktop-zh-hats.png	explorer screenshots, unpublished
+web/shots/desktop-zh-map-quality.png	71952	0827d6a86f2f96587825fcbd192b14a1013c790103723d5c777b6ea14dd7d1b7	/workspace/haha-chain/web-shots/desktop-zh-map-quality.png	explorer screenshots, unpublished
+web/shots/desktop-zh-map-tooltip.png	71094	fdb5aa4fe326a3be69328d0509cd4845e961b0d3802de39abded3a2ef5257abe	/workspace/haha-chain/web-shots/desktop-zh-map-tooltip.png	explorer screenshots, unpublished
+web/shots/desktop-zh-mining.png	162257	ba56842dd5fa324ab604e643091d3436a50f800c30e11e07da5f18c9862a5a02	/workspace/haha-chain/web-shots/desktop-zh-mining.png	explorer screenshots, unpublished
+web/shots/desktop-zh-modal-genesis.png	185995	30db53b4158fdb9ec6113623ccacf1b726d81827f7ad0fbb6e9eb236f2abaac3	/workspace/haha-chain/web-shots/desktop-zh-modal-genesis.png	explorer screenshots, unpublished
+web/shots/desktop-zh-top.png	220895	959cab9837f196f36d8ebfd34d0c21a4336b5176f0bc5c4bba20e700492848f7	/workspace/haha-chain/web-shots/desktop-zh-top.png	explorer screenshots, unpublished
+web/shots/desktop-zh-vault.png	299569	8be2676a2bac2e092f6f8bf35616103fee120b0e18c2388436d1de6727ada210	/workspace/haha-chain/web-shots/desktop-zh-vault.png	explorer screenshots, unpublished
+web/shots/mobile-en-full.png	2551979	8b952684245fd48a84e8bee9f824eda947934073ff763cc08a3beb4490cd7193	/workspace/haha-chain/web-shots/mobile-en-full.png	explorer screenshots, unpublished
+web/shots/mobile-zh-full.png	2437615	0ee5473e4f7487c2c7777e9918c1a25aff9f6f17ad8a10b427f65b1642665795	/workspace/haha-chain/web-shots/mobile-zh-full.png	explorer screenshots, unpublished
+web/shots/mobile-zh-modal-genesis.png	130064	8c88fdec710462d34e8871936cdd6fc66e837c59999bd31172fc7a3ed0b83f62	/workspace/haha-chain/web-shots/mobile-zh-modal-genesis.png	explorer screenshots, unpublished
+
+## web/web-tools  (6 files, 24.2 KiB)
+web/web-tools/body.html	12667	e148c8fb8efad5398a79b91666a93f7fd64037e4067b6535d7297a9df520c254	/workspace/haha-chain/web-tools/body.html	explorer local tooling
+web/web-tools/check_replay.mjs	1155	a98cfbb77cd0f23f30adf5fdea8a823e3426f3e2d5a1e9a3c468bec913951a67	/workspace/haha-chain/web-tools/check_replay.mjs	explorer local tooling
+web/web-tools/genesis_game.py	2621	79a737b943cf36efa9432665b0fae95bfddf5c23f93c31015c5c4ae8dd887556	/workspace/haha-chain/web-tools/genesis_game.py	explorer local tooling
+web/web-tools/precompute_games.py	3267	69e2b10b5402c75b56fdcb1f92e4f335aba3adb833df4dbc5b62845ec466682c	/workspace/haha-chain/web-tools/precompute_games.py	explorer local tooling
+web/web-tools/shots.mjs	3623	ee7073d242f5b2a08439e6867d62742070f2d68fd5cd16b0742f1db6691628a8	/workspace/haha-chain/web-tools/shots.mjs	explorer local tooling  [scan: localhost 127.0.0.1]
+web/web-tools/sim_smoke.mjs	1467	57b1c7fc927fb35924813d7ee5e86210e3b23bd2df8f3a4916e72c87be833dcd	/workspace/haha-chain/web-tools/sim_smoke.mjs	explorer local tooling
+
+================================================================================
+EXCLUDED (and why)
+================================================================================
+Already on main and byte-identical (not re-packed): HAHA_CHAIN_SPEC.md, docs/equivalence-vectors.md,
+  docs/prover-interface.md, docs/measurements/* (8 data files + READMEs already there),
+  measurements/tag_analysis_20000.json, prover source/fixtures/notes that match main
+  (Cargo.*, lib/, program/, script/, tools/, most equiv/, current fixtures, HM20_NOTES.md,
+  README.md, lowmem.env.example, run_measured.sh, rust-toolchain, weights-int8.bin,
+  prover/measurements/{execute_h77_100,execute_summary,hardware,hm20_execute_v12_1_100,
+  hm20_onchain_verify_h81,onchain_verify_h3}.json), web/js/hahachain-tags.js,
+  web/web-tools/gen_tags_js.py (local path web-tools/gen_tags_js.py).
+
+Differ from main but NOT packed (would overwrite a newer/larger copy on main; local is older,
+  dated 2026-12-05 08:42–09:15, before later tool updates landed in the repo):
+  tools/retarget_sim.py (local 6249 B vs main 6274 B)
+  tools/tagdefs.py (local 9909 B vs main 10200 B)
+  tools/tagfreq.py (local 2110 B vs main 3108 B)
+  tools/tiers.py (local 6864 B vs main 7190 B)
+
+Already on main elsewhere, so not duplicated:
+  measurements/literal1000.json and friends -> already hahachain/docs/measurements/
+  measurements/tagfacts1000.json identical to prover/equiv/data/tagfacts1000.json on main
+  measurements/tag_analysis.json, tier_analysis.json -> docs/measurements/
+  proofs/h3_groth16.json identical to fixtures/old-vkey-008dc8e8/h3_groth16.json (packed under fixtures)
+  proofs/hm20_v12_h81_groth16.json identical to fixtures/h81_groth16.json already on main
+  prover/measurements/onchain_verify_h3.json.new identical to hm20_onchain_verify_h3.json (packed)
+
+Secrets / server details / policy excludes:
+  /workspace/hahachain-prover.swap — 48 GiB swapfile (not under haha-chain/)
+  web-tools/server.log — local HTTP access log (127.0.0.1:8743 preview server)
+  prover/proofs/h3_core.json.bin — proof binary artifact (7.38 MiB, also >5 MB)
+  prover/logs/{rustup,sp1up,sp1up-install,toolchain}.log — toolchain installer logs
+    (URLs, /home/box paths; not results)
+
+Build / env / caches:
+  haha-chain/venv/, hm20/venv/, **/__pycache__/, prover/target/, target-prof/, target-tools/
+  (Rust build dirs contain many binaries >5 MB: haha-prove, rlibs, etc.)
+  no node_modules found in the inventoried trees
+
+Intermediate / already-pushed bundles and working copies:
+  hahachain-bundle.tgz, hahachain-eqv-bundle.tgz, hahachain-prover-bundle.tgz
+    (source bundles used for earlier pushes; contents already on main)
+  repo-bundle/, repo-bundle-eqv/, repo-bundle-prover/ — staging trees of already-pushed work
+  sitebase/, web-preview/ — full copies of the live public site used only to preview the
+    explorer locally; explorer source is packed under web/ instead
+  ref/ — local copy of HahaAgent sources already on main
+  tree.txt — one-time listing of the repo tree, not a work product
+  hm20/round3-backup/ — duplicate of old-vkey fixtures, equiv data, and pre-v1.2 sources
+    already packed or present on main (would add ~15 MiB of duplicates)
+
+Secret scan of included files: no private keys, PEM materials, SSH keys, or API keys.
+  IPv4: one false positive in web/hahachain.html (SVG path data 5.92.42.36…).
+  localhost only in web/web-tools/shots.mjs (http://127.0.0.1:8743, local screenshot server).
+  'pem' hits only as the crate name pem-rfc7468 in Cargo.lock.bak and a compile log.
+  Some prove logs mention /home/box/.sp1/circuits/… (SP1 circuit cache on this box), not a secret.

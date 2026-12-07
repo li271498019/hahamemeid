@@ -1,0 +1,15 @@
+[workspace]
+members = ["lib", "program", "script", "tools"]
+resolver = "2"
+
+[workspace.dependencies]
+alloy-sol-types = "1"
+tiny-keccak = { version = "2.0.2", features = ["keccak"] }
+
+[profile.release]
+opt-level = 3
+debug = false
+
+# SP1 keccak precompile for the guest (no-op on the host).
+[patch.crates-io]
+tiny-keccak = { git = "https://github.com/sp1-patches/tiny-keccak", tag = "patch-2.0.2-sp1-6.0.0" }

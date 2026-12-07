@@ -1,0 +1,37 @@
+[package]
+name = "hahachain-tools"
+version = "0.1.0"
+edition = "2021"
+description = "Native equivalence tools (no SP1 dependency): run the exact guest crate natively."
+
+[[bin]]
+name = "equiv"
+path = "src/bin/equiv.rs"
+
+[[bin]]
+name = "dump-steps"
+path = "src/bin/dump_steps.rs"
+
+[[bin]]
+name = "tagvec"
+path = "src/bin/tagvec.rs"
+
+[[bin]]
+name = "game-vectors"
+path = "src/bin/game_vectors.rs"
+
+[[bin]]
+name = "vectors"
+path = "src/bin/vectors.rs"
+
+[[bin]]
+name = "fastcheck"
+path = "src/bin/fastcheck.rs"
+
+[dependencies]
+hahachain-core = { path = "../lib" }
+serde_json = "1"
+hex = "0.4"
+rayon = "1"
+alloy-primitives = "1"
+alloy-sol-types = "1"

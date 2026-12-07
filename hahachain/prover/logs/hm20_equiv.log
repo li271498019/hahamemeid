@@ -1,0 +1,5 @@
+native: 1000 games, 1100730 steps, 2.06s (1.9 us/step/thread-pool)
+literal1000 (score,steps,outcome): compared 1000, mismatches 0
+tagfacts1000 (ExtraStats etc): compared 1000, field mismatches 0
+py_ref (stateRoot/actionsHash/per-step trace): compared 1000, field mismatches 0
+EXIT 0

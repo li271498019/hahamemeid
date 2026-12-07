@@ -1,0 +1,664 @@
+2026-12-05T06:59:53.229773Z  INFO initializing cpu prover
+setup 2.4s, programVkey 0x002bda8985ecbcab43e991a60c567a44e6eb85314ef49807268e6eed85d1d432
+height 3 steps 1054 score 50 outcome 2
+2026-12-05T07:00:28.909440Z  INFO public_value_stream: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 56, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 192, 222, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 125, 59, 136, 178, 246, 34, 108, 179, 146, 130, 42, 229, 168, 28, 231, 31, 225, 28, 165, 29, 160, 107, 168, 246, 153, 130, 37, 160, 234, 53, 200, 32, 132, 140, 129, 15, 90, 49, 37, 135, 222, 227, 186, 169, 103, 238, 120, 199, 196, 119, 140, 176, 18, 9, 67, 30, 192, 103, 139, 198, 47, 223, 172, 68, 215, 117, 27, 245, 216, 219, 161, 147, 244, 193, 59, 214, 116, 13, 5, 207, 177, 25, 135, 239, 96, 85, 11, 230, 124, 198, 117, 108, 33, 39, 101, 80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 56, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 53, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 119, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 160, 122, 42, 26, 160, 175, 127, 76, 252, 91, 215, 98, 112, 175, 5, 123, 25, 61, 31, 15, 31, 199, 48, 105, 192, 192, 16, 54, 232, 149, 206, 142, 90, 240, 134, 142, 90, 189, 13, 136, 92, 41, 196, 189, 61, 221, 140, 147, 61, 197, 48, 96, 194, 164, 106, 57, 150, 54, 97, 134, 147, 13, 200, 11, 196, 230, 76, 153, 194, 36, 50, 215, 82, 56, 85, 117, 88, 141, 72, 237, 228, 242, 85, 47, 172, 132, 142, 78, 12, 254, 115, 82, 85, 25, 125, 198, 72, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 152, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 106, 31, 31, 30, 31, 30, 30, 29, 30, 29, 29, 28, 29, 28, 28, 27, 28, 27, 27, 26, 27, 26, 26, 26, 25, 26, 24, 25, 24, 25, 23, 25, 22, 24, 22, 24, 21, 24, 20, 24, 19, 24, 18, 24, 17, 24, 16, 24, 15, 24, 14, 24, 13, 24, 12, 24, 11, 24, 10, 24, 9, 23, 9, 23, 8, 23, 7, 22, 7, 22, 6, 21, 6, 21, 5, 20, 5, 20, 4, 19, 4, 19, 3, 18, 3, 17, 3, 17, 4, 17, 5, 18, 5, 18, 6, 18, 7, 17, 7, 16, 7, 15, 7, 14, 7, 14, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 8, 60, 192, 195, 193, 170, 102, 170, 106, 170, 106, 64, 12, 0, 3, 3, 51, 15, 240, 102, 170, 170, 170, 90, 207, 5, 85, 17, 86, 170, 170, 240, 5, 21, 81, 0, 21, 63, 207, 48, 195, 195, 234, 170, 170, 169, 106, 81, 17, 17, 0, 4, 90, 170, 170, 170, 170, 250, 144, 80, 3, 0, 0, 0, 0, 22, 170, 174, 239, 255, 255, 255, 63, 204, 63, 255, 195, 1, 0, 5, 86, 149, 85, 89, 85, 85, 85, 89, 174, 255, 207, 250, 195, 48, 0, 255, 250, 250, 254, 85, 85, 85, 85, 89, 69, 170, 234, 170, 170, 170, 175, 48, 48, 0, 0, 243, 51, 252, 3, 250, 106, 91, 255, 252, 255, 204, 250, 170, 165, 106, 165, 81, 86, 80, 0, 63, 4, 0, 0, 251, 239, 233, 170, 170, 105, 0, 64, 17, 5, 101, 102, 86, 102, 90, 149, 107, 255, 255, 62, 192, 16, 80, 65, 85, 1, 70, 170, 187, 170, 239, 191, 255, 252, 251, 192, 16, 4, 80, 85, 85, 81, 21, 171, 239, 174, 238, 174, 255, 255, 190, 239, 171, 192, 0, 3, 48, 58, 169, 187, 170, 165, 106, 85, 85, 89, 86, 85, 111, 255, 63, 207, 255, 188, 192, 0, 0, 0, 4, 48, 1, 85, 85, 85, 85, 85, 85, 86, 175, 170, 187, 234, 187, 187, 187, 190, 186, 171, 240, 192, 15, 59, 186, 239, 234, 192, 0, 0, 68, 81, 5, 21, 17, 84, 48, 89, 153, 154, 106, 170, 170, 166, 154, 153, 153, 144, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+2026-12-05T07:00:29.771643Z  INFO execute_program: close time.busy=1.69ms time.idle=971ms
+2026-12-05T07:00:29.771768Z  INFO starting proof generation mode=Groth16
+2026-12-05T07:00:43.231166Z  WARN Memory usage is high: 80.00%, we recommend using the prover network
+2026-12-05T07:00:53.244414Z  WARN Memory usage is high: 97.74%, we recommend using the prover network
+2026-12-05T07:01:03.249769Z  WARN Memory usage is high: 97.42%, we recommend using the prover network
+2026-12-05T07:01:13.250115Z  WARN Memory usage is high: 97.44%, we recommend using the prover network
+2026-12-05T07:01:23.253734Z  WARN Memory usage is high: 97.37%, we recommend using the prover network
+2026-12-05T07:01:33.269734Z  WARN Memory usage is high: 97.81%, we recommend using the prover network
+2026-12-05T07:01:43.279946Z  WARN Memory usage is high: 97.91%, we recommend using the prover network
+2026-12-05T07:01:53.306793Z  WARN Memory usage is high: 89.09%, we recommend using the prover network
+2026-12-05T07:02:33.319818Z  WARN Memory usage is high: 97.49%, we recommend using the prover network
+2026-12-05T07:02:43.335183Z  WARN Memory usage is high: 94.60%, we recommend using the prover network
+2026-12-05T07:03:53.345133Z  WARN Memory usage is high: 80.31%, we recommend using the prover network
+2026-12-05T07:04:03.345448Z  WARN Memory usage is high: 80.31%, we recommend using the prover network
+2026-12-05T07:04:13.345667Z  WARN Memory usage is high: 82.97%, we recommend using the prover network
+2026-12-05T07:04:23.352501Z  WARN Memory usage is high: 97.86%, we recommend using the prover network
+2026-12-05T07:04:33.360327Z  WARN Memory usage is high: 97.78%, we recommend using the prover network
+2026-12-05T07:05:23.365560Z  WARN Memory usage is high: 97.84%, we recommend using the prover network
+2026-12-05T07:05:33.373232Z  WARN Memory usage is high: 97.94%, we recommend using the prover network
+2026-12-05T07:11:41.249401Z  WARN Memory usage is high: 97.81%, we recommend using the prover network
+2026-12-05T07:11:51.269837Z  WARN Memory usage is high: 97.88%, we recommend using the prover network
+2026-12-05T07:12:01.280575Z  WARN Memory usage is high: 95.67%, we recommend using the prover network
+2026-12-05T07:12:41.286605Z  WARN Memory usage is high: 97.60%, we recommend using the prover network
+2026-12-05T07:12:51.306239Z  WARN Memory usage is high: 97.76%, we recommend using the prover network
+2026-12-05T07:14:31.320719Z  WARN Memory usage is high: 92.23%, we recommend using the prover network
+2026-12-05T07:14:41.325507Z  WARN Memory usage is high: 97.57%, we recommend using the prover network
+2026-12-05T07:14:51.329597Z  WARN Memory usage is high: 96.57%, we recommend using the prover network
+2026-12-05T07:15:31.331986Z  WARN Memory usage is high: 97.64%, we recommend using the prover network
+2026-12-05T07:15:41.340375Z  WARN Memory usage is high: 97.76%, we recommend using the prover network
+2026-12-05T07:17:11.348711Z  WARN Memory usage is high: 83.75%, we recommend using the prover network
+2026-12-05T07:17:21.351801Z  WARN Memory usage is high: 97.50%, we recommend using the prover network
+2026-12-05T07:18:01.357526Z  WARN Memory usage is high: 97.88%, we recommend using the prover network
+2026-12-05T07:18:11.374285Z  WARN Memory usage is high: 97.82%, we recommend using the prover network
+2026-12-05T07:19:51.856600Z  INFO generate Keccak trace: close time.busy=338µs time.idle=15.3µs
+2026-12-05T07:19:51.856593Z  INFO generate Keccak trace: close time.busy=324µs time.idle=17.3µs
+2026-12-05T07:19:51.856705Z  INFO generate Keccak trace: close time.busy=434µs time.idle=4.72µs
+2026-12-05T07:19:51.856678Z  INFO generate Keccak trace: close time.busy=370µs time.idle=7.27µs
+2026-12-05T07:19:51.856741Z  INFO generate Keccak trace: close time.busy=440µs time.idle=4.25µs
+2026-12-05T07:19:51.856829Z  INFO generate Keccak trace: close time.busy=414µs time.idle=6.30µs
+2026-12-05T07:19:51.856989Z  INFO generate Keccak trace: close time.busy=233µs time.idle=833ns
+2026-12-05T07:19:51.857007Z  INFO generate Keccak trace: close time.busy=230µs time.idle=917ns
+2026-12-05T07:19:51.857013Z  INFO generate Keccak trace: close time.busy=249µs time.idle=589ns
+2026-12-05T07:19:51.857025Z  INFO generate Keccak trace: close time.busy=228µs time.idle=1.38µs
+2026-12-05T07:19:51.857062Z  INFO generate Keccak trace: close time.busy=223µs time.idle=684ns
+2026-12-05T07:19:51.857091Z  INFO generate Keccak trace: close time.busy=222µs time.idle=599ns
+2026-12-05T07:19:51.857241Z  INFO generate Keccak trace: close time.busy=238µs time.idle=372ns
+2026-12-05T07:19:51.857264Z  INFO generate Keccak trace: close time.busy=240µs time.idle=687ns
+2026-12-05T07:19:51.857265Z  INFO generate Keccak trace: close time.busy=218µs time.idle=440ns
+2026-12-05T07:19:51.857280Z  INFO generate Keccak trace: close time.busy=248µs time.idle=535ns
+2026-12-05T07:19:51.857297Z  INFO generate Keccak trace: close time.busy=219µs time.idle=316ns
+2026-12-05T07:19:51.857328Z  INFO generate Keccak trace: close time.busy=220µs time.idle=341ns
+2026-12-05T07:19:51.857493Z  INFO generate Keccak trace: close time.busy=239µs time.idle=305ns
+2026-12-05T07:19:51.857505Z  INFO generate Keccak trace: close time.busy=217µs time.idle=581ns
+2026-12-05T07:19:51.857517Z  INFO generate Keccak trace: close time.busy=1.11ms time.idle=4.83µs
+2026-12-05T07:19:51.857537Z  INFO generate Keccak trace: close time.busy=230µs time.idle=305ns
+2026-12-05T07:19:51.857529Z  INFO generate Keccak trace: close time.busy=239µs time.idle=385ns
+2026-12-05T07:19:51.857574Z  INFO generate Keccak trace: close time.busy=230µs time.idle=543ns
+2026-12-05T07:19:51.857587Z  INFO generate Keccak trace: close time.busy=304µs time.idle=569ns
+2026-12-05T07:19:51.857778Z  INFO generate Keccak trace: close time.busy=255µs time.idle=586ns
+2026-12-05T07:19:51.857795Z  INFO generate Keccak trace: close time.busy=288µs time.idle=531ns
+2026-12-05T07:19:51.857817Z  INFO generate Keccak trace: close time.busy=270µs time.idle=622ns
+2026-12-05T07:19:51.857825Z  INFO generate Keccak trace: close time.busy=272µs time.idle=903ns
+2026-12-05T07:19:51.857858Z  INFO generate Keccak trace: close time.busy=275µs time.idle=505ns
+2026-12-05T07:19:51.857885Z  INFO generate Keccak trace: close time.busy=286µs time.idle=675ns
+2026-12-05T07:19:51.857893Z  INFO generate Keccak trace: close time.busy=338µs time.idle=633ns
+2026-12-05T07:19:51.858069Z  INFO generate Keccak trace: close time.busy=242µs time.idle=675ns
+2026-12-05T07:19:51.858082Z  INFO generate Keccak trace: close time.busy=261µs time.idle=640ns
+2026-12-05T07:19:51.858092Z  INFO generate Keccak trace: close time.busy=261µs time.idle=577ns
+2026-12-05T07:19:51.858106Z  INFO generate Keccak trace: close time.busy=261µs time.idle=489ns
+2026-12-05T07:19:51.858134Z  INFO generate Keccak trace: close time.busy=261µs time.idle=474ns
+2026-12-05T07:19:51.858174Z  INFO generate Keccak trace: close time.busy=278µs time.idle=477ns
+2026-12-05T07:19:51.858188Z  INFO generate Keccak trace: close time.busy=279µs time.idle=464ns
+2026-12-05T07:19:51.858304Z  INFO generate Keccak trace: close time.busy=224µs time.idle=357ns
+2026-12-05T07:19:51.858367Z  INFO generate Keccak trace: close time.busy=273µs time.idle=450ns
+2026-12-05T07:19:51.858371Z  INFO generate Keccak trace: close time.busy=253µs time.idle=374ns
+2026-12-05T07:19:51.858375Z  INFO generate Keccak trace: close time.busy=272µs time.idle=352ns
+2026-12-05T07:19:51.858404Z  INFO generate Keccak trace: close time.busy=260µs time.idle=326ns
+2026-12-05T07:19:51.858429Z  INFO generate Keccak trace: close time.busy=231µs time.idle=390ns
+2026-12-05T07:19:51.858443Z  INFO generate Keccak trace: close time.busy=258µs time.idle=1.44µs
+2026-12-05T07:19:51.858596Z  INFO generate Keccak trace: close time.busy=283µs time.idle=306ns
+2026-12-05T07:19:51.858598Z  INFO generate Keccak trace: close time.busy=217µs time.idle=387ns
+2026-12-05T07:19:51.858604Z  INFO generate Keccak trace: close time.busy=224µs time.idle=446ns
+2026-12-05T07:19:51.858616Z  INFO generate Keccak trace: close time.busy=220µs time.idle=371ns
+2026-12-05T07:19:51.858661Z  INFO generate Keccak trace: close time.busy=222µs time.idle=322ns
+2026-12-05T07:19:51.858661Z  INFO generate Keccak trace: close time.busy=246µs time.idle=375ns
+2026-12-05T07:19:51.858679Z  INFO generate Keccak trace: close time.busy=224µs time.idle=454ns
+2026-12-05T07:19:51.858824Z  INFO generate Keccak trace: close time.busy=217µs time.idle=376ns
+2026-12-05T07:19:51.858837Z  INFO generate Keccak trace: close time.busy=219µs time.idle=433ns
+2026-12-05T07:19:51.858840Z  INFO generate Keccak trace: close time.busy=225µs time.idle=606ns
+2026-12-05T07:19:51.858847Z  INFO generate Keccak trace: close time.busy=218µs time.idle=404ns
+2026-12-05T07:19:51.858902Z  INFO generate Keccak trace: close time.busy=224µs time.idle=354ns
+2026-12-05T07:19:51.858915Z  INFO generate Keccak trace: close time.busy=224µs time.idle=319ns
+2026-12-05T07:19:51.858939Z  INFO generate Keccak trace: close time.busy=240µs time.idle=351ns
+2026-12-05T07:19:51.859050Z  INFO generate Keccak trace: close time.busy=217µs time.idle=308ns
+2026-12-05T07:19:51.859065Z  INFO generate Keccak trace: close time.busy=217µs time.idle=416ns
+2026-12-05T07:19:51.859074Z  INFO generate Keccak trace: close time.busy=218µs time.idle=379ns
+2026-12-05T07:19:51.859080Z  INFO generate Keccak trace: close time.busy=228µs time.idle=602ns
+2026-12-05T07:19:51.859128Z  INFO generate Keccak trace: close time.busy=217µs time.idle=320ns
+2026-12-05T07:19:51.859154Z  INFO generate Keccak trace: close time.busy=229µs time.idle=292ns
+2026-12-05T07:19:51.859177Z  INFO generate Keccak trace: close time.busy=230µs time.idle=390ns
+2026-12-05T07:19:51.859276Z  INFO generate Keccak trace: close time.busy=217µs time.idle=284ns
+2026-12-05T07:19:51.859291Z  INFO generate Keccak trace: close time.busy=218µs time.idle=318ns
+2026-12-05T07:19:51.859300Z  INFO generate Keccak trace: close time.busy=218µs time.idle=352ns
+2026-12-05T07:19:51.859318Z  INFO generate Keccak trace: close time.busy=229µs time.idle=471ns
+2026-12-05T07:19:51.859355Z  INFO generate Keccak trace: close time.busy=217µs time.idle=310ns
+2026-12-05T07:19:51.859382Z  INFO generate Keccak trace: close time.busy=219µs time.idle=323ns
+2026-12-05T07:19:51.859411Z  INFO generate Keccak trace: close time.busy=225µs time.idle=319ns
+2026-12-05T07:19:51.859507Z  INFO generate Keccak trace: close time.busy=217µs time.idle=312ns
+2026-12-05T07:19:51.859517Z  INFO generate Keccak trace: close time.busy=217µs time.idle=318ns
+2026-12-05T07:19:51.859528Z  INFO generate Keccak trace: close time.busy=217µs time.idle=371ns
+2026-12-05T07:19:51.859553Z  INFO generate Keccak trace: close time.busy=226µs time.idle=351ns
+2026-12-05T07:19:51.859585Z  INFO generate Keccak trace: close time.busy=223µs time.idle=356ns
+2026-12-05T07:19:51.859611Z  INFO generate Keccak trace: close time.busy=221µs time.idle=308ns
+2026-12-05T07:19:51.859644Z  INFO generate Keccak trace: close time.busy=224µs time.idle=408ns
+2026-12-05T07:19:51.859732Z  INFO generate Keccak trace: close time.busy=217µs time.idle=307ns
+2026-12-05T07:19:51.859742Z  INFO generate Keccak trace: close time.busy=217µs time.idle=304ns
+2026-12-05T07:19:51.859753Z  INFO generate Keccak trace: close time.busy=217µs time.idle=340ns
+2026-12-05T07:19:51.859793Z  INFO generate Keccak trace: close time.busy=231µs time.idle=316ns
+2026-12-05T07:19:51.859819Z  INFO generate Keccak trace: close time.busy=224µs time.idle=388ns
+2026-12-05T07:19:51.859836Z  INFO generate Keccak trace: close time.busy=217µs time.idle=331ns
+2026-12-05T07:19:51.859882Z  INFO generate Keccak trace: close time.busy=230µs time.idle=309ns
+2026-12-05T07:19:51.859957Z  INFO generate Keccak trace: close time.busy=217µs time.idle=289ns
+2026-12-05T07:19:51.859968Z  INFO generate Keccak trace: close time.busy=218µs time.idle=319ns
+2026-12-05T07:19:51.859979Z  INFO generate Keccak trace: close time.busy=217µs time.idle=319ns
+2026-12-05T07:19:51.860029Z  INFO generate Keccak trace: close time.busy=227µs time.idle=306ns
+2026-12-05T07:19:51.860049Z  INFO generate Keccak trace: close time.busy=217µs time.idle=303ns
+2026-12-05T07:19:51.860062Z  INFO generate Keccak trace: close time.busy=218µs time.idle=354ns
+2026-12-05T07:19:51.860121Z  INFO generate Keccak trace: close time.busy=231µs time.idle=396ns
+2026-12-05T07:19:51.860193Z  INFO generate Keccak trace: close time.busy=227µs time.idle=372ns
+2026-12-05T07:19:51.860212Z  INFO generate Keccak trace: close time.busy=224µs time.idle=385ns
+2026-12-05T07:19:51.860205Z  INFO generate Keccak trace: close time.busy=228µs time.idle=368ns
+2026-12-05T07:19:51.860280Z  INFO generate Keccak trace: close time.busy=223µs time.idle=366ns
+2026-12-05T07:19:51.860282Z  INFO generate Keccak trace: close time.busy=245µs time.idle=435ns
+2026-12-05T07:19:51.860301Z  INFO generate Keccak trace: close time.busy=231µs time.idle=384ns
+2026-12-05T07:19:51.860389Z  INFO generate Keccak trace: close time.busy=3.66ms time.idle=3.75µs
+2026-12-05T07:19:51.860441Z  INFO generate Keccak trace: close time.busy=218µs time.idle=511ns
+2026-12-05T07:19:51.860443Z  INFO generate Keccak trace: close time.busy=218µs time.idle=542ns
+2026-12-05T07:19:51.860475Z  INFO generate Keccak trace: close time.busy=249µs time.idle=440ns
+2026-12-05T07:19:51.860526Z  INFO generate Keccak trace: close time.busy=235µs time.idle=433ns
+2026-12-05T07:19:51.860527Z  INFO generate Keccak trace: close time.busy=376µs time.idle=11.1µs
+2026-12-05T07:19:51.860530Z  INFO generate Keccak trace: close time.busy=217µs time.idle=393ns
+2026-12-05T07:19:51.860541Z  INFO generate Keccak trace: close time.busy=247µs time.idle=613ns
+2026-12-05T07:19:51.860673Z  INFO generate Keccak trace: close time.busy=218µs time.idle=374ns
+2026-12-05T07:19:51.860673Z  INFO generate Keccak trace: close time.busy=236µs time.idle=838ns
+2026-12-05T07:19:51.860679Z  INFO generate Keccak trace: close time.busy=218µs time.idle=354ns
+2026-12-05T07:19:51.860714Z  INFO generate Keccak trace: close time.busy=226µs time.idle=329ns
+2026-12-05T07:19:51.860761Z  INFO generate Keccak trace: close time.busy=221µs time.idle=414ns
+2026-12-05T07:19:51.860768Z  INFO generate Keccak trace: close time.busy=225µs time.idle=407ns
+2026-12-05T07:19:51.860782Z  INFO generate Keccak trace: close time.busy=243µs time.idle=643ns
+2026-12-05T07:19:51.860883Z  INFO generate Keccak trace: close time.busy=317µs time.idle=668ns
+2026-12-05T07:19:51.860902Z  INFO generate Keccak trace: close time.busy=218µs time.idle=375ns
+2026-12-05T07:19:51.860905Z  INFO generate Keccak trace: close time.busy=218µs time.idle=341ns
+2026-12-05T07:19:51.860921Z  INFO generate Keccak trace: close time.busy=227µs time.idle=514ns
+2026-12-05T07:19:51.860941Z  INFO generate Keccak trace: close time.busy=217µs time.idle=356ns
+2026-12-05T07:19:51.860987Z  INFO generate Keccak trace: close time.busy=217µs time.idle=412ns
+2026-12-05T07:19:51.860999Z  INFO generate Keccak trace: close time.busy=223µs time.idle=322ns
+2026-12-05T07:19:51.861082Z  INFO generate Keccak trace: close time.busy=286µs time.idle=488ns
+2026-12-05T07:19:51.861127Z  INFO generate Keccak trace: close time.busy=218µs time.idle=366ns
+2026-12-05T07:19:51.861131Z  INFO generate Keccak trace: close time.busy=218µs time.idle=366ns
+2026-12-05T07:19:51.861168Z  INFO generate Keccak trace: close time.busy=217µs time.idle=299ns
+2026-12-05T07:19:51.861176Z  INFO generate Keccak trace: close time.busy=280µs time.idle=437ns
+2026-12-05T07:19:51.861180Z  INFO generate Keccak trace: close time.busy=242µs time.idle=416ns
+2026-12-05T07:19:51.861218Z  INFO generate Keccak trace: close time.busy=222µs time.idle=307ns
+2026-12-05T07:19:51.861230Z  INFO generate Keccak trace: close time.busy=222µs time.idle=300ns
+2026-12-05T07:19:51.861329Z  INFO generate Keccak trace: close time.busy=235µs time.idle=439ns
+2026-12-05T07:19:51.861380Z  INFO generate Keccak trace: close time.busy=219µs time.idle=628ns
+2026-12-05T07:19:51.861401Z  INFO generate Keccak trace: close time.busy=218µs time.idle=426ns
+2026-12-05T07:19:51.861425Z  INFO generate Keccak trace: close time.busy=232µs time.idle=341ns
+2026-12-05T07:19:51.861432Z  INFO generate Keccak trace: close time.busy=229µs time.idle=509ns
+2026-12-05T07:19:51.861439Z  INFO generate Keccak trace: close time.busy=278µs time.idle=521ns
+2026-12-05T07:19:51.861449Z  INFO generate Keccak trace: close time.busy=221µs time.idle=316ns
+2026-12-05T07:19:51.861460Z  INFO generate Keccak trace: close time.busy=220µs time.idle=293ns
+2026-12-05T07:19:51.861613Z  INFO generate Keccak trace: close time.busy=222µs time.idle=293ns
+2026-12-05T07:19:51.861635Z  INFO generate Keccak trace: close time.busy=297µs time.idle=536ns
+2026-12-05T07:19:51.861671Z  INFO generate Keccak trace: close time.busy=218µs time.idle=446ns
+2026-12-05T07:19:51.861675Z  INFO generate Keccak trace: close time.busy=217µs time.idle=305ns
+2026-12-05T07:19:51.861674Z  INFO generate Keccak trace: close time.busy=257µs time.idle=313ns
+2026-12-05T07:19:51.861686Z  INFO generate Keccak trace: close time.busy=217µs time.idle=292ns
+2026-12-05T07:19:51.861686Z  INFO generate Keccak trace: close time.busy=235µs time.idle=471ns
+2026-12-05T07:19:51.861678Z  INFO generate Keccak trace: close time.busy=242µs time.idle=486ns
+2026-12-05T07:19:51.861841Z  INFO generate Keccak trace: close time.busy=218µs time.idle=359ns
+2026-12-05T07:19:51.861899Z  INFO generate Keccak trace: close time.busy=218µs time.idle=396ns
+2026-12-05T07:19:51.861903Z  INFO generate Keccak trace: close time.busy=257µs time.idle=484ns
+2026-12-05T07:19:51.861900Z  INFO generate Keccak trace: close time.busy=217µs time.idle=372ns
+2026-12-05T07:19:51.861912Z  INFO generate Keccak trace: close time.busy=217µs time.idle=358ns
+2026-12-05T07:19:51.861913Z  INFO generate Keccak trace: close time.busy=217µs time.idle=354ns
+2026-12-05T07:19:51.861947Z  INFO generate Keccak trace: close time.busy=242µs time.idle=622ns
+2026-12-05T07:19:51.861965Z  INFO generate Keccak trace: close time.busy=254µs time.idle=559ns
+2026-12-05T07:19:51.862085Z  INFO generate Keccak trace: close time.busy=234µs time.idle=371ns
+2026-12-05T07:19:51.862131Z  INFO generate Keccak trace: close time.busy=217µs time.idle=440ns
+2026-12-05T07:19:51.862137Z  INFO generate Keccak trace: close time.busy=226µs time.idle=371ns
+2026-12-05T07:19:51.862147Z  INFO generate Keccak trace: close time.busy=223µs time.idle=347ns
+2026-12-05T07:19:51.862188Z  INFO generate Keccak trace: close time.busy=253µs time.idle=314ns
+2026-12-05T07:19:51.862196Z  INFO generate Keccak trace: close time.busy=233µs time.idle=407ns
+2026-12-05T07:19:51.862230Z  INFO generate Keccak trace: close time.busy=254µs time.idle=389ns
+2026-12-05T07:19:51.862264Z  INFO generate Keccak trace: close time.busy=326µs time.idle=17.0µs
+2026-12-05T07:19:51.862320Z  INFO generate Keccak trace: close time.busy=220µs time.idle=304ns
+2026-12-05T07:19:51.862357Z  INFO generate Keccak trace: close time.busy=217µs time.idle=376ns
+2026-12-05T07:19:51.862372Z  INFO generate Keccak trace: close time.busy=225µs time.idle=643ns
+2026-12-05T07:19:51.862376Z  INFO generate Keccak trace: close time.busy=220µs time.idle=331ns
+2026-12-05T07:19:51.862454Z  INFO generate Keccak trace: close time.busy=232µs time.idle=405ns
+2026-12-05T07:19:51.862468Z  INFO generate Keccak trace: close time.busy=261µs time.idle=415ns
+2026-12-05T07:19:51.862491Z  INFO generate Keccak trace: close time.busy=249µs time.idle=474ns
+2026-12-05T07:19:51.862555Z  INFO generate Keccak trace: close time.busy=276µs time.idle=486ns
+2026-12-05T07:19:51.862558Z  INFO generate Keccak trace: close time.busy=223µs time.idle=321ns
+2026-12-05T07:19:51.862587Z  INFO generate Keccak trace: close time.busy=217µs time.idle=364ns
+2026-12-05T07:19:51.862608Z  INFO generate Keccak trace: close time.busy=218µs time.idle=342ns
+2026-12-05T07:19:51.862612Z  INFO generate Keccak trace: close time.busy=224µs time.idle=357ns
+2026-12-05T07:19:51.862702Z  INFO generate Keccak trace: close time.busy=230µs time.idle=294ns
+2026-12-05T07:19:51.862706Z  INFO generate Keccak trace: close time.busy=225µs time.idle=308ns
+2026-12-05T07:19:51.862757Z  INFO generate Keccak trace: close time.busy=256µs time.idle=498ns
+2026-12-05T07:19:51.862807Z  INFO generate Keccak trace: close time.busy=218µs time.idle=516ns
+2026-12-05T07:19:51.862812Z  INFO generate Keccak trace: close time.busy=217µs time.idle=397ns
+2026-12-05T07:19:51.862822Z  INFO generate Keccak trace: close time.busy=250µs time.idle=507ns
+2026-12-05T07:19:51.862839Z  INFO generate Keccak trace: close time.busy=223µs time.idle=377ns
+2026-12-05T07:19:51.862841Z  INFO generate Keccak trace: close time.busy=219µs time.idle=1.12µs
+2026-12-05T07:19:51.862932Z  INFO generate Keccak trace: close time.busy=217µs time.idle=408ns
+2026-12-05T07:19:51.862955Z  INFO generate Keccak trace: close time.busy=236µs time.idle=427ns
+2026-12-05T07:19:51.863028Z  INFO generate Keccak trace: close time.busy=253µs time.idle=583ns
+2026-12-05T07:19:51.863036Z  INFO generate Keccak trace: close time.busy=217µs time.idle=365ns
+2026-12-05T07:19:51.863044Z  INFO generate Keccak trace: close time.busy=227µs time.idle=375ns
+2026-12-05T07:19:51.863064Z  INFO generate Keccak trace: close time.busy=217µs time.idle=369ns
+2026-12-05T07:19:51.863073Z  INFO generate Keccak trace: close time.busy=223µs time.idle=729ns
+2026-12-05T07:19:51.863112Z  INFO generate Keccak trace: close time.busy=280µs time.idle=509ns
+2026-12-05T07:19:51.863204Z  INFO generate Keccak trace: close time.busy=236µs time.idle=426ns
+2026-12-05T07:19:51.863208Z  INFO generate Keccak trace: close time.busy=261µs time.idle=306ns
+2026-12-05T07:19:51.863261Z  INFO generate Keccak trace: close time.busy=217µs time.idle=418ns
+2026-12-05T07:19:51.863271Z  INFO generate Keccak trace: close time.busy=217µs time.idle=318ns
+2026-12-05T07:19:51.863290Z  INFO generate Keccak trace: close time.busy=217µs time.idle=358ns
+2026-12-05T07:19:51.863302Z  INFO generate Keccak trace: close time.busy=219µs time.idle=1.12µs
+2026-12-05T07:19:51.863307Z  INFO generate Keccak trace: close time.busy=267µs time.idle=602ns
+2026-12-05T07:19:51.863380Z  INFO generate Keccak trace: close time.busy=248µs time.idle=320ns
+2026-12-05T07:19:51.863445Z  INFO generate Keccak trace: close time.busy=217µs time.idle=351ns
+2026-12-05T07:19:51.863459Z  INFO generate Keccak trace: close time.busy=237µs time.idle=531ns
+2026-12-05T07:19:51.863486Z  INFO generate Keccak trace: close time.busy=217µs time.idle=340ns
+2026-12-05T07:19:51.863502Z  INFO generate Keccak trace: close time.busy=223µs time.idle=315ns
+2026-12-05T07:19:51.863516Z  INFO generate Keccak trace: close time.busy=218µs time.idle=320ns
+2026-12-05T07:19:51.863534Z  INFO generate Keccak trace: close time.busy=222µs time.idle=494ns
+2026-12-05T07:19:51.863598Z  INFO generate Keccak trace: close time.busy=281µs time.idle=583ns
+2026-12-05T07:19:51.863665Z  INFO generate Keccak trace: close time.busy=277µs time.idle=560ns
+2026-12-05T07:19:51.863670Z  INFO generate Keccak trace: close time.busy=217µs time.idle=299ns
+2026-12-05T07:19:51.863710Z  INFO generate Keccak trace: close time.busy=235µs time.idle=413ns
+2026-12-05T07:19:51.863717Z  INFO generate Keccak trace: close time.busy=222µs time.idle=299ns
+2026-12-05T07:19:51.863730Z  INFO generate Keccak trace: close time.busy=218µs time.idle=310ns
+2026-12-05T07:19:51.863757Z  INFO generate Keccak trace: close time.busy=225µs time.idle=414ns
+2026-12-05T07:19:51.863815Z  INFO generate Keccak trace: close time.busy=264µs time.idle=296ns
+2026-12-05T07:19:51.863886Z  INFO generate Keccak trace: close time.busy=276µs time.idle=566ns
+2026-12-05T07:19:51.863896Z  INFO generate Keccak trace: close time.busy=217µs time.idle=353ns
+2026-12-05T07:19:51.863948Z  INFO generate Keccak trace: close time.busy=223µs time.idle=341ns
+2026-12-05T07:19:51.863957Z  INFO generate Keccak trace: close time.busy=217µs time.idle=306ns
+2026-12-05T07:19:51.863985Z  INFO generate Keccak trace: close time.busy=218µs time.idle=391ns
+2026-12-05T07:19:51.863996Z  INFO generate Keccak trace: close time.busy=271µs time.idle=560ns
+2026-12-05T07:19:51.863999Z  INFO generate Keccak trace: close time.busy=316µs time.idle=587ns
+2026-12-05T07:19:51.864092Z  INFO generate Keccak trace: close time.busy=264µs time.idle=358ns
+2026-12-05T07:19:51.864129Z  INFO generate Keccak trace: close time.busy=224µs time.idle=415ns
+2026-12-05T07:19:51.864176Z  INFO generate Keccak trace: close time.busy=275µs time.idle=621ns
+2026-12-05T07:19:51.864188Z  INFO generate Keccak trace: close time.busy=230µs time.idle=446ns
+2026-12-05T07:19:51.864195Z  INFO generate Keccak trace: close time.busy=229µs time.idle=376ns
+2026-12-05T07:19:51.864227Z  INFO generate Keccak trace: close time.busy=232µs time.idle=453ns
+2026-12-05T07:19:51.864252Z  INFO generate Keccak trace: close time.busy=241µs time.idle=534ns
+2026-12-05T07:19:51.864268Z  INFO generate Keccak trace: close time.busy=256µs time.idle=520ns
+2026-12-05T07:19:51.864334Z  INFO generate Keccak trace: close time.busy=221µs time.idle=391ns
+2026-12-05T07:19:51.864408Z  INFO generate Keccak trace: close time.busy=263µs time.idle=518ns
+2026-12-05T07:19:51.864434Z  INFO generate Keccak trace: close time.busy=222µs time.idle=488ns
+2026-12-05T07:19:51.864458Z  INFO generate Keccak trace: close time.busy=217µs time.idle=400ns
+2026-12-05T07:19:51.864474Z  INFO generate Keccak trace: close time.busy=211µs time.idle=466ns
+2026-12-05T07:19:51.864476Z  INFO generate Keccak trace: close time.busy=287µs time.idle=539ns
+2026-12-05T07:19:51.864545Z  INFO generate Keccak trace: close time.busy=179µs time.idle=527ns
+2026-12-05T07:19:51.864638Z  INFO generate Keccak trace: close time.busy=220µs time.idle=413ns
+2026-12-05T07:19:51.864670Z  INFO generate Keccak trace: close time.busy=227µs time.idle=333ns
+2026-12-05T07:19:51.864673Z  INFO generate Keccak trace:generate Keccak trace: close time.busy=263µs time.idle=644ns
+2026-12-05T07:19:51.864688Z  INFO generate Keccak trace: close time.busy=222µs time.idle=293ns
+2026-12-05T07:19:51.864689Z  INFO generate Keccak trace: close time.busy=222µs time.idle=364ns
+2026-12-05T07:19:51.864725Z  INFO generate Keccak trace: close time.busy=237µs time.idle=540ns
+2026-12-05T07:19:51.864731Z  INFO generate Keccak trace: close time.busy=248µs time.idle=543ns
+2026-12-05T07:19:51.864793Z  INFO generate Keccak trace: close time.busy=232µs time.idle=414ns
+2026-12-05T07:19:51.864863Z  INFO generate Keccak trace: close time.busy=217µs time.idle=325ns
+2026-12-05T07:19:51.864903Z  INFO generate Keccak trace: close time.busy=226µs time.idle=391ns
+2026-12-05T07:19:51.864914Z  INFO generate Keccak trace: close time.busy=218µs time.idle=411ns
+2026-12-05T07:19:51.864916Z  INFO generate Keccak trace:generate Keccak trace: close time.busy=223µs time.idle=479ns
+2026-12-05T07:19:51.864921Z  INFO generate Keccak trace: close time.busy=219µs time.idle=465ns
+2026-12-05T07:19:51.864979Z  INFO generate Keccak trace: close time.busy=240µs time.idle=548ns
+2026-12-05T07:19:51.865006Z  INFO generate Keccak trace: close time.busy=270µs time.idle=604ns
+2026-12-05T07:19:51.865038Z  INFO generate Keccak trace: close time.busy=229µs time.idle=327ns
+2026-12-05T07:19:51.865088Z  INFO generate Keccak trace: close time.busy=217µs time.idle=331ns
+2026-12-05T07:19:51.865128Z  INFO generate Keccak trace: close time.busy=217µs time.idle=322ns
+2026-12-05T07:19:51.865148Z  INFO generate Keccak trace: close time.busy=219µs time.idle=364ns
+2026-12-05T07:19:51.865159Z  INFO generate Keccak trace:generate Keccak trace: close time.busy=235µs time.idle=433ns
+2026-12-05T07:19:51.865154Z  INFO generate Keccak trace: close time.busy=232µs time.idle=489ns
+2026-12-05T07:19:51.865229Z  INFO generate Keccak trace: close time.busy=175µs time.idle=342ns
+2026-12-05T07:19:51.865301Z  INFO generate Keccak trace: close time.busy=260µs time.idle=535ns
+2026-12-05T07:19:51.865327Z  INFO generate Keccak trace: close time.busy=339µs time.idle=389ns
+2026-12-05T07:19:51.865358Z  INFO generate Keccak trace: close time.busy=220µs time.idle=351ns
+2026-12-05T07:19:51.865390Z  INFO generate Keccak trace: close time.busy=217µs time.idle=354ns
+2026-12-05T07:19:51.865390Z  INFO generate Keccak trace:generate Keccak trace: close time.busy=222µs time.idle=396ns
+2026-12-05T07:19:51.865401Z  INFO generate Keccak trace: close time.busy=221µs time.idle=453ns
+2026-12-05T07:19:51.865432Z  INFO generate Keccak trace: close time.busy=260µs time.idle=374ns
+2026-12-05T07:19:51.865483Z  INFO generate Keccak trace: close time.busy=240µs time.idle=388ns
+2026-12-05T07:19:51.865536Z  INFO generate Keccak trace: close time.busy=168µs time.idle=400ns
+2026-12-05T07:19:51.865565Z  INFO generate Keccak trace: close time.busy=164µs time.idle=379ns
+2026-12-05T07:19:51.865575Z  INFO generate Keccak trace:generate Keccak trace: close time.busy=168µs time.idle=371ns
+2026-12-05T07:19:51.865577Z  INFO generate Keccak trace: close time.busy=167µs time.idle=370ns
+2026-12-05T07:19:51.865688Z  INFO generate Keccak trace: close time.busy=193µs time.idle=552ns
+2026-12-05T07:19:51.865718Z  INFO generate Keccak trace: close time.busy=173µs time.idle=309ns
+2026-12-05T07:19:51.865726Z  INFO generate Keccak trace: close time.busy=285µs time.idle=390ns
+2026-12-05T07:19:51.865742Z  INFO generate Keccak trace: close time.busy=167µs time.idle=288ns
+2026-12-05T07:19:51.865757Z  INFO generate Keccak trace: close time.busy=171µs time.idle=368ns
+2026-12-05T07:19:51.865766Z  INFO generate Keccak trace:generate Keccak trace: close time.busy=182µs time.idle=380ns
+2026-12-05T07:19:51.865921Z  INFO generate Keccak trace: close time.busy=197µs time.idle=672ns
+2026-12-05T07:19:51.865934Z  INFO generate Keccak trace: close time.busy=183µs time.idle=358ns
+2026-12-05T07:19:51.865950Z  INFO generate Keccak trace: close time.busy=182µs time.idle=387ns
+2026-12-05T07:19:51.865964Z  INFO generate Keccak trace: close time.busy=236µs time.idle=370ns
+2026-12-05T07:19:51.865974Z  INFO generate Keccak trace: close time.busy=239µs time.idle=358ns
+2026-12-05T07:19:51.866014Z  INFO generate Keccak trace:generate Keccak trace: close time.busy=238µs time.idle=336ns
+2026-12-05T07:19:51.866122Z  INFO generate Keccak trace: close time.busy=177µs time.idle=382ns
+2026-12-05T07:19:51.866131Z  INFO generate Keccak trace: close time.busy=181µs time.idle=583ns
+2026-12-05T07:19:51.866165Z  INFO generate Keccak trace: close time.busy=175µs time.idle=311ns
+2026-12-05T07:19:51.866202Z  INFO generate Keccak trace:generate Keccak trace: close time.busy=179µs time.idle=364ns
+2026-12-05T07:19:51.866215Z  INFO generate Keccak trace: close time.busy=2.01ms time.idle=481ns
+2026-12-05T07:19:51.866317Z  INFO generate Keccak trace: close time.busy=182µs time.idle=352ns
+2026-12-05T07:19:51.866339Z  INFO generate Keccak trace: close time.busy=165µs time.idle=299ns
+2026-12-05T07:19:51.866422Z  INFO generate Keccak trace: close time.busy=181µs time.idle=374ns
+2026-12-05T07:19:51.866518Z  INFO generate Keccak trace: close time.busy=189µs time.idle=387ns
+2026-12-05T07:19:51.866618Z  INFO generate Keccak trace: close time.busy=183µs time.idle=399ns
+2026-12-05T07:19:51.866713Z  INFO generate Keccak trace: close time.busy=183µs time.idle=438ns
+2026-12-05T07:19:51.866810Z  INFO generate Keccak trace: close time.busy=180µs time.idle=488ns
+2026-12-05T07:19:51.866991Z  INFO generate Keccak trace: close time.busy=172µs time.idle=329ns
+2026-12-05T07:19:51.867169Z  INFO generate Keccak trace: close time.busy=169µs time.idle=259ns
+2026-12-05T07:19:51.867349Z  INFO generate Keccak trace: close time.busy=171µs time.idle=296ns
+2026-12-05T07:19:51.867528Z  INFO generate Keccak trace: close time.busy=171µs time.idle=276ns
+2026-12-05T07:19:52.157874Z  INFO generate Keccak trace: close time.busy=248µs time.idle=3.22µs
+2026-12-05T07:19:52.159862Z  INFO generate Keccak trace: close time.busy=416µs time.idle=1.74µs
+2026-12-05T07:19:52.160233Z  INFO generate Keccak trace: close time.busy=240µs time.idle=662ns
+2026-12-05T07:19:52.160599Z  INFO generate Keccak trace: close time.busy=228µs time.idle=450ns
+2026-12-05T07:19:52.160957Z  INFO generate Keccak trace: close time.busy=227µs time.idle=420ns
+2026-12-05T07:19:52.161299Z  INFO generate Keccak trace: close time.busy=224µs time.idle=420ns
+2026-12-05T07:19:52.161400Z  INFO generate Keccak trace: close time.busy=3.43ms time.idle=1.40µs
+2026-12-05T07:19:52.161713Z  INFO generate Keccak trace: close time.busy=286µs time.idle=566ns
+2026-12-05T07:19:52.161779Z  INFO generate Keccak trace: close time.busy=228µs time.idle=1.03µs
+2026-12-05T07:19:52.162060Z  INFO generate Keccak trace: close time.busy=226µs time.idle=551ns
+2026-12-05T07:19:52.162133Z  INFO generate Keccak trace: close time.busy=225µs time.idle=589ns
+2026-12-05T07:19:52.162395Z  INFO generate Keccak trace: close time.busy=225µs time.idle=354ns
+2026-12-05T07:19:52.162483Z  INFO generate Keccak trace: close time.busy=226µs time.idle=506ns
+2026-12-05T07:19:52.162740Z  INFO generate Keccak trace: close time.busy=241µs time.idle=374ns
+2026-12-05T07:19:52.162826Z  INFO generate Keccak trace: close time.busy=226µs time.idle=496ns
+2026-12-05T07:19:52.163070Z  INFO generate Keccak trace: close time.busy=226µs time.idle=404ns
+2026-12-05T07:19:52.163178Z  INFO generate Keccak trace: close time.busy=228µs time.idle=590ns
+2026-12-05T07:19:52.163415Z  INFO generate Keccak trace: close time.busy=226µs time.idle=594ns
+2026-12-05T07:19:52.163516Z  INFO generate Keccak trace: close time.busy=222µs time.idle=500ns
+2026-12-05T07:19:52.163744Z  INFO generate Keccak trace: close time.busy=226µs time.idle=392ns
+2026-12-05T07:19:52.163853Z  INFO generate Keccak trace: close time.busy=226µs time.idle=420ns
+2026-12-05T07:19:52.164072Z  INFO generate Keccak trace: close time.busy=226µs time.idle=392ns
+2026-12-05T07:19:52.164201Z  INFO generate Keccak trace: close time.busy=236µs time.idle=450ns
+2026-12-05T07:19:52.164413Z  INFO generate Keccak trace: close time.busy=226µs time.idle=437ns
+2026-12-05T07:19:52.164552Z  INFO generate Keccak trace: close time.busy=224µs time.idle=554ns
+2026-12-05T07:19:52.164751Z  INFO generate Keccak trace: close time.busy=232µs time.idle=343ns
+2026-12-05T07:19:52.164898Z  INFO generate Keccak trace: close time.busy=226µs time.idle=467ns
+2026-12-05T07:19:52.165083Z  INFO generate Keccak trace: close time.busy=223µs time.idle=297ns
+2026-12-05T07:19:52.165249Z  INFO generate Keccak trace: close time.busy=224µs time.idle=446ns
+2026-12-05T07:19:52.165437Z  INFO generate Keccak trace: close time.busy=226µs time.idle=458ns
+2026-12-05T07:19:52.165614Z  INFO generate Keccak trace: close time.busy=224µs time.idle=542ns
+2026-12-05T07:19:52.165771Z  INFO generate Keccak trace: close time.busy=226µs time.idle=455ns
+2026-12-05T07:19:52.165954Z  INFO generate Keccak trace: close time.busy=225µs time.idle=465ns
+2026-12-05T07:19:52.166136Z  INFO generate Keccak trace: close time.busy=237µs time.idle=343ns
+2026-12-05T07:19:52.166327Z  INFO generate Keccak trace: close time.busy=235µs time.idle=447ns
+2026-12-05T07:19:52.166503Z  INFO generate Keccak trace: close time.busy=257µs time.idle=315ns
+2026-12-05T07:19:52.166707Z  INFO generate Keccak trace: close time.busy=226µs time.idle=554ns
+2026-12-05T07:19:52.166859Z  INFO generate Keccak trace: close time.busy=240µs time.idle=455ns
+2026-12-05T07:19:52.167058Z  INFO generate Keccak trace: close time.busy=225µs time.idle=440ns
+2026-12-05T07:19:52.167205Z  INFO generate Keccak trace: close time.busy=236µs time.idle=354ns
+2026-12-05T07:19:52.167417Z  INFO generate Keccak trace: close time.busy=227µs time.idle=442ns
+2026-12-05T07:19:52.167572Z  INFO generate Keccak trace: close time.busy=239µs time.idle=534ns
+2026-12-05T07:19:52.167783Z  INFO generate Keccak trace: close time.busy=247µs time.idle=562ns
+2026-12-05T07:19:52.167967Z  INFO generate Keccak trace: close time.busy=282µs time.idle=481ns
+2026-12-05T07:19:52.168202Z  INFO generate Keccak trace: close time.busy=253µs time.idle=469ns
+2026-12-05T07:19:52.168334Z  INFO generate Keccak trace: close time.busy=255µs time.idle=462ns
+2026-12-05T07:19:52.168619Z  INFO generate Keccak trace: close time.busy=257µs time.idle=520ns
+2026-12-05T07:19:52.168694Z  INFO generate Keccak trace: close time.busy=234µs time.idle=483ns
+2026-12-05T07:19:52.168987Z  INFO generate Keccak trace: close time.busy=226µs time.idle=558ns
+2026-12-05T07:19:52.169054Z  INFO generate Keccak trace: close time.busy=233µs time.idle=540ns
+2026-12-05T07:19:52.169348Z  INFO generate Keccak trace: close time.busy=226µs time.idle=496ns
+2026-12-05T07:19:52.169420Z  INFO generate Keccak trace: close time.busy=231µs time.idle=503ns
+2026-12-05T07:19:52.169707Z  INFO generate Keccak trace: close time.busy=223µs time.idle=567ns
+2026-12-05T07:19:52.169790Z  INFO generate Keccak trace: close time.busy=231µs time.idle=494ns
+2026-12-05T07:19:52.170062Z  INFO generate Keccak trace: close time.busy=226µs time.idle=547ns
+2026-12-05T07:19:52.170147Z  INFO generate Keccak trace: close time.busy=243µs time.idle=352ns
+2026-12-05T07:19:52.170421Z  INFO generate Keccak trace: close time.busy=226µs time.idle=503ns
+2026-12-05T07:19:52.170493Z  INFO generate Keccak trace: close time.busy=234µs time.idle=341ns
+2026-12-05T07:19:52.170796Z  INFO generate Keccak trace: close time.busy=238µs time.idle=737ns
+2026-12-05T07:19:52.170846Z  INFO generate Keccak trace: close time.busy=241µs time.idle=360ns
+2026-12-05T07:19:52.171149Z  INFO generate Keccak trace: close time.busy=224µs time.idle=542ns
+2026-12-05T07:19:52.171220Z  INFO generate Keccak trace: close time.busy=248µs time.idle=732ns
+2026-12-05T07:19:52.171514Z  INFO generate Keccak trace: close time.busy=226µs time.idle=472ns
+2026-12-05T07:19:52.171563Z  INFO generate Keccak trace: close time.busy=229µs time.idle=387ns
+2026-12-05T07:19:52.171882Z  INFO generate Keccak trace: close time.busy=224µs time.idle=540ns
+2026-12-05T07:19:52.171948Z  INFO generate Keccak trace: close time.busy=232µs time.idle=520ns
+2026-12-05T07:19:52.172256Z  INFO generate Keccak trace: close time.busy=236µs time.idle=572ns
+2026-12-05T07:19:52.172302Z  INFO generate Keccak trace: close time.busy=241µs time.idle=453ns
+2026-12-05T07:19:52.172621Z  INFO generate Keccak trace: close time.busy=225µs time.idle=462ns
+2026-12-05T07:19:52.172671Z  INFO generate Keccak trace: close time.busy=230µs time.idle=523ns
+2026-12-05T07:19:52.172965Z  INFO generate Keccak trace: close time.busy=226µs time.idle=551ns
+2026-12-05T07:19:52.173031Z  INFO generate Keccak trace: close time.busy=230µs time.idle=505ns
+2026-12-05T07:19:52.173333Z  INFO generate Keccak trace: close time.busy=234µs time.idle=592ns
+2026-12-05T07:19:52.173399Z  INFO generate Keccak trace: close time.busy=233µs time.idle=482ns
+2026-12-05T07:19:52.173709Z  INFO generate Keccak trace: close time.busy=225µs time.idle=525ns
+2026-12-05T07:19:52.173751Z  INFO generate Keccak trace: close time.busy=235µs time.idle=398ns
+2026-12-05T07:19:52.174063Z  INFO generate Keccak trace: close time.busy=224µs time.idle=476ns
+2026-12-05T07:19:52.174105Z  INFO generate Keccak trace: close time.busy=234µs time.idle=567ns
+2026-12-05T07:19:52.174425Z  INFO generate Keccak trace: close time.busy=224µs time.idle=516ns
+2026-12-05T07:19:52.174477Z  INFO generate Keccak trace: close time.busy=233µs time.idle=490ns
+2026-12-05T07:19:52.174785Z  INFO generate Keccak trace: close time.busy=226µs time.idle=517ns
+2026-12-05T07:19:52.174825Z  INFO generate Keccak trace: close time.busy=233µs time.idle=398ns
+2026-12-05T07:19:52.175140Z  INFO generate Keccak trace: close time.busy=225µs time.idle=491ns
+2026-12-05T07:19:52.175172Z  INFO generate Keccak trace: close time.busy=224µs time.idle=484ns
+2026-12-05T07:19:52.175518Z  INFO generate Keccak trace: close time.busy=232µs time.idle=579ns
+2026-12-05T07:19:52.175539Z  INFO generate Keccak trace: close time.busy=234µs time.idle=510ns
+2026-12-05T07:19:52.175887Z  INFO generate Keccak trace: close time.busy=223µs time.idle=637ns
+2026-12-05T07:19:52.175915Z  INFO generate Keccak trace: close time.busy=238µs time.idle=834ns
+2026-12-05T07:19:52.176274Z  INFO generate Keccak trace: close time.busy=233µs time.idle=473ns
+2026-12-05T07:19:52.176290Z  INFO generate Keccak trace: close time.busy=241µs time.idle=481ns
+2026-12-05T07:19:52.176654Z  INFO generate Keccak trace: close time.busy=223µs time.idle=478ns
+2026-12-05T07:19:52.176656Z  INFO generate Keccak trace: close time.busy=228µs time.idle=558ns
+2026-12-05T07:19:52.177012Z  INFO generate Keccak trace: close time.busy=223µs time.idle=512ns
+2026-12-05T07:19:52.177037Z  INFO generate Keccak trace: close time.busy=232µs time.idle=466ns
+2026-12-05T07:19:52.177114Z  INFO generate Keccak trace: close time.busy=244µs time.idle=2.42µs
+2026-12-05T07:19:52.177366Z  INFO generate Keccak trace: close time.busy=221µs time.idle=518ns
+2026-12-05T07:19:52.177410Z  INFO generate Keccak trace: close time.busy=233µs time.idle=492ns
+2026-12-05T07:19:52.177556Z  INFO generate Keccak trace: close time.busy=226µs time.idle=776ns
+2026-12-05T07:19:52.177766Z  INFO generate Keccak trace: close time.busy=249µs time.idle=617ns
+2026-12-05T07:19:52.177833Z  INFO generate Keccak trace: close time.busy=289µs time.idle=592ns
+2026-12-05T07:19:52.178084Z  INFO generate Keccak trace: close time.busy=280µs time.idle=601ns
+2026-12-05T07:19:52.178211Z  INFO generate Keccak trace: close time.busy=277µs time.idle=627ns
+2026-12-05T07:19:52.178275Z  INFO generate Keccak trace: close time.busy=311µs time.idle=530ns
+2026-12-05T07:19:52.178289Z  INFO generate Keccak trace: close time.busy=307µs time.idle=3.01µs
+2026-12-05T07:19:52.178543Z  INFO generate Keccak trace: close time.busy=227µs time.idle=561ns
+2026-12-05T07:19:52.178598Z  INFO generate Keccak trace: close time.busy=221µs time.idle=610ns
+2026-12-05T07:19:52.178634Z  INFO generate Keccak trace: close time.busy=236µs time.idle=460ns
+2026-12-05T07:19:52.178696Z  INFO generate Keccak trace: close time.busy=244µs time.idle=841ns
+2026-12-05T07:19:52.178953Z  INFO generate Keccak trace: close time.busy=221µs time.idle=605ns
+2026-12-05T07:19:52.178970Z  INFO generate Keccak trace: close time.busy=251µs time.idle=2.44µs
+2026-12-05T07:19:52.178980Z  INFO generate Keccak trace: close time.busy=225µs time.idle=378ns
+2026-12-05T07:19:52.179000Z  INFO generate Keccak trace: close time.busy=235µs time.idle=573ns
+2026-12-05T07:19:52.179133Z  INFO generate Keccak trace: close time.busy=249µs time.idle=522ns
+2026-12-05T07:19:52.179316Z  INFO generate Keccak trace: close time.busy=221µs time.idle=575ns
+2026-12-05T07:19:52.179350Z  INFO generate Keccak trace: close time.busy=219µs time.idle=859ns
+2026-12-05T07:19:52.179410Z  INFO generate Keccak trace: close time.busy=228µs time.idle=548ns
+2026-12-05T07:19:52.179503Z  INFO generate Keccak trace: close time.busy=251µs time.idle=657ns
+2026-12-05T07:19:52.179570Z  INFO generate Keccak trace: close time.busy=238µs time.idle=570ns
+2026-12-05T07:19:52.179679Z  INFO generate Keccak trace: close time.busy=221µs time.idle=616ns
+2026-12-05T07:19:52.179723Z  INFO generate Keccak trace: close time.busy=219µs time.idle=574ns
+2026-12-05T07:19:52.179766Z  INFO generate Keccak trace: close time.busy=226µs time.idle=560ns
+2026-12-05T07:19:52.179925Z  INFO generate Keccak trace: close time.busy=229µs time.idle=715ns
+2026-12-05T07:19:52.180041Z  INFO generate Keccak trace: close time.busy=229µs time.idle=650ns
+2026-12-05T07:19:52.180048Z  INFO generate Keccak trace: close time.busy=230µs time.idle=684ns
+2026-12-05T07:19:52.180098Z  INFO generate Keccak trace: close time.busy=230µs time.idle=619ns
+2026-12-05T07:19:52.180118Z  INFO generate Keccak trace: close time.busy=237µs time.idle=587ns
+2026-12-05T07:19:52.180338Z  INFO generate Keccak trace: close time.busy=241µs time.idle=579ns
+2026-12-05T07:19:52.180424Z  INFO generate Keccak trace: close time.busy=218µs time.idle=688ns
+2026-12-05T07:19:52.180459Z  INFO generate Keccak trace: close time.busy=217µs time.idle=546ns
+2026-12-05T07:19:52.180462Z  INFO generate Keccak trace: close time.busy=225µs time.idle=458ns
+2026-12-05T07:19:52.180679Z  INFO generate Keccak trace: close time.busy=221µs time.idle=505ns
+2026-12-05T07:19:52.180788Z  INFO generate Keccak trace: close time.busy=220µs time.idle=610ns
+2026-12-05T07:19:52.180800Z  INFO generate Keccak trace: close time.busy=225µs time.idle=399ns
+2026-12-05T07:19:52.180801Z  INFO generate Keccak trace: close time.busy=218µs time.idle=478ns
+2026-12-05T07:19:52.181007Z  INFO generate Keccak trace: close time.busy=221µs time.idle=420ns
+2026-12-05T07:19:52.181137Z  INFO generate Keccak trace: close time.busy=227µs time.idle=366ns
+2026-12-05T07:19:52.181140Z  INFO generate Keccak trace: close time.busy=220µs time.idle=546ns
+2026-12-05T07:19:52.181150Z  INFO generate Keccak trace: close time.busy=217µs time.idle=518ns
+2026-12-05T07:19:52.181244Z  INFO generate Keccak trace: close time.busy=1.01ms time.idle=1.25µs
+2026-12-05T07:19:52.181348Z  INFO generate Keccak trace: close time.busy=227µs time.idle=456ns
+2026-12-05T07:19:52.181492Z  INFO generate Keccak trace: close time.busy=227µs time.idle=555ns
+2026-12-05T07:19:52.181501Z  INFO generate Keccak trace: close time.busy=218µs time.idle=514ns
+2026-12-05T07:19:52.181515Z  INFO generate Keccak trace: close time.busy=221µs time.idle=529ns
+2026-12-05T07:19:52.181686Z  INFO generate Keccak trace: close time.busy=228µs time.idle=1.05µs
+2026-12-05T07:19:52.181729Z  INFO generate Keccak trace: close time.busy=224µs time.idle=545ns
+2026-12-05T07:19:52.181861Z  INFO generate Keccak trace: close time.busy=228µs time.idle=524ns
+2026-12-05T07:19:52.181875Z  INFO generate Keccak trace: close time.busy=217µs time.idle=480ns
+2026-12-05T07:19:52.181887Z  INFO generate Keccak trace: close time.busy=221µs time.idle=545ns
+2026-12-05T07:19:52.182064Z  INFO generate Keccak trace: close time.busy=225µs time.idle=393ns
+2026-12-05T07:19:52.182101Z  INFO generate Keccak trace: close time.busy=226µs time.idle=614ns
+2026-12-05T07:19:52.182198Z  INFO generate Keccak trace: close time.busy=222µs time.idle=449ns
+2026-12-05T07:19:52.182229Z  INFO generate Keccak trace: close time.busy=218µs time.idle=492ns
+2026-12-05T07:19:52.182248Z  INFO generate Keccak trace: close time.busy=218µs time.idle=527ns
+2026-12-05T07:19:52.182393Z  INFO generate Keccak trace: close time.busy=223µs time.idle=513ns
+2026-12-05T07:19:52.182511Z  INFO generate Keccak trace: close time.busy=224µs time.idle=587ns
+2026-12-05T07:19:52.182535Z  INFO generate Keccak trace: close time.busy=221µs time.idle=468ns
+2026-12-05T07:19:52.182589Z  INFO generate Keccak trace: close time.busy=218µs time.idle=515ns
+2026-12-05T07:19:52.182603Z  INFO generate Keccak trace: close time.busy=218µs time.idle=568ns
+2026-12-05T07:19:52.182737Z  INFO generate Keccak trace: close time.busy=221µs time.idle=634ns
+2026-12-05T07:19:52.182879Z  INFO generate Keccak trace: close time.busy=227µs time.idle=506ns
+2026-12-05T07:19:52.182928Z  INFO generate Keccak trace: close time.busy=224µs time.idle=552ns
+2026-12-05T07:19:52.182953Z  INFO generate Keccak trace: close time.busy=218µs time.idle=545ns
+2026-12-05T07:19:52.182959Z  INFO generate Keccak trace: close time.busy=218µs time.idle=588ns
+2026-12-05T07:19:52.183082Z  INFO generate Keccak trace: close time.busy=222µs time.idle=488ns
+2026-12-05T07:19:52.183233Z  INFO generate Keccak trace: close time.busy=222µs time.idle=533ns
+2026-12-05T07:19:52.183320Z  INFO generate Keccak trace: close time.busy=218µs time.idle=563ns
+2026-12-05T07:19:52.183328Z  INFO generate Keccak trace: close time.busy=224µs time.idle=502ns
+2026-12-05T07:19:52.183370Z  INFO generate Keccak trace: close time.busy=218µs time.idle=567ns
+2026-12-05T07:19:52.183414Z  INFO generate Keccak trace: close time.busy=224µs time.idle=397ns
+2026-12-05T07:19:52.183590Z  INFO generate Keccak trace: close time.busy=222µs time.idle=593ns
+2026-12-05T07:19:52.183693Z  INFO generate Keccak trace: close time.busy=217µs time.idle=530ns
+2026-12-05T07:19:52.183734Z  INFO generate Keccak trace: close time.busy=224µs time.idle=523ns
+2026-12-05T07:19:52.183736Z  INFO generate Keccak trace: close time.busy=217µs time.idle=595ns
+2026-12-05T07:19:52.183802Z  INFO generate Keccak trace: close time.busy=225µs time.idle=574ns
+2026-12-05T07:19:52.183943Z  INFO generate Keccak trace: close time.busy=222µs time.idle=498ns
+2026-12-05T07:19:52.184094Z  INFO generate Keccak trace: close time.busy=224µs time.idle=562ns
+2026-12-05T07:19:52.184151Z  INFO generate Keccak trace: close time.busy=255µs time.idle=729ns
+2026-12-05T07:19:52.184174Z  INFO generate Keccak trace: close time.busy=244µs time.idle=612ns
+2026-12-05T07:19:52.184209Z  INFO generate Keccak trace: close time.busy=261µs time.idle=1.07µs
+2026-12-05T07:19:52.184276Z  INFO generate Keccak trace: close time.busy=228µs time.idle=415ns
+2026-12-05T07:19:52.184504Z  INFO generate Keccak trace: close time.busy=218µs time.idle=515ns
+2026-12-05T07:19:52.184515Z  INFO generate Keccak trace: close time.busy=218µs time.idle=582ns
+2026-12-05T07:19:52.184601Z  INFO generate Keccak trace: close time.busy=244µs time.idle=655ns
+2026-12-05T07:19:52.184609Z  INFO generate Keccak trace: close time.busy=221µs time.idle=451ns
+2026-12-05T07:19:52.184867Z  INFO generate Keccak trace: close time.busy=220µs time.idle=530ns
+2026-12-05T07:19:52.184887Z  INFO generate Keccak trace: close time.busy=218µs time.idle=491ns
+2026-12-05T07:19:52.184958Z  INFO generate Keccak trace: close time.busy=227µs time.idle=468ns
+2026-12-05T07:19:52.185012Z  INFO generate Keccak trace: close time.busy=257µs time.idle=530ns
+2026-12-05T07:19:52.185223Z  INFO generate Keccak trace: close time.busy=219µs time.idle=571ns
+2026-12-05T07:19:52.185304Z  INFO generate Keccak trace: close time.busy=225µs time.idle=562ns
+2026-12-05T07:19:52.185305Z  INFO generate Keccak trace: close time.busy=218µs time.idle=575ns
+2026-12-05T07:19:52.185483Z  INFO generate Keccak trace: close time.busy=324µs time.idle=652ns
+2026-12-05T07:19:52.185590Z  INFO generate Keccak trace: close time.busy=220µs time.idle=606ns
+2026-12-05T07:19:52.185639Z  INFO generate Keccak trace: close time.busy=225µs time.idle=378ns
+2026-12-05T07:19:52.185689Z  INFO generate Keccak trace: close time.busy=218µs time.idle=633ns
+2026-12-05T07:19:52.185889Z  INFO generate Keccak trace: close time.busy=255µs time.idle=563ns
+2026-12-05T07:19:52.185948Z  INFO generate Keccak trace: close time.busy=220µs time.idle=619ns
+2026-12-05T07:19:52.186002Z  INFO generate Keccak trace: close time.busy=228µs time.idle=487ns
+2026-12-05T07:19:52.186064Z  INFO generate Keccak trace: close time.busy=218µs time.idle=519ns
+2026-12-05T07:19:52.186319Z  INFO generate Keccak trace: close time.busy=220µs time.idle=582ns
+2026-12-05T07:19:52.186346Z  INFO generate Keccak trace: close time.busy=226µs time.idle=501ns
+2026-12-05T07:19:52.186347Z  INFO generate Keccak trace: close time.busy=305µs time.idle=731ns
+2026-12-05T07:19:52.186436Z  INFO generate Keccak trace: close time.busy=218µs time.idle=478ns
+2026-12-05T07:19:52.184603Z  INFO generate Keccak trace: close time.busy=239µs time.idle=490ns
+2026-12-05T07:19:52.186678Z  INFO generate Keccak trace: close time.busy=217µs time.idle=664ns
+2026-12-05T07:19:52.186697Z  INFO generate Keccak trace: close time.busy=222µs time.idle=556ns
+2026-12-05T07:19:52.186784Z  INFO generate Keccak trace: close time.busy=254µs time.idle=526ns
+2026-12-05T07:19:52.186891Z  INFO generate Keccak trace: close time.busy=218µs time.idle=657ns
+2026-12-05T07:19:52.186926Z  INFO generate Keccak trace: close time.busy=274µs time.idle=771ns
+2026-12-05T07:19:52.187030Z  INFO generate Keccak trace: close time.busy=217µs time.idle=546ns
+2026-12-05T07:19:52.187077Z  INFO generate Keccak trace: close time.busy=223µs time.idle=484ns
+2026-12-05T07:19:52.187221Z  INFO generate Keccak trace: close time.busy=238µs time.idle=599ns
+2026-12-05T07:19:52.187272Z  INFO generate Keccak trace: close time.busy=218µs time.idle=545ns
+2026-12-05T07:19:52.187347Z  INFO generate Keccak trace: close time.busy=228µs time.idle=596ns
+2026-12-05T07:19:52.187401Z  INFO generate Keccak trace: close time.busy=218µs time.idle=558ns
+2026-12-05T07:19:52.187483Z  INFO generate Keccak trace: close time.busy=226µs time.idle=706ns
+2026-12-05T07:19:52.187627Z  INFO generate Keccak trace: close time.busy=265µs time.idle=668ns
+2026-12-05T07:19:52.187640Z  INFO generate Keccak trace: close time.busy=217µs time.idle=575ns
+2026-12-05T07:19:52.187752Z  INFO generate Keccak trace: close time.busy=226µs time.idle=721ns
+2026-12-05T07:19:52.187835Z  INFO generate Keccak trace: close time.busy=245µs time.idle=664ns
+2026-12-05T07:19:52.187849Z  INFO generate Keccak trace: close time.busy=243µs time.idle=769ns
+2026-12-05T07:19:52.188034Z  INFO generate Keccak trace: close time.busy=236µs time.idle=498ns
+2026-12-05T07:19:52.188063Z  INFO generate Keccak trace: close time.busy=267µs time.idle=682ns
+2026-12-05T07:19:52.188138Z  INFO generate Keccak trace: close time.busy=234µs time.idle=647ns
+2026-12-05T07:19:52.188269Z  INFO generate Keccak trace: close time.busy=264µs time.idle=538ns
+2026-12-05T07:19:52.188415Z  INFO generate Keccak trace: close time.busy=346µs time.idle=922ns
+2026-12-05T07:19:52.188428Z  INFO generate Keccak trace: close time.busy=218µs time.idle=596ns
+2026-12-05T07:19:52.188493Z  INFO generate Keccak trace: close time.busy=219µs time.idle=593ns
+2026-12-05T07:19:52.188507Z  INFO generate Keccak trace: close time.busy=255µs time.idle=607ns
+2026-12-05T07:19:52.188655Z  INFO generate Keccak trace: close time.busy=252µs time.idle=513ns
+2026-12-05T07:19:52.188817Z  INFO generate Keccak trace: close time.busy=218µs time.idle=518ns
+2026-12-05T07:19:52.188847Z  INFO generate Keccak trace: close time.busy=221µs time.idle=552ns
+2026-12-05T07:19:52.188863Z  INFO generate Keccak trace: close time.busy=225µs time.idle=501ns
+2026-12-05T07:19:52.188929Z  INFO generate Keccak trace: close time.busy=255µs time.idle=1.08µs
+2026-12-05T07:19:52.188993Z  INFO generate Keccak trace: close time.busy=225µs time.idle=378ns
+2026-12-05T07:19:52.189186Z  INFO generate Keccak trace: close time.busy=221µs time.idle=461ns
+2026-12-05T07:19:52.189208Z  INFO generate Keccak trace: close time.busy=217µs time.idle=527ns
+2026-12-05T07:19:52.189228Z  INFO generate Keccak trace: close time.busy=223µs time.idle=553ns
+2026-12-05T07:19:52.189324Z  INFO generate Keccak trace: close time.busy=226µs time.idle=482ns
+2026-12-05T07:19:52.189474Z  INFO generate Keccak trace: close time.busy=312µs time.idle=938ns
+2026-12-05T07:19:52.189557Z  INFO generate Keccak trace: close time.busy=222µs time.idle=595ns
+2026-12-05T07:19:52.189580Z  INFO generate Keccak trace: close time.busy=218µs time.idle=539ns
+2026-12-05T07:19:52.189582Z  INFO generate Keccak trace: close time.busy=224µs time.idle=500ns
+2026-12-05T07:19:52.189655Z  INFO generate Keccak trace: close time.busy=224µs time.idle=370ns
+2026-12-05T07:19:52.189939Z  INFO generate Keccak trace: close time.busy=221µs time.idle=589ns
+2026-12-05T07:19:52.189977Z  INFO generate Keccak trace: close time.busy=226µs time.idle=519ns
+2026-12-05T07:19:52.190003Z  INFO generate Keccak trace: close time.busy=226µs time.idle=493ns
+2026-12-05T07:19:52.190067Z  INFO generate Keccak trace: close time.busy=330µs time.idle=952ns
+2026-12-05T07:19:52.190124Z  INFO generate Keccak trace: close time.busy=219µs time.idle=710ns
+2026-12-05T07:19:52.190289Z  INFO generate Keccak trace: close time.busy=220µs time.idle=527ns
+2026-12-05T07:19:52.190352Z  INFO generate Keccak trace: close time.busy=225µs time.idle=541ns
+2026-12-05T07:19:52.190382Z  INFO generate Keccak trace: close time.busy=222µs time.idle=634ns
+2026-12-05T07:19:52.190505Z  INFO generate Keccak trace: close time.busy=218µs time.idle=523ns
+2026-12-05T07:19:52.190649Z  INFO generate Keccak trace: close time.busy=221µs time.idle=632ns
+2026-12-05T07:19:52.190699Z  INFO generate Keccak trace: close time.busy=234µs time.idle=347ns
+2026-12-05T07:19:52.190715Z  INFO generate Keccak trace: close time.busy=296µs time.idle=770ns
+2026-12-05T07:19:52.190777Z  INFO generate Keccak trace: close time.busy=224µs time.idle=597ns
+2026-12-05T07:19:52.190873Z  INFO generate Keccak trace: close time.busy=218µs time.idle=578ns
+2026-12-05T07:19:52.191009Z  INFO generate Keccak trace: close time.busy=232µs time.idle=703ns
+2026-12-05T07:19:52.191045Z  INFO generate Keccak trace: close time.busy=227µs time.idle=582ns
+2026-12-05T07:19:52.191149Z  INFO generate Keccak trace: close time.busy=223µs time.idle=579ns
+2026-12-05T07:19:52.191224Z  INFO generate Keccak trace: close time.busy=218µs time.idle=490ns
+2026-12-05T07:19:52.191289Z  INFO generate Keccak trace: close time.busy=299µs time.idle=881ns
+2026-12-05T07:19:52.191364Z  INFO generate Keccak trace: close time.busy=227µs time.idle=500ns
+2026-12-05T07:19:52.191402Z  INFO generate Keccak trace: close time.busy=225µs time.idle=659ns
+2026-12-05T07:19:52.191504Z  INFO generate Keccak trace: close time.busy=223µs time.idle=566ns
+2026-12-05T07:19:52.191599Z  INFO generate Keccak trace: close time.busy=218µs time.idle=581ns
+2026-12-05T07:19:52.191720Z  INFO generate Keccak trace: close time.busy=220µs time.idle=591ns
+2026-12-05T07:19:52.191733Z  INFO generate Keccak trace: close time.busy=236µs time.idle=524ns
+2026-12-05T07:19:52.191756Z  INFO generate Keccak trace: close time.busy=224µs time.idle=537ns
+2026-12-05T07:19:52.191905Z  INFO generate Keccak trace: close time.busy=235µs time.idle=619ns
+2026-12-05T07:19:52.191977Z  INFO generate Keccak trace: close time.busy=218µs time.idle=535ns
+2026-12-05T07:19:52.192066Z  INFO generate Keccak trace: close time.busy=220µs time.idle=592ns
+2026-12-05T07:19:52.192129Z  INFO generate Keccak trace: close time.busy=237µs time.idle=486ns
+2026-12-05T07:19:52.192211Z  INFO generate Keccak trace: close time.busy=284µs time.idle=651ns
+2026-12-05T07:19:52.192281Z  INFO generate Keccak trace: close time.busy=236µs time.idle=583ns
+2026-12-05T07:19:52.192405Z  INFO generate Keccak trace: close time.busy=227µs time.idle=628ns
+2026-12-05T07:19:52.192474Z  INFO generate Keccak trace: close time.busy=224µs time.idle=494ns
+2026-12-05T07:19:52.192495Z  INFO generate Keccak trace: close time.busy=221µs time.idle=770ns
+2026-12-05T07:19:52.192699Z  INFO generate Keccak trace: close time.busy=236µs time.idle=610ns
+2026-12-05T07:19:52.192735Z  INFO generate Keccak trace: close time.busy=242µs time.idle=632ns
+2026-12-05T07:19:52.192795Z  INFO generate Keccak trace: close time.busy=218µs time.idle=565ns
+2026-12-05T07:19:52.192857Z  INFO generate Keccak trace: close time.busy=224µs time.idle=499ns
+2026-12-05T07:19:52.192858Z  INFO generate Keccak trace: close time.busy=221µs time.idle=519ns
+2026-12-05T07:19:52.193101Z  INFO generate Keccak trace: close time.busy=224µs time.idle=528ns
+2026-12-05T07:19:52.193177Z  INFO generate Keccak trace: close time.busy=231µs time.idle=574ns
+2026-12-05T07:19:52.193184Z  INFO generate Keccak trace: close time.busy=217µs time.idle=500ns
+2026-12-05T07:19:52.193223Z  INFO generate Keccak trace: close time.busy=225µs time.idle=491ns
+2026-12-05T07:19:52.193228Z  INFO generate Keccak trace: close time.busy=220µs time.idle=549ns
+2026-12-05T07:19:52.193525Z  INFO generate Keccak trace: close time.busy=167µs time.idle=554ns
+2026-12-05T07:19:52.193548Z  INFO generate Keccak trace: close time.busy=170µs time.idle=658ns
+2026-12-05T07:19:52.193578Z  INFO generate Keccak trace: close time.busy=168µs time.idle=552ns
+2026-12-05T07:19:52.193833Z  INFO generate Keccak trace: close time.busy=173µs time.idle=386ns
+2026-12-05T07:19:52.193851Z  INFO generate Keccak trace: close time.busy=166µs time.idle=485ns
+2026-12-05T07:19:52.193957Z  INFO generate Keccak trace: close time.busy=170µs time.idle=479ns
+2026-12-05T07:19:52.194390Z  INFO generate Keccak trace: close time.busy=224µs time.idle=496ns
+2026-12-05T07:19:52.194764Z  INFO generate Keccak trace: close time.busy=170µs time.idle=424ns
+2026-12-05T07:19:52.195169Z  INFO generate Keccak trace: close time.busy=187µs time.idle=482ns
+2026-12-05T07:20:59.434622Z  INFO prove shrink: close time.busy=2.68s time.idle=7.10s
+2026-12-05T07:26:21.645079Z  INFO prove wrap: close time.busy=68.8s time.idle=186s
+2026-12-05T07:26:22.145468Z  INFO [sp1] groth16 circuit artifacts already seem to exist at /home/box/.sp1/circuits/groth16/v6.1.0. if you want to re-download them, delete the directory
+Setting environment variables took 1.083555ms
+Reading R1CS took 22.855554014s
+2026-12-05T07:26:51.442135Z  WARN Memory usage is high: 97.83%, we recommend using the prover network
+2026-12-05T07:27:01.471869Z  WARN Memory usage is high: 97.63%, we recommend using the prover network
+Reading proving key took 18.855264407s
+Reading witness file took 14.629223ms
+Deserializing JSON data took 31.458231ms
+Generating witness took 506.358508ms
+2026-12-05T07:29:51.332929Z  WARN Memory usage is high: 97.74%, we recommend using the prover network
+2026-12-05T07:30:01.347875Z  WARN Memory usage is high: 97.50%, we recommend using the prover network
+2026-12-05T07:30:11.362695Z  WARN Memory usage is high: 97.43%, we recommend using the prover network
+2026-12-05T07:30:21.377242Z  WARN Memory usage is high: 97.40%, we recommend using the prover network
+15:30:21 DBG constraint system solver done nbConstraints=15972262 took=37224.625199
+2026-12-05T07:30:31.383985Z  WARN Memory usage is high: 97.62%, we recommend using the prover network
+2026-12-05T07:30:41.390062Z  WARN Memory usage is high: 97.53%, we recommend using the prover network
+2026-12-05T07:30:51.400170Z  WARN Memory usage is high: 97.71%, we recommend using the prover network
+2026-12-05T07:31:01.404440Z  WARN Memory usage is high: 97.83%, we recommend using the prover network
+2026-12-05T07:31:11.428152Z  WARN Memory usage is high: 97.89%, we recommend using the prover network
+2026-12-05T07:31:21.439952Z  WARN Memory usage is high: 97.36%, we recommend using the prover network
+15:31:26 DBG prover done acceleration=none backend=groth16 curve=bn254 nbConstraints=15972262 took=65477.437184
+Generating proof took 1m42.73483904s
+15:31:28 WRN ignoring uninitialized slice slice name=Vars slice type=[]frontend.Variable
+15:31:28 WRN ignoring uninitialized slice slice name=Vars slice type=[]frontend.Variable
+15:31:28 WRN ignoring uninitialized slice slice name=Vars slice type=[]frontend.Variable
+15:31:28 DBG verifier done backend=groth16 curve=bn254 took=2.103734
+2026-12-05T07:31:29.139834Z  INFO prove groth16: close time.busy=5.22ms time.idle=147s
+2026-12-05T07:31:29.256440Z  INFO prove: close time.busy=4.44ms time.idle=1467s mode=Groth16
+{"cycles":42757803,"height":3,"mode":"groth16","prove_seconds":1467.300303566,"steps":1054,"verify_seconds":0.327164679}
+MEASURED exit=0 wall_s=1899 peak_rss_mb=14873 peak_shm_mb=153 peak_swap_used_mb=24853 swap_at_start_mb=1013

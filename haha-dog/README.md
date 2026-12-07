@@ -26,6 +26,8 @@ weights file by `haha-dog/reference/gen_solidity.py`; both hashes are asserted i
 | HahaDog | `0x26f88A5db4925e9aFa35B1096FdD6DBa09f056c6` |
 | HahaDogMarket | `0xD7F5502Bd7a52E17959bF4b7F1180f6e3611fd49` |
 
+Page: https://haha.meme/ai . These four contracts are live. HahaChain protocol v1.2 is a different codebase and is not deployed.
+
 ## Contracts
 
 | Contract | Role | Constructor |

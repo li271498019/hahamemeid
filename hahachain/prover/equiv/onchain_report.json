@@ -1,0 +1,16 @@
+{
+ "bsc_block": 137485539,
+ "weights_code_equal": true,
+ "modelHash": "0xd7751bf5d8dba193f4c13bd6740d05cfb11987ef60550be67cc6756c21276550",
+ "compared": 1381,
+ "seeds": [
+  0,
+  6,
+  15,
+  84,
+  230,
+  402,
+  925
+ ],
+ "mismatches": []
+}

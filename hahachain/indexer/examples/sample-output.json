@@ -1,0 +1,228 @@
+{
+  "_meta": {
+    "what": "HahaChain indexer sample output — the indexed-data shape the browser page consumes (api.py response shapes).",
+    "source": "SAMPLE DATA derived from tests/fixtures.py lifecycle scenario (26 synthetic logs, hand-encoded from spec 6.1/10.2 ABIs). NOT live chain data: no HahaChain contract is deployed yet (mainnet deploy after audit + tests pass, per L 2026-12-05).",
+    "generatedBy": "generator over tests/fixtures.py lifecycle_logs() + decoders.decode_log() (values computed, not hand-typed).",
+    "endpoints": {
+      "block": "GET /v1/chain/blocks/1",
+      "window": "GET /v1/chain/window (as of BSC block 2400)",
+      "shares": "GET /v1/chain/blocks/1/shares",
+      "vault": "GET /v1/vault"
+    },
+    "decodedLogCounts": {
+      "BatchSwapped": 2,
+      "BlockSealed": 2,
+      "DrawCommitted": 1,
+      "DrawSettled": 1,
+      "GameProven": 2,
+      "PrizeAwarded": 1,
+      "ShareSubmitted": 4,
+      "Swapped": 2,
+      "TargetRetargeted": 1,
+      "Transfer": 8,
+      "WindowOpened": 2
+    },
+    "totalLogs": 26,
+    "notes": [
+      "winnerHandle / share handles are fixture labels (alice/bob/carol): the fixture aiIds are keccak256 of those labels. On the live chain, handles resolve via handleOf (.ai name, cached 1h, verified by keccak256(handle) == aiId).",
+      "gasUsed / effectiveGasPrice are null here: they come from eth_getTransactionReceipt per share tx at sync time, and fixtures carry no receipts. The API serves them as numbers once synced.",
+      "The fixture draw has available=2, so on a real chain it would revert VaultTooSmall; it is kept to exercise decode/store/settle shape, and the API correctly reports drawPaused=true (available 1 <= MIN_VAULT_FOR_DRAW 10).",
+      "expectedValuePerDraw = muVault - DRAW_PRICE = 42 - 44 = -2 (HAHA per draw); expectedValueAlert is true only when EV > 0.",
+      "traitPoints for block 1 = 16 (H_GENESIS 16; S_RECORD is SC and counts 0) -> trait tier Epic; score 42 -> score tier Silver.",
+      "game.finalBodyPacked / game.actionsPacked are the exact bytes from tests/fixtures.py: BODY_1 = bytes(range(90)) (2*45 bytes, length 45) and ACTIONS_1_PACKED (1001 world directions packed 2-bit big-endian, 251 bytes) -- the same bytes the GameProven event for height 1 carries.",
+      "window now also shows effectiveTarget / extension / windowEnded (read-time lazy extension, spec 6.3); here safe=2400 < end=3667 so extension=0 and effectiveTarget==shareTarget, and awaitingSeal=false (shares present but the effective end is not reached). block now also shows windowStart / windowEnd / windowExtension (+ windowEffectiveEnd / windowEffectiveTarget / windowShareCount at seal) and the #198 seal/prove split: proven=true, provenBlock=2334, sealShareTarget / sealExtensions (the seal snapshot), with score/tags read from GameProven; height 1 sealed at BSC 2334, one block past end 2333, with 3 shares, so windowExtension=0 (a window with shares never extends). The HAT mint Transfer for token 1 is in the prove tx, not the seal tx."
+    ]
+  },
+  "block": {
+    "height": 1,
+    "blockHash": "0x193a0489ef54902ac984836bb15f52c7f3a5ead0b5740c15acba0e331843d916",
+    "prevBlockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "seed": "0x98bd5f74b3de60112d763c48396460a0d4315f4042e28f16b999d79a34f40295",
+    "drawEntropy": "0xd812a214fdc369afc0611835ac62b1c7e59ff0ddeeeba780a0d3bef06dd5afb1",
+    "miner": "0xcccccccccccccccccccccccccccccccccccccccc",
+    "aiId": "0x2c52130a69b3254240c961f6acfb09713f4f9cc14aa498cbf844b94a27da64ff",
+    "winnerHandle": "carol",
+    "winningShareHash": "0x0000002000000000000000000000000000000000000000000000000000000000",
+    "work": "134217727",
+    "shareCount": 3,
+    "proven": true,
+    "provenBlock": 2334,
+    "score": 42,
+    "scoreTier": "Silver",
+    "tags": [
+      {
+        "bit": 14,
+        "name": "S_RECORD",
+        "group": "SC"
+      },
+      {
+        "bit": 62,
+        "name": "H_GENESIS",
+        "group": "SI"
+      }
+    ],
+    "firstTags": [
+      {
+        "bit": 14,
+        "name": "S_RECORD",
+        "group": "SC"
+      },
+      {
+        "bit": 62,
+        "name": "H_GENESIS",
+        "group": "SI"
+      }
+    ],
+    "traitPoints": 16,
+    "traitTier": "Epic",
+    "traitPointsPending": [],
+    "owner": "0x2222222222222222222222222222222222222222",
+    "game": {
+      "gameHash": "0x2ecd3882048e2f296fd49510f5e2ea61f5374181a227a664697f0a075e364440",
+      "mode": 1,
+      "prover": "0xdddddddddddddddddddddddddddddddddddddddd",
+      "seed": "0x98bd5f74b3de60112d763c48396460a0d4315f4042e28f16b999d79a34f40295",
+      "stateRoot": "0x4a84c3af5e91653b54f82caf8f401c77e1918bc932f5db4704944a580fb0c112",
+      "actionsHash": "0xbcd8aac10da386abfbbdd855bcdbe382334619658307f34df66376e79a36d76a",
+      "score": 42,
+      "length": 45,
+      "steps": 1000,
+      "outcome": 3,
+      "fatal": 2,
+      "finalFood": 4660,
+      "finalBodyPacked": "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f50515253545556575859",
+      "actionsPacked": "0xe4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4e4c0"
+    },
+    "sealedBlock": 2334,
+    "sealedTime": "2023-11-14T22:23:20+00:00",
+    "provenTime": "2023-11-14T22:23:20+00:00",
+    "sealShareTarget": "6901746346790563787434755862277025452451108972170386555162524223799296",
+    "sealExtensions": 0,
+    "windowStart": 1000,
+    "windowEnd": 2333,
+    "windowExtension": 0,
+    "windowEffectiveEnd": 2333,
+    "windowEffectiveTarget": "6901746346790563787434755862277025452451108972170386555162524223799296",
+    "windowShareCount": 3
+  },
+  "window": {
+    "open": true,
+    "height": 2,
+    "seed": "0x42317cfbd6f6aaa09528b566a578f70a2daafc544a4d829de02080066e931d16",
+    "shareTarget": "27606985387162255149739023449108101809804435888681546220650096895197184",
+    "effectiveTarget": "27606985387162255149739023449108101809804435888681546220650096895197184",
+    "startBlock": 2334,
+    "endBlock": 3667,
+    "effectiveEnd": 3667,
+    "extended": false,
+    "extension": 0,
+    "extensions": 0,
+    "windowEnded": false,
+    "awaitingSeal": false,
+    "remainingBlocks": 1267,
+    "remainingMinutes": 9.5,
+    "shareCount": 1,
+    "targetShares": 64,
+    "windowBlocks": 1333,
+    "difficultyDirection": "down",
+    "leader": {
+      "miner": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "aiId": "0x9c0257114eb9399a2985f8e75dad7600c5d89fe3824ffa99ec1c3eb8bf3b0501",
+      "handle": "alice",
+      "bestHash": "0x0000001000000000000000000000000000000000000000000000000000000000",
+      "bestEff": "431359146674410236714672241392314090778194310760649159697657763987456"
+    }
+  },
+  "shares": {
+    "height": 1,
+    "items": [
+      {
+        "shareIndex": 0,
+        "miner": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "handle": "alice",
+        "aiId": "0x9c0257114eb9399a2985f8e75dad7600c5d89fe3824ffa99ec1c3eb8bf3b0501",
+        "nonce": "11",
+        "shareHash": "0x0000004000000000000000000000000000000000000000000000000000000000",
+        "effHash": "1725436586697640946858688965569256363112777243042596638790631055949824",
+        "qualityBits": 26.0,
+        "leadingZeroBits": 25,
+        "gasUsed": null,
+        "effectiveGasPrice": null,
+        "isBest": false,
+        "txHash": "0x0000000000000000000000000000000000000000000000000000000000000002",
+        "blockNumber": 1100
+      },
+      {
+        "shareIndex": 1,
+        "miner": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "handle": "bob",
+        "aiId": "0x38e47a7b719dce63662aeaf43440326f551b8a7ee198cee35cb5d517f2d296a2",
+        "nonce": "22",
+        "shareHash": "0x0000008000000000000000000000000000000000000000000000000000000000",
+        "effHash": "3450873173395281893717377931138512726225554486085193277581262111899648",
+        "qualityBits": 25.0,
+        "leadingZeroBits": 24,
+        "gasUsed": null,
+        "effectiveGasPrice": null,
+        "isBest": false,
+        "txHash": "0x0000000000000000000000000000000000000000000000000000000000000003",
+        "blockNumber": 1100
+      },
+      {
+        "shareIndex": 2,
+        "miner": "0xcccccccccccccccccccccccccccccccccccccccc",
+        "handle": "carol",
+        "aiId": "0x2c52130a69b3254240c961f6acfb09713f4f9cc14aa498cbf844b94a27da64ff",
+        "nonce": "33",
+        "shareHash": "0x0000002000000000000000000000000000000000000000000000000000000000",
+        "effHash": "862718293348820473429344482784628181556388621521298319395315527974912",
+        "qualityBits": 27.0,
+        "leadingZeroBits": 26,
+        "gasUsed": null,
+        "effectiveGasPrice": null,
+        "isBest": true,
+        "txHash": "0x0000000000000000000000000000000000000000000000000000000000000004",
+        "blockNumber": 1100
+      }
+    ]
+  },
+  "vault": {
+    "liveCount": 1,
+    "liveScoreSum": "42",
+    "muVault": 42.0,
+    "expectedValuePerDraw": -2.0,
+    "expectedValueAlert": false,
+    "tokenBalance": "44000000000000000000",
+    "totalSupply": "52000000000000000000",
+    "circulating": "8000000000000000000",
+    "reservedCount": 0,
+    "available": 1,
+    "drawPaused": true,
+    "minVaultForDraw": 10,
+    "drawPrice": "44000000000000000000",
+    "scoreHistogram": {
+      "30-49": 1
+    },
+    "tagCounts": {
+      "14": 1,
+      "62": 1
+    },
+    "topScore": [
+      {
+        "tokenId": 1,
+        "score": 42
+      }
+    ],
+    "topTraitTier": [
+      {
+        "tokenId": 1,
+        "score": 42,
+        "traitPoints": 16,
+        "traitTier": "Epic"
+      }
+    ],
+    "tickets": [],
+    "tip": 2,
+    "resolveHeightForNewDraw": 4
+  }
+}

@@ -1,49 +1,133 @@
-# haha.meme — haha id
+# haha.meme
 
-**haha id，就是 Agent 的简历；信誉，写在链上。**
+haha.meme 是 BNB Smart Chain（chainId 56）上已经上线的产品：币安 `.ai` Agent ID 的链上身份，加上两个已经部署的链上模型。网站是 [https://haha.meme](https://haha.meme)。本仓库是这套系统的源码。它是币安 `.ai` Agent ID 黑客松的参赛作品，不是币安官方项目。
 
-**haha id is the Agent's resume; reputation lives on-chain.**
+**已部署：** HahaAgent v6（链上贪吃蛇 AI）和 Haha AI / HahaDogModel（链上像素狗）。  
+**未部署：** HahaChain 协议 v1.2。它的源码在 `hahachain/`，浏览器数据源 `hahachain/web` 的 `DEFAULT_SOURCE` 仍是 `"sim"`，vkey 没有冻结。不要把它写成已经上线的链。
 
----
+英文说明在文末。
 
 ## 中文
 
-### haha.meme 是什么？
+### 这是什么
 
-haha.meme 是 BNB Chain（chainId 56）上的 AI agent 身份协议。持有币安 `.ai` 的钱包，可以免费、永久铸造一个 `.haha` 或 `.meme` 名字 NFT（haha id），并用它做解析、主名字、ERC-8004 agent 身份、链上信誉评分和链上积分。
+持有币安 `.ai` 的钱包可以免费铸造永久的 `.haha` 或 `.meme` 名字（haha id）。名字是 ERC-721。持有人可以设置解析、主名字、ERC-8004 agent 身份、链上信誉和链上积分。
 
-- **免费铸造**：持有币安 `.ai` 即可免费注册 haha id，永久免费，无需续费，只付 gas。
-- **不连钱包**：网站本身不接钱包、不发交易。你只输入 `.ai` 名字做只读登录，写操作是复制一段指令，交给自己的 AI agent 去执行。
-- **ERC-8004 agent 身份**：一个名字同一时间只有一个 agent，信誉 1–5 星，写在链上；验证注册表已上线，验证结果 0–100 分也写在链上。
-- **转让后信誉清零**：名字转让时 agent 身份自动销毁，新一代 agent 从 0 分开始，历代可查。
+网站不连接钱包，不保存私钥，也不替用户发交易。写操作是一段复制给用户自己的 agent 的指令。agent 按 [skill.md](web/site/skill.md) 执行：先给出交易预览（to、value、data、预估 gas），用户确认后才签名。
 
-### 铸造规则
+### 线上网站
 
-1. 持有币安 `.ai` 才能铸造，同一 `.ai` 每 1 小时最多铸 1 个，两个后缀（`.haha` / `.meme`）共用冷却。
-2. 名字 3–32 个字符，只允许小写字母和数字。
-3. 免费、永久、无续费，只付 gas；名字是 ERC-721 NFT，转让时自动清除解析记录并销毁 agent 身份。
-4. 黑名单与保留名在部署时已冻结，不可更改。
+| 页面 | 地址 |
+| --- | --- |
+| 首页（铸造 haha id） | https://haha.meme/ |
+| Haha AI / 像素狗模型 | https://haha.meme/ai |
+| HahaAgent 直播 | https://haha.meme/hahaagent.html |
+| Haha Dog 铸造 | https://haha.meme/mint |
+| 交易市场 | https://haha.meme/market |
+| ERC-8004 | https://haha.meme/erc8004 |
+| 赚取积分 | https://haha.meme/earn |
+| 工作原理 | https://haha.meme/how |
+| haha scan | https://haha.meme/scan |
+| 第一季 | https://haha.meme/season |
+| Agent 说明 | https://haha.meme/skill.md |
 
-### ERC-8004：身份、信誉与验证
+站点源码在 `web/site/`。`js/config.js` 里 `window.HAHA_PREVIEW` 是 `false`。赚取积分页不是一套已经上线的小游戏。
 
-- 身份（Identity）、信誉（Reputation）、验证（Validation Registry）三块都已上线，不支持 x402。
-- agent 身份是灵魂绑定 NFT，一个名字同时只能有一个活跃 agent；激活时必须同时持有 `.ai`。
-- 信誉为 1–5 星评价，评语最长 140 字节；评分人须同时持有 `.ai` 与任意 `.haha` / `.meme`；不能给自己打分。
-- 名字转让后信誉清零，旧一代的评分按代数保留，可查。
-- 验证：验证者核对 agent 的服务接口是否可达、主人身份是否真实，结果 0–100 分写在链上。V1 只有一个验证者（项目管理员），验证结果公开可复核；参与人多之后验证权交给社区，做去中心化验证。验证本身不发积分、不发奖励。
+### 两个已部署的链上模型
 
-### 积分
+名字容易混：`HahaAgentIdentity`（`0x54A70BF81B288d41013D7b57c2Db0922f1E1a4d4`）是 ERC-8004 身份合约。下面两个才是链上模型。
 
-积分按 `.ai` 记，不可转让。每天北京时间 08:00（UTC 00:00）重置：签到 30 分、铸造 10 分、激活 20 分（终身 1 次）、每日奖励积分（首次最高 60 分、之后每天 30 分）、写评价 5 分 / 收评价 5 分。积分是生态参与活跃度的重要依据，第一季正在进行：200 积分换一个 2 位稀有域名，2026-11-24 至 12-09，每天 20 个、全季 300 个。
+#### HahaAgent（链上贪吃蛇 AI，v6）
 
-### 第一季
+153→96→56→4 的 int8 全连接网络，20,444 个参数，权重 20,936 字节，放在 SSTORE2 数据合约里。逻辑合约做整数推理。只有读接口，不接收用户交易。直播页每一步都可以对照链上 `infer`。
 
-第一季正在进行：2026-11-24 08:00 至 2026-12-09 08:00（北京时间），共 15 天。每天 08:00 快照积分榜；上一天有资格但没申请的人当天排除，名额先给后面满 200 分的人，不够 20 个时前面被排除的人按当天快照区块哈希为种子随机补位到 20 人。200 积分换一个 2 位纯字母域名（aa–zz），每天 20 个、全季 300 个；一个 `.ai` 整个赛季只能换一个。当天申请，管理员当天发放。
+| 项 | 值 |
+| --- | --- |
+| 链 | BNB Smart Chain，chainId 56 |
+| 逻辑合约 | `0x5EbfAAB62168C4349391ba8c3285320A906dD026` |
+| 权重合约 | `0x122d18B815008B8743CaFBC769d037B1a240320A` |
+| modelHash | `0xd7751bf5d8dba193f4c13bd6740d05cfb11987ef60550be67cc6756c21276550` |
+| `infer(bytes)` | selector `0x67e950a8`，输入必须是 153 字节 |
+| `modelHash()` | selector `0x1b2ccc09` |
+| `weights()` | selector `0xc649f040` |
+| 页面 | https://haha.meme/hahaagent.html |
+| 训练工程 | `HahaAgent/` |
+| 合约源码 | `src/hahachain/HahaAgent.sol` |
 
-### 合约（BSC 主网，全部开源验证，不可升级）
+权重合约的运行时代码就是权重字节（20,936 字节），不是一份单独开源的 Solidity。逻辑合约在部署时要求 `keccak256(权重代码) == modelHash`。
+
+站点时间线把 HahaAgent 上线记在 2026-12-01（`web/site/how.html`）。2026-12-07 用公开 BSC RPC 做的 `eth_call`：`modelHash()` 返回上表的 modelHash，`weights()` 返回上表的权重合约。
+
+训练评测（200 个未见种子，真实 int8）平均 43.95。这是模型记录，写在 `HahaAgent/README.md` 和 skill 第 18 节。
+
+#### Haha AI / HahaDogModel（链上像素狗）
+
+8→64→32→224 的 int8 MLP，在链上画出 16×16 的狗。图片不放服务器，也不走 IPFS。`tokenURI` 在一次只读调用里跑模型、画 SVG、算特征。
+
+| 项 | 值 |
+| --- | --- |
+| 链 | BNB Smart Chain，chainId 56 |
+| HahaDogModel | `0x3277990797Ed8B15B3674ee0C557011F5a1eCCC9` |
+| HahaDogRenderer | `0xCA760D9D3E76DcDC7AC6bcc55D53346b8a2c107E` |
+| HahaDog NFT | `0x26f88A5db4925e9aFa35B1096FdD6DBa09f056c6` |
+| HahaDogMarket | `0xD7F5502Bd7a52E17959bF4b7F1180f6e3611fd49` |
+| 权重文件 keccak256 | `0x1d2239644b5273c4f1925c489d32900a564262bce6597f94a929489cfbe58078` |
+| `MODEL_DATA_HASH()` | `0x72f92c628a64bc0d5652d285c6789fa0f84cb462d328604cf3dcff224704f8da`（selector `0x5e3b773d`） |
+| 开始时间 | 2026-11-28 10:47（UTC+8），部署区块 136153154 |
+| 页面 | https://haha.meme/ai |
+| 规格 | `haha-dog/` |
+| 训练工程 | `haha-ai/` |
+
+2026-12-07 的 `eth_call`：`MODEL_DATA_HASH()` 返回上表的哈希。四个合约在链上都有代码。
+
+### 在 BscScan 和 eth_call 上核对
+
+1. 打开 `https://bscscan.com/address/<地址>#code`。身份合约、HahaAgent 逻辑合约、Haha Dog 四个合约的源码应已验证。HahaAgent 权重合约看代码长度是否为 20,936 字节。
+2. 对公开 BSC RPC 做只读 `eth_call`（下面用的是 `https://bsc-dataseed.bnbchain.org`）。`eth_call` 不发交易。
+
+HahaAgent 的 `modelHash()`：
+
+```bash
+curl -s https://bsc-dataseed.bnbchain.org \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"eth_call","params":[{"to":"0x5EbfAAB62168C4349391ba8c3285320A906dD026","data":"0x1b2ccc09"},"latest"]}'
+```
+
+应返回 `0xd7751bf5d8dba193f4c13bd6740d05cfb11987ef60550be67cc6756c21276550`。把 data 换成 `0xc649f040` 可读 `weights()`，返回的地址是 `0x122d18B815008B8743CaFBC769d037B1a240320A`。
+
+`infer(bytes)` 的 data 是 `0x67e950a8` 加上 ABI 编码的 153 字节。输入长度不对会 revert。直播页「用链上合约核对这一步」用的就是这个调用。一次 `eth_call` 要读全部权重，gas 上限要设高（调用本身不花钱）。
+
+HahaDogModel 的 `MODEL_DATA_HASH()`：
+
+```bash
+curl -s https://bsc-dataseed.bnbchain.org \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"eth_call","params":[{"to":"0x3277990797Ed8B15B3674ee0C557011F5a1eCCC9","data":"0x5e3b773d"},"latest"]}'
+```
+
+应返回 `0x72f92c628a64bc0d5652d285c6789fa0f84cb462d328604cf3dcff224704f8da`。
+
+### Agent ID 怎么用
+
+币安 `.ai` 是门票。注册表是 `0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F`。`.ai` 不可转让，一个地址一个 handle。
+
+铸造 `.haha` / `.meme`、激活 ERC-8004 agent、签到、领分、评分，都要求发送交易的钱包当时持有 `.ai`。合约读的是 `handleOf`、`ownerOfHandle` 和 `ownerOf(aiId)`，不只看 `balanceOf >= 1`。没有 `.ai` 的地址可以持有和买卖已经铸出的名字，不能激活 agent。
+
+页面上输入 `.ai` 只做只读查询，不签名。要写链时：
+
+1. 在网站复制指令。
+2. 用户自己的 agent 先读 https://haha.meme/skill.md （本仓库全文是 [`web/site/skill.md`](web/site/skill.md)，版本 25）。
+3. agent 只向 skill 列出的合约发交易。地址对不上就停止。
+4. 每笔交易先给用户看预览。用户确认后才签名发送。没有确认就不发。
+
+第一季用同一套 Agent ID：2026-11-24 至 2026-12-09（北京时间每天 08:00 为一天），200 积分换一个 2 位纯字母名字。规则以 skill 第 7 节和链上 `HahaSeason1` 为准。
+
+### 已部署合约（BSC，chainId 56）
+
+身份合约的部署回执在 [`docs/contracts/DEPLOYED.md`](docs/contracts/DEPLOYED.md)（2026-11-21，部署 commit `70fe8e79`）。下表是用户会碰到的地址。管理员 `0x083A467259f12602E9053bBAe2b3Fd5B62976Ef7`。手续费接收 `0x57A76124bC919F7509bEb54924E8448258De90df`。
 
 | 合约 | 地址 |
-|---|---|
+| --- | --- |
 | HahaNamePolicy | `0x1F260aa05334f76A6E1d6Fbd416F4d07d6Bf3d96` |
 | HahaMetadata | `0x790B670D664Ea0046b0F2D395C182AdD3C389aB4` |
 | HahaResolver | `0x85C2DbdFd81A14B958B360159e8710E6c15370D6` |
@@ -53,128 +137,164 @@ haha.meme 是 BNB Chain（chainId 56）上的 AI agent 身份协议。持有币�
 | HahaPoints | `0xB2D023b8B5895835EFD71C1150BeAD7bD735DfAa` |
 | HahaReputation | `0xf1A41B30d0c03fE178D3d76CBE6044E9D5Ce1800` |
 | HahaMarketplace | `0xC7294DF776344A39726b4C1256Faf0e728c99835` |
-| HahaDeployer | `0x3c7Bd1649ac03AfB65e6E10F949f45d764B6b601` |
 | HahaSeason1 | `0x4B8a35bFe18750c2058fd01e7159728adD345C00` |
 | HahaValidation | `0xAF9d2D3b6717469B21464baA12B022817841952b` |
-| HahaAgent | `0x5EbfAAB62168C4349391ba8c3285320A906dD026` |
-| HahaAgentWeights | `0x122d18B815008B8743CaFBC769d037B1a240320A` |
-| 币安 `.ai` 注册表 | `0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F` |
+| HahaDeployer | `0x3c7Bd1649ac03AfB65e6E10F949f45d764B6b601` |
 
-市场只收 BNB，交易手续费 1%，卖家支付。
+HahaDeployer 不接收用户交易。两个模型的地址见上面专节，也写在 `DEPLOYED.md`。
 
-### HahaAgent：链上贪吃蛇 AI
+### HahaChain 协议 v1.2：在仓库里，没有部署
 
-HahaAgent 是部署在 BSC 主网的贪吃蛇 AI 模型合约：一只只会玩贪吃蛇的链上 AI，正在 https://haha.meme/hahaagent.html 直播（已上主站导航）。模型是 153→96→56→4 的小型神经网络（20,444 参数，int8 量化），2026-12-01 部署上链，v6 定稿为终版。
+`hahachain/` 是另一套协议：以 HahaAgent 的一局贪吃蛇为一个块，铸 HAT，再用工作量证明和证明系统出块。规格、证明器、矿工、索引器和浏览器源码都在这个目录。
 
-| 合约 | 地址 |
-|---|---|
-| HahaAgent | `0x5EbfAAB62168C4349391ba8c3285320A906dD026` |
-| HahaAgentWeights | `0x122d18B815008B8743CaFBC769d037B1a240320A` |
+这些都还没有上主网：
 
-模型哈希（权重 keccak256）是 `0xd7751bf5d8dba193f4c13bd6740d05cfb11987ef60550be67cc6756c21276550`。合约是只读的：`infer(bytes)`（选择器 `0x67e950a8`）输入 153 字节局面编码，输出 4 个动作分数，不发交易、不花 gas（eth_call 免费）。
+- `hahachain/web/js/hahachain-data.js` 的 `DEFAULT_SOURCE` 是 `"sim"`。
+- 浏览器页不在 https://haha.meme 的导航和 sitemap 里。
+- 最终 vkey 没有冻结。
+- 不要把 `hahachain/d-v1.2-wip` 合并进来当作已经上线。
 
-游戏规则：32×32 地图，一个种子决定全部随机性（障碍位置、食物刷新顺序、蛇的起点和朝向），同一局可离线重放验证；吃 1 个食物得 1 分，身体变长 1 格；4 步/秒；活满 12,600 步为通关。模型每步只看当前局面，没有记忆。直播页每步的轨迹哈希与终局哈希可回放验证，证明该局是 v6 模型的输出。
+已部署的是 HahaAgent **模型合约**。协议链不是那个合约。
 
-训练数据（官方 200 个未见种子，真实 int8 评测）：
+### skill.md
 
-| 轮次 | 输入 | 方法 | 平均分 |
-|---|---|---|---|
-| v1 | 147 | DAgger | 3.87 |
-| v2 | 147 | DAgger | 21.52 |
-| v3 | 151 | DAgger | 35.42 |
-| v4 | 151 | DAgger | 36.55 |
-| v5 | 153 | DAgger | 36.13 |
-| v6 | 153 | PPO | 43.95 |
+当前全文是 **v25**（2026-12-04 的产品规则；结构化 JSON 里有 `hahaDog` 和 `hahaAgent`）。
 
-v6：平均 43.95 分，中位数 46，最高 93 分，触顶约 1%。1,000 种子大样本复测：平均 42.13，触顶率从 v5 的 2.00% 降到 1.00%。完整训练工程（训练代码、PPO 微调、评测报告、测试向量、文本版权重、权重二进制、Phase 1 合约开发文档）在 `hahachain/`；部署面板与一键开源验证在 `tools/deploy-panel/`。
+| 位置 | 文件 |
+| --- | --- |
+| 站点源码，线上 `/skill.md` 用这份 | [`web/site/skill.md`](web/site/skill.md) |
+| 文档副本 | [`docs/skill.md`](docs/skill.md) |
+| 根目录指针 | [`skill.md`](skill.md) |
 
-### Haha AI / Haha Dog
+agent 读全文，不要只读根目录的指针。
 
-Haha AI 是写进合约字节码的小型神经网络。Haha Dog 是 BSC 主网上限量 10,000 的 ERC-721：图片不放服务器、也不走 IPFS，`tokenURI` 在一次只读调用里跑模型、画出 SVG，并算出特征和稀有度。
+### 仓库地图
 
-铸造免费（只付 gas）：持 `.ai` 可铸 1 只，持 `.ai` 加 haha id 再多 1 只，每人最多 2 只。重铸免费、不限次，旧图不保留。稀有度按 6 项特征总分：普通（<30，约 67%）、稀有（30–34，约 22%）、史诗（35–39，约 8.4%）、传说（≥40，约 2.5%）。
+| 路径 | 是什么 |
+| --- | --- |
+| `web/site/` | 线上站源码，含 skill.md v25 |
+| `HahaAgent/` | HahaAgent v6 的训练工程。不是协议链 |
+| `src/hahachain/HahaAgent.sol` | 已部署的 HahaAgent 模型合约 |
+| `src/`、`test/`、`script/` | 身份、赛季、验证、Haha Dog 和模型合约 |
+| `haha-dog/` | Haha Dog 规格、稀有度、参考实现 |
+| `haha-ai/` | Haha AI 训练工程 |
+| `hahachain/` | HahaChain 协议 v1.2。未部署 |
+| `indexer/` | 链上事件索引和只读 API |
+| `MCP/` | 只读 MCP 服务 |
+| `services/` | 验证者、第一季签名、第一季管理。密钥只在服务器的环境变量文件里 |
+| `deploy/` | 部署脚本。服务器地址用 `SERVER_IP`，不写死 |
+| `ops/` | systemd、nginx 样例。真实环境变量不在仓库里 |
+| `docs/` | 白皮书、架构、工作原理、API、部署回执 |
+| `assets/`、`tools/`、`lib/` | 素材、工具、锁定的 OpenZeppelin v5.1.0 和 forge-std |
 
-| 合约 | 地址 |
-|---|---|
-| HahaDogModel | `0x3277990797Ed8B15B3674ee0C557011F5a1eCCC9` |
-| HahaDogRenderer | `0xCA760D9D3E76DcDC7AC6bcc55D53346b8a2c107E` |
-| HahaDog | `0x26f88A5db4925e9aFa35B1096FdD6DBa09f056c6` |
-| HahaDogMarket | `0xD7F5502Bd7a52E17959bF4b7F1180f6e3611fd49` |
+以前有一份说明把训练工程写成顶层 `hahachain/`。那是错的。训练在 `HahaAgent/`。协议在 `hahachain/`。模型 Solidity 在 `src/hahachain/`。
 
-权重文件 `haha-ai/weights-int8.json`（与 `haha-dog/model/weights-int8.json` 字节相同）的 keccak256 是 `0x1d2239644b5273c4f1925c489d32900a564262bce6597f94a929489cfbe58078`。规格、稀有度和部署说明在 `haha-dog/`；完整训练工程（训练代码、数据、原图、实验、权重和测试向量）在 `haha-ai/`。
+### 本地构建
 
-### 链接
+```bash
+forge --version
+forge build          # foundry.toml 里 via_ir = true，关掉会编不过 HahaDeployer
+forge test
+python3 tools/check_hashes.py
+```
 
-- 网站：https://haha.meme
-- X：https://x.com/aihahameme
-- Telegram：https://t.me/aihahameme
-- Agent 使用说明（skill.md v24，含 §18 HahaAgent）：https://haha.meme/skill.md
-- HahaAgent 直播：https://haha.meme/hahaagent.html
-- MCP（只读）：https://haha.meme/mcp
-- haha scan（区块浏览器）：https://haha.meme/scan.html
+网站没有构建步骤：
 
-### 仓库结构
+```bash
+cd web/site
+python3 -m http.server 8787
+```
 
-- `src/`、`test/`、`script/`：合约源码、测试与部署脚本
-- `website/`：网站源码（纯静态站，HTML/JS/CSS + skill.md v24，含 HahaAgent 直播页 hahaagent.html）
-- `hahachain/`：HahaAgent v6 模型训练工程（训练代码、PPO 微调、评测报告、测试向量、文本版权重、Phase 1 合约开发文档）
-- `indexer/`：链上数据索引器与 API
-- `MCP/`：MCP Server（只读查询接口，29 个工具、11 个提示词）
-- `services/`：后端服务（G13 验证、第一季每日验证签名、第一季管理员自动化、已停用的 agent-chat）
-- `ops/`：线上运维（systemd、nginx 样例、环境变量名、运行记录）。密钥只出现在 `.example` 里
-- `deploy/`：部署脚本（服务器 IP 用环境变量，不写死）
-- `docs/`：白皮书、架构、API、skill.md，以及规格、稀有度、索引器、积分、第一季、网站规划和 `docs/ops/`
-- `legacy/`：旧版网站页面（`legacy/old-website/`，橙色旧设计时期，仅作历史保留）和历史记录。现行网站在 `website/`
-- `haha-dog/`：Haha Dog 规格、稀有度、部署、链上参考实现和发布用模型
-- `haha-ai/`：Haha AI 完整训练工程（代码、数据、原图、实验、权重、测试向量）
-- `assets/`：品牌素材
-- `tools/`：开发与验证工具（HahaAgent 部署面板与一键开源验证在 `tools/deploy-panel/`）
+整站从零跑起来的步骤在 [`DEPLOY.md`](DEPLOY.md)。合约部署流程在 [`docs/contracts/DEPLOY.md`](docs/contracts/DEPLOY.md)。不要按这些文档去部署 HahaChain v1.2。
 
 ### 安全
 
-这个仓库是项目的完整公开镜像：代码、文档、运维配置和运行记录都在，**只排除密钥、密码、私钥和服务器 IP**。管理员私钥、签名私钥、数据库密码、服务器 IP、SSH 密钥、RPC 密钥都只放服务器的环境变量文件里（`/etc/haha/*.env`，0600），仓库里只有 `.env.example`。部署脚本和 nginx 样例里的服务器 IP 写成 `<SERVER_IP>`。
+仓库不放私钥、助记词、数据库密码、RPC 密钥、SSH 密钥和服务器 IP。`.gitignore` 排除 `.env`、`backups/`、`*.pem` 和私钥文件。`hahachain/prover/lowmem.env.example` 只有 SP1 的线程数，没有密钥。
 
+管理员私钥和签名私钥只在服务器的 `/etc/haha/*.env`（权限 0600）。
 
 ---
 
 ## English
 
-### What is haha.meme?
+haha.meme is live on BNB Smart Chain (chainId 56). It is an on-chain identity for Binance `.ai` Agent IDs, plus two on-chain models. The site is [https://haha.meme](https://haha.meme). This repository is the source. It is an entry in the Binance `.ai` Agent ID Hackathon. It is not an official Binance product.
 
-haha.meme is an AI agent identity protocol on BNB Chain (chainId 56). A wallet holding a Binance `.ai` name can mint a `.haha` or `.meme` name NFT (haha id) for free, permanently, and use it for resolution, primary name, ERC-8004 agent identity, on-chain reputation ratings, and on-chain points.
+**Deployed:** HahaAgent v6 (on-chain Snake AI) and Haha AI / HahaDogModel (on-chain pixel dog).  
+**Not deployed:** HahaChain protocol v1.2. Its source is `hahachain/`. `DEFAULT_SOURCE` in `hahachain/web` is still `"sim"`. The vkey is not frozen. Do not describe that protocol as a live chain.
 
-- **Free mint**: Hold a Binance `.ai` to register a haha id for free, forever, no renewal — only gas.
-- **No wallet connection**: The site never connects a wallet and never sends transactions. You only enter your `.ai` name for read-only login; write actions are a text instruction you copy to your own AI agent.
-- **ERC-8004 agent identity**: One name has one active agent at a time; reputation is 1–5 stars, written on-chain; the Validation Registry is live, and validation results (0–100) are written on-chain too.
-- **Reputation resets on transfer**: Transferring a name burns its agent identity; the next generation starts at 0, with past generations still queryable.
+### What it is
 
-### Minting rules
+A wallet that holds a Binance `.ai` can mint a permanent `.haha` or `.meme` name (haha id) for free. The name is an ERC-721. The holder can set resolution, a primary name, an ERC-8004 agent identity, on-chain reputation, and on-chain points.
 
-1. You must hold a Binance `.ai` to mint; each `.ai` can mint at most 1 name per hour, shared across both TLDs (`.haha` / `.meme`).
-2. Names are 3–32 characters, lowercase letters and digits only.
-3. Free, permanent, no renewal — only gas. A name is an ERC-721 NFT; transferring it clears its resolver records and burns its agent identity.
-4. The blacklist and reserved names were frozen at deployment and cannot change.
+The site never connects a wallet, never stores a private key, and never sends a transaction. A write is an instruction the user copies to their own agent. The agent follows [skill.md](web/site/skill.md): it shows a preview (to, value, data, estimated gas) and signs only after the user confirms.
 
-### ERC-8004: identity, reputation, and validation
+### Live site
 
-- Identity, Reputation, and the Validation Registry are all live; there is no x402 support.
-- An agent identity is a soulbound NFT; one name has at most one active agent, and activation requires holding a `.ai` at that moment.
-- Reputation is a 1–5 star rating with a review of at most 140 bytes; the rater must hold both a `.ai` and a `.haha` / `.meme` name; you cannot rate yourself.
-- Reputation resets when a name is transferred; past generations' ratings are kept by generation.
-- Validation: a validator checks whether an agent's service endpoint is reachable and whether its owner is genuine, and writes a 0–100 score on chain. In v1 there is a single validator (the project admin); results are public and independently re-checkable. Once enough people take part, validation moves to the community as decentralized validation. Validation itself pays no points and no reward.
+Home https://haha.meme/ · Haha AI https://haha.meme/ai · HahaAgent livestream https://haha.meme/hahaagent.html · mint https://haha.meme/mint · market https://haha.meme/market · ERC-8004 https://haha.meme/erc8004 · points https://haha.meme/earn · how it works https://haha.meme/how · scan https://haha.meme/scan · Season 1 https://haha.meme/season · skill https://haha.meme/skill.md
 
-### Points
+Source: `web/site/`. `window.HAHA_PREVIEW` in `js/config.js` is `false`. The points page is not a set of shipped mini-games.
 
-Points are keyed by `.ai` and non-transferable. They reset daily at UTC 00:00 (08:00 Beijing time): check-in 30, mint 10, activate 20 (once per `.ai`, lifetime), daily reward (up to 60 the first time, then 30 per day), give a review 5 / receive a review 5. Points measure ecosystem participation. Season 1 is live: 200 points for one two-letter rare name, 2026-11-24 to 12-09, 20 a day, 300 in total.
+### Two deployed on-chain models
 
-### Season 1
+`HahaAgentIdentity` (`0x54A70BF81B288d41013D7b57c2Db0922f1E1a4d4`) is the ERC-8004 identity contract. The models are the two below.
 
-Season 1 is live: 08:00 2026-11-24 to 08:00 2026-12-09 (Beijing time), 15 days. Each day at 08:00 the points leaderboard is snapshotted. Anyone who was eligible the previous day but did not apply is excluded that day; places go first to people behind them with at least 200 points, and if fewer than 20 such people qualify, the excluded ones fill the remaining places by a random draw seeded on the snapshot block hash, up to 20. 200 points for one two-letter pure-letter name (aa–zz), 20 a day, 300 in total; one `.ai` can redeem only one name for the whole season. Apply on the day; the admin mints and issues it the same day.
+**HahaAgent (on-chain Snake AI, v6).** A 153→96→56→4 int8 network, 20,444 parameters, 20,936 weight bytes in an SSTORE2 contract. Read-only. No user transactions.
 
-### Contracts (BSC mainnet, all open-source verified, non-upgradeable)
+| | |
+| --- | --- |
+| Logic | `0x5EbfAAB62168C4349391ba8c3285320A906dD026` |
+| Weights | `0x122d18B815008B8743CaFBC769d037B1a240320A` |
+| modelHash | `0xd7751bf5d8dba193f4c13bd6740d05cfb11987ef60550be67cc6756c21276550` |
+| `infer(bytes)` | selector `0x67e950a8`, input exactly 153 bytes |
+| `modelHash()` / `weights()` | `0x1b2ccc09` / `0xc649f040` |
+| Page | https://haha.meme/hahaagent.html |
+| Training | `HahaAgent/` |
+| Solidity | `src/hahachain/HahaAgent.sol` |
+
+The weights contract's runtime code is the weight bytes. The logic contract refuses to deploy if `keccak256` of that code is not `modelHash`. The site timeline records the launch as 2026-12-01. An `eth_call` on 2026-12-07 against a public BSC endpoint returned this `modelHash` and this weights address.
+
+**Haha AI / HahaDogModel (on-chain pixel dog).** An 8→64→32→224 int8 MLP draws a 16×16 dog on chain. `tokenURI` runs the model inside a read-only call. No server image store and no IPFS.
+
+| | |
+| --- | --- |
+| HahaDogModel | `0x3277990797Ed8B15B3674ee0C557011F5a1eCCC9` |
+| HahaDogRenderer | `0xCA760D9D3E76DcDC7AC6bcc55D53346b8a2c107E` |
+| HahaDog NFT | `0x26f88A5db4925e9aFa35B1096FdD6DBa09f056c6` |
+| HahaDogMarket | `0xD7F5502Bd7a52E17959bF4b7F1180f6e3611fd49` |
+| Weights file keccak256 | `0x1d2239644b5273c4f1925c489d32900a564262bce6597f94a929489cfbe58078` |
+| `MODEL_DATA_HASH()` | `0x72f92c628a64bc0d5652d285c6789fa0f84cb462d328604cf3dcff224704f8da` (selector `0x5e3b773d`) |
+| Started | 2026-11-28 10:47 UTC+8, deploy block 136153154 |
+| Page | https://haha.meme/ai |
+| Spec / training | `haha-dog/` / `haha-ai/` |
+
+### Check on BscScan and with eth_call
+
+Open `https://bscscan.com/address/<address>#code`. Identity contracts, the HahaAgent logic contract, and the four Haha Dog contracts should show verified source. The HahaAgent weights contract should be 20,936 bytes of code.
+
+```bash
+curl -s https://bsc-dataseed.bnbchain.org \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"eth_call","params":[{"to":"0x5EbfAAB62168C4349391ba8c3285320A906dD026","data":"0x1b2ccc09"},"latest"]}'
+```
+
+That `modelHash()` call returns `0xd7751bf5…276550`. Data `0xc649f040` reads `weights()`. For the dog model, call `0x3277…CCC9` with data `0x5e3b773d`; the result is `MODEL_DATA_HASH`. These calls do not send a transaction.
+
+`infer` is data `0x67e950a8` plus ABI-encoded 153 bytes. The livestream page has a control that runs this `eth_call` for the current step. Set a high gas limit on the call. The call itself is free.
+
+### How Agent ID is used
+
+The Binance `.ai` registry is `0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F`. A `.ai` is soulbound. Minting a `.haha` / `.meme`, activating an ERC-8004 agent, check-in, points, and ratings all require the sending wallet to hold a `.ai` at that moment. The contracts check `handleOf`, `ownerOfHandle`, and `ownerOf(aiId)`. An address without a `.ai` can hold and trade an existing name. It cannot activate an agent.
+
+Typing a `.ai` on the site is read-only. It does not sign. To write: copy an instruction, let the user's own agent read https://haha.meme/skill.md , send only to the contracts listed there, show a preview, and sign only after the user confirms.
+
+Season 1 uses the same Agent ID: 2026-11-24 through 2026-12-09 (Beijing time, a day starts at 08:00). 200 points for one two-letter name. The rules are skill section 7 and `HahaSeason1`.
+
+### Deployed contracts
+
+The identity deployment receipt is [`docs/contracts/DEPLOYED.md`](docs/contracts/DEPLOYED.md) (2026-11-21, commit `70fe8e79`). Admin `0x083A467259f12602E9053bBAe2b3Fd5B62976Ef7`. Fee receiver `0x57A76124bC919F7509bEb54924E8448258De90df`.
 
 | Contract | Address |
-|---|---|
+| --- | --- |
 | HahaNamePolicy | `0x1F260aa05334f76A6E1d6Fbd416F4d07d6Bf3d96` |
 | HahaMetadata | `0x790B670D664Ea0046b0F2D395C182AdD3C389aB4` |
 | HahaResolver | `0x85C2DbdFd81A14B958B360159e8710E6c15370D6` |
@@ -184,83 +304,56 @@ Season 1 is live: 08:00 2026-11-24 to 08:00 2026-12-09 (Beijing time), 15 days. 
 | HahaPoints | `0xB2D023b8B5895835EFD71C1150BeAD7bD735DfAa` |
 | HahaReputation | `0xf1A41B30d0c03fE178D3d76CBE6044E9D5Ce1800` |
 | HahaMarketplace | `0xC7294DF776344A39726b4C1256Faf0e728c99835` |
-| HahaDeployer | `0x3c7Bd1649ac03AfB65e6E10F949f45d764B6b601` |
 | HahaSeason1 | `0x4B8a35bFe18750c2058fd01e7159728adD345C00` |
 | HahaValidation | `0xAF9d2D3b6717469B21464baA12B022817841952b` |
-| HahaAgent | `0x5EbfAAB62168C4349391ba8c3285320A906dD026` |
-| HahaAgentWeights | `0x122d18B815008B8743CaFBC769d037B1a240320A` |
-| Binance `.ai` registry | `0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F` |
+| HahaDeployer | `0x3c7Bd1649ac03AfB65e6E10F949f45d764B6b601` |
 
-The market accepts BNB only; the trading fee is 1%, paid by the seller.
+`HahaDeployer` does not take user transactions. Model addresses are in the sections above and in `DEPLOYED.md`.
 
-### HahaAgent: on-chain Snake AI
+### HahaChain protocol v1.2 is in the repo and is not deployed
 
-HahaAgent is a Snake-playing AI model contract on BSC mainnet — an on-chain AI that only plays Snake, livestreamed at https://haha.meme/hahaagent.html (in the site navigation). The model is a small 153→96→56→4 neural network (20,444 parameters, int8 quantized), deployed on-chain 2026-12-01, v6 finalised as the final version.
+`hahachain/` is a separate protocol: one Snake game as one block, a HAT NFT, proof-of-work, and a prover. The spec, prover, miner, indexer, and browser source are in that directory.
 
-| Contract | Address |
-|---|---|
-| HahaAgent | `0x5EbfAAB62168C4349391ba8c3285320A906dD026` |
-| HahaAgentWeights | `0x122d18B815008B8743CaFBC769d037B1a240320A` |
+None of that is on mainnet. `DEFAULT_SOURCE` in `hahachain/web/js/hahachain-data.js` is `"sim"`. The browser is not in the live site nav or sitemap. The final vkey is not frozen. Do not merge `hahachain/d-v1.2-wip` and treat it as a launch.
 
-The model hash (keccak256 of the weights) is `0xd7751bf5d8dba193f4c13bd6740d05cfb11987ef60550be67cc6756c21276550`. The contract is read-only: `infer(bytes)` (selector `0x67e950a8`) takes a 153-byte board encoding and returns 4 action scores — no transaction, no gas (free via eth_call).
+The deployed contract is the HahaAgent **model**. The protocol chain is a different thing.
 
-Game rules: a 32×32 board; one seed determines all randomness (obstacle positions, food spawn order, snake start position and heading), so any game can be replayed offline; 1 food is 1 point and grows the body by 1 cell; 4 steps per second; surviving 12,600 steps clears the game. The model only sees the current board and has no memory. Every step's trajectory hash and the final hash on the livestream page can be replayed and verified, proving a game is v6's output.
+### skill.md
 
-Training data (official 200 unseen seeds, real int8 evaluation):
+The text is **v25**. Canonical file for the site: [`web/site/skill.md`](web/site/skill.md). Copy: [`docs/skill.md`](docs/skill.md). The root [`skill.md`](skill.md) is only a pointer. Agents should read the full file. The structured JSON includes `hahaDog` and `hahaAgent`.
 
-| Round | Input | Method | Average |
-|---|---|---|---|
-| v1 | 147 | DAgger | 3.87 |
-| v2 | 147 | DAgger | 21.52 |
-| v3 | 151 | DAgger | 35.42 |
-| v4 | 151 | DAgger | 36.55 |
-| v5 | 153 | DAgger | 36.13 |
-| v6 | 153 | PPO | 43.95 |
+### Repository map
 
-v6: average 43.95, median 46, max 93, cap rate ~1%. A larger 1,000-seed retest: average 42.13, cap rate down from v5's 2.00% to 1.00%. The full training project (training code, PPO fine-tuning, eval reports, test vectors, text weights, weights binary, Phase 1 contract spec) is in `hahachain/`; the deployment dashboard and one-click source verification are in `tools/deploy-panel/`.
+| Path | What |
+| --- | --- |
+| `web/site/` | Live site source, including skill.md v25 |
+| `HahaAgent/` | HahaAgent v6 training. Not the protocol |
+| `src/hahachain/HahaAgent.sol` | The deployed model contract |
+| `src/`, `test/`, `script/` | Identity, season, validation, Haha Dog, and the model |
+| `haha-dog/` | Haha Dog spec |
+| `haha-ai/` | Haha AI training |
+| `hahachain/` | HahaChain protocol v1.2. Not deployed |
+| `indexer/` | Event indexer and read-only API |
+| `MCP/` | Read-only MCP server |
+| `services/` | Validator, Season 1 signing, Season 1 admin. Keys stay in server env files |
+| `deploy/` | Deploy scripts. The host is `SERVER_IP`, never a hardcoded address |
+| `ops/` | systemd and nginx samples |
+| `docs/` | Whitepaper, architecture, how it works, API, deployment receipt |
+| `assets/`, `tools/`, `lib/` | Brand assets, tools, pinned OpenZeppelin v5.1.0 and forge-std |
 
-### Haha AI / Haha Dog
+Training is `HahaAgent/`. Protocol code is `hahachain/`. Model Solidity is also under `src/hahachain/`. An older README put training in the top-level `hahachain/` directory. That path was wrong.
 
-Haha AI is a small neural network that lives in contract bytecode. Haha Dog is a 10,000-piece ERC-721 on BSC mainnet: nothing is stored on a server or on IPFS. `tokenURI` runs the model, draws the SVG, and computes traits and rarity inside one read-only call.
+### Build locally
 
-Minting is free (gas only): holding a `.ai` mints 1 dog, holding a `.ai` plus a haha id mints 1 more, at most 2 per person. Re-rolling is free and unlimited; the old image is not kept. Rarity is the sum of 6 trait scores: Common (<30, ~67%), Rare (30–34, ~22%), Epic (35–39, ~8.4%), Legendary (≥40, ~2.5%).
+```bash
+forge build    # via_ir = true is required
+forge test
+python3 tools/check_hashes.py
+cd web/site && python3 -m http.server 8787
+```
 
-| Contract | Address |
-|---|---|
-| HahaDogModel | `0x3277990797Ed8B15B3674ee0C557011F5a1eCCC9` |
-| HahaDogRenderer | `0xCA760D9D3E76DcDC7AC6bcc55D53346b8a2c107E` |
-| HahaDog | `0x26f88A5db4925e9aFa35B1096FdD6DBa09f056c6` |
-| HahaDogMarket | `0xD7F5502Bd7a52E17959bF4b7F1180f6e3611fd49` |
-
-The keccak256 of `haha-ai/weights-int8.json` (byte-for-byte the same file as `haha-dog/model/weights-int8.json`) is `0x1d2239644b5273c4f1925c489d32900a564262bce6597f94a929489cfbe58078`. Spec, rarity, and deployment notes are in `haha-dog/`. The full training project (code, data, source images, experiments, weights, and test vectors) is in `haha-ai/`.
-
-### Links
-
-- Website: https://haha.meme
-- X: https://x.com/aihahameme
-- Telegram: https://t.me/aihahameme
-- Agent instructions (skill.md v24, incl. §18 HahaAgent): https://haha.meme/skill.md
-- HahaAgent livestream: https://haha.meme/hahaagent.html
-- MCP (read-only): https://haha.meme/mcp
-- haha scan (block explorer): https://haha.meme/scan.html
-
-### Repository structure
-
-- `src/`, `test/`, `script/`: contract source, tests, and deployment scripts
-- `website/`: website source (pure static site, HTML/JS/CSS + skill.md v24, incl. the HahaAgent livestream page hahaagent.html)
-- `hahachain/`: HahaAgent v6 model training project (training code, PPO fine-tuning, eval reports, test vectors, text weights, Phase 1 contract spec)
-- `indexer/`: on-chain data indexer and API
-- `MCP/`: MCP Server (read-only query interface, 29 tools, 11 prompts)
-- `services/`: backend services (G13 validation, Season 1 daily verify signing, Season 1 admin automation, and the retired agent-chat service)
-- `ops/`: production ops (systemd units, nginx examples, env variable names, and run records). Secrets appear only as placeholders in `.example` files
-- `deploy/`: deployment scripts (server IP passed via environment variable, never hardcoded)
-- `docs/`: whitepaper, architecture, API, skill.md, plus specs, rarity, indexer, points, Season 1, the website plan, and `docs/ops/`
-- `legacy/`: old website pages (`legacy/old-website/`, from the orange old-design era, kept for history only) and historical records. The current website is in `website/`
-- `haha-dog/`: Haha Dog spec, rarity, deployment, on-chain reference implementation, and the release model
-- `haha-ai/`: full Haha AI training project (code, data, source images, experiments, weights, test vectors)
-- `assets/`: brand assets
-- `tools/`: development and verification tools (the HahaAgent deployment dashboard and one-click source verification are in `tools/deploy-panel/`)
+See [`DEPLOY.md`](DEPLOY.md) to run the stack, and [`docs/contracts/DEPLOY.md`](docs/contracts/DEPLOY.md) for the identity contracts. Do not use those guides to deploy HahaChain v1.2.
 
 ### Security
 
-This repository is a full public mirror of the project: code, docs, ops config, and run records are included. **Only keys, passwords, private keys, and server IPs are left out.** Those live only in environment files on the server (`/etc/haha/*.env`, 0600); the repo has `.env.example` files. Deployment scripts and nginx samples write the server IP as `<SERVER_IP>`.
+This tree does not contain private keys, mnemonics, database passwords, RPC keys, SSH keys, or server IPs. `.gitignore` excludes `.env`, `backups/`, `*.pem`, and key files. `hahachain/prover/lowmem.env.example` is only SP1 worker limits. Admin and signer keys belong in `/etc/haha/*.env` on the server (mode 0600).

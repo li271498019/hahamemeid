@@ -1,0 +1,33 @@
+{
+ "note": "PLACEHOLDER bindings (chainId 56, chain 0x\u2026c0de); height 81 of the v1.2 seed chain; NOT a real HahaChain block. seed == seed-chain-1-100.json[80]. v1.2: no prevGameHash.",
+ "version": 1,
+ "chainId": 56,
+ "chain": "0x000000000000000000000000000000000000c0de",
+ "height": 81,
+ "seed": "0x701dc078bd49dd60086fbdc360b8333a44566faa6c77d6c0858a1f2190578523",
+ "modelHash": "0xd7751bf5d8dba193f4c13bd6740d05cfb11987ef60550be67cc6756c21276550",
+ "maxSteps": 12600,
+ "score": 45,
+ "length": 48,
+ "steps": 1066,
+ "outcome": 3,
+ "fatal": 1,
+ "finalFood": 983,
+ "finalBodyPacked": "0x0a180918081807180618061705170518051906190719081909190a190b190c190d190e190f19101910180f180e180d180c180b180b170a1709170817071707160715071407130613061206110610071008100811081208130814081508160916",
+ "stateRoot": "0xa605d1221ff51a485c5ce33e80e813fab2114e01acfeebea097d785033a18ec2",
+ "actionsHash": "0x98c789e439da5fd0b000c7f6066b028446510662290364c8248da621beacdcd9",
+ "gameHash": "0x52d039eff44e7480bbf43a5e2479ecc3922a544c979aa242eaca82f4b563c459",
+ "stats": {
+  "longestDry": 50,
+  "longestStraight": 20,
+  "turns": 432,
+  "firstFoodStep": 28,
+  "foodsIn100": 4
+ },
+ "programVkey": "0x00ac48dc18c9575ba3d959031f1ea6bf4097b0c1ed2de6b92fb41594c5d40826",
+ "publicValuesBytes": 1216,
+ "proofBytes": 356,
+ "verifierGas": 264469,
+ "verifier": "0xb69f2584CBcFf99a58C4e7002E8b89Af54a6f4e2",
+ "actionsPackedLen": 267
+}

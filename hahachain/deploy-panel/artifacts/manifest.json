@@ -1,0 +1,323 @@
+{
+  "version": "v1.2",
+  "chainId": 56,
+  "note": "HahaChain constructor argument 8 (1-based, ABI index 7) is address vault. programVkey is empty on purpose.",
+  "order": [
+    {
+      "name": "HahaDecode",
+      "kind": "deploy",
+      "role": "library-link",
+      "title": "HahaDecode（外部库，链接进 HahaChain）",
+      "args": []
+    },
+    {
+      "name": "HahaTags",
+      "kind": "deploy",
+      "role": "protocol",
+      "title": "HahaTags（标签引擎）",
+      "args": []
+    },
+    {
+      "name": "HahaChainRunner",
+      "kind": "deploy",
+      "role": "protocol",
+      "title": "HahaChainRunner（硬核路径，必填）",
+      "args": [
+        {
+          "name": "hahaAgent",
+          "type": "address",
+          "default": "0x5EbfAAB62168C4349391ba8c3285320A906dD026",
+          "check": "linked-code",
+          "help": "已部署的 HahaAgent。address(0) 或没有代码会被硬性阻止。"
+        },
+        {
+          "name": "chain_",
+          "type": "address",
+          "default": "0x0000000000000000000000000000000000000000",
+          "check": "address-or-zero",
+          "help": "可以先填 0。HahaChain 和 Vault 部署完后，由部署者调用一次 setChain(HahaChain)。不要插在 HahaChain 和 Vault 两笔之间，否则 Vault 的 CREATE nonce 会错。"
+        }
+      ]
+    },
+    {
+      "name": "HahaChainRenderer",
+      "kind": "deploy",
+      "role": "protocol",
+      "title": "HahaChainRenderer（可先用 chain=0 的骨架）",
+      "args": [
+        {
+          "name": "chain",
+          "type": "address",
+          "default": "0x0000000000000000000000000000000000000000",
+          "check": "address-or-zero",
+          "help": "可以先填 0。真正把预测的 HahaChain 地址用 CREATE2 接上，留到以后。这个 0 只属于 Renderer，不是 HahaChain 的 renderer 参数。"
+        }
+      ]
+    },
+    {
+      "name": "PredictVault",
+      "kind": "predict",
+      "role": "predict",
+      "title": "预测 Vault 的 CREATE 地址（HahaChain 的下一笔 nonce + 1）",
+      "args": []
+    },
+    {
+      "name": "HahaChain",
+      "kind": "deploy",
+      "role": "protocol",
+      "title": "HahaChain（v1.2，15 个构造参数）",
+      "args": [
+        {
+          "name": "hahaAgent",
+          "type": "address",
+          "default": "0x5EbfAAB62168C4349391ba8c3285320A906dD026",
+          "check": "linked-code",
+          "help": "已部署的 HahaAgent。构造函数会调用 modelHash()，没有代码会被硬性阻止。"
+        },
+        {
+          "name": "sp1Verifier",
+          "type": "address",
+          "default": "0xb69f2584CBcFf99a58C4e7002E8b89Af54a6f4e2",
+          "help": "SP1 Groth16 verifier v6.1.0（BSC 主网）。"
+        },
+        {
+          "name": "programVkey",
+          "type": "bytes32",
+          "default": null,
+          "check": "vkey",
+          "help": "留空。等 vkey 冻结后由操作者粘贴。空值或全 0 会被硬性阻止。不要填未冻结的本机或 docker 结果。"
+        },
+        {
+          "name": "aiRegistry",
+          "type": "address",
+          "default": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
+          "help": "BSC 主网上的 .ai 注册表。"
+        },
+        {
+          "name": "renderer",
+          "type": "address",
+          "default": null,
+          "source": "HahaChainRenderer",
+          "check": "linked-code",
+          "help": "已部署且有代码的 HahaChainRenderer。address(0) 或没有代码会被硬性阻止。"
+        },
+        {
+          "name": "runner",
+          "type": "address",
+          "default": null,
+          "source": "HahaChainRunner",
+          "check": "linked-code",
+          "help": "已部署且有代码的 HahaChainRunner。必填。address(0) 或没有代码会被硬性阻止。"
+        },
+        {
+          "name": "tags",
+          "type": "address",
+          "default": null,
+          "source": "HahaTags",
+          "check": "linked-code",
+          "help": "已部署且有代码的 HahaTags。"
+        },
+        {
+          "name": "vault",
+          "type": "address",
+          "default": null,
+          "source": "predictedVault",
+          "check": "predicted-vault",
+          "readonly": true,
+          "help": "只读。HahaChain 是下一笔交易时，Vault 在 nonce+1。这个地址此刻还没有代码，面板不会对它做无代码检查。"
+        },
+        {
+          "name": "windowBlocks",
+          "type": "uint256",
+          "default": "1333",
+          "help": "窗口长度，约 10 分钟。"
+        },
+        {
+          "name": "targetShares",
+          "type": "uint256",
+          "default": "64",
+          "help": "每个窗口的目标 share 数。"
+        },
+        {
+          "name": "maxShareSubmissions",
+          "type": "uint256",
+          "default": "256",
+          "help": "单个窗口最多接受的 share 数。"
+        },
+        {
+          "name": "initialTarget",
+          "type": "uint256",
+          "default": "6901746346790563787434755862277025452451108972170386555162524223799296",
+          "help": "INITIAL_TARGET = 2^232。"
+        },
+        {
+          "name": "minTarget",
+          "type": "uint256",
+          "default": "4294967296",
+          "help": "MIN_TARGET = 2^32。"
+        },
+        {
+          "name": "maxTarget",
+          "type": "uint256",
+          "default": "57896044618658097711785492504343953926634992332820282019728792003956564819968",
+          "help": "MAX_TARGET = 2^255。"
+        },
+        {
+          "name": "penaltyN",
+          "type": "uint256",
+          "default": "32",
+          "help": "recentWins 环形缓冲的块数。"
+        }
+      ]
+    },
+    {
+      "name": "HahaChainVault",
+      "kind": "deploy",
+      "role": "protocol",
+      "title": "HahaChainVault（钉住上一步预测的地址）",
+      "args": [
+        {
+          "name": "chain",
+          "type": "address",
+          "default": null,
+          "source": "HahaChain",
+          "check": "deployed-chain",
+          "help": "刚刚部署的 HahaChain。部署后地址必须等于预测的 Vault。"
+        },
+        {
+          "name": "maxSwapBatch",
+          "type": "uint256",
+          "default": "20",
+          "help": "单笔 swap 的最大数量。"
+        }
+      ]
+    }
+  ],
+  "contracts": {
+    "HahaDecode": {
+      "bytecodeBytes": 1620,
+      "bytecodeSha256": "fbb35d96349c661580bcf96b459075bbac75ad682242efe64856925aa4bbe801",
+      "constructor": [],
+      "linkReferences": []
+    },
+    "HahaTags": {
+      "bytecodeBytes": 9596,
+      "bytecodeSha256": "b60d3de4634bf683dfaf3563acaddae584b5ecf39877873038703267834268db",
+      "constructor": [],
+      "linkReferences": []
+    },
+    "HahaChainRunner": {
+      "bytecodeBytes": 19238,
+      "bytecodeSha256": "ed1dffbacd9fd329a82caf2b19a82a2f848e5f2eca04b5e6fd2f8bb8b6dd6c59",
+      "constructor": [
+        {
+          "name": "hahaAgent",
+          "type": "address"
+        },
+        {
+          "name": "chain_",
+          "type": "address"
+        }
+      ],
+      "linkReferences": []
+    },
+    "HahaChainRenderer": {
+      "bytecodeBytes": 409,
+      "bytecodeSha256": "0be64e25d73999ff511a5c2996aa35b90adf28fb2928e57373ad663ce4406da0",
+      "constructor": [
+        {
+          "name": "chain",
+          "type": "address"
+        }
+      ],
+      "linkReferences": []
+    },
+    "HahaChain": {
+      "bytecodeBytes": 20994,
+      "bytecodeSha256": "503907d537a36bc1994717d2b552882f25c4df34d4613574dd4c5a595cb921f9",
+      "constructor": [
+        {
+          "name": "hahaAgent",
+          "type": "address"
+        },
+        {
+          "name": "sp1Verifier",
+          "type": "address"
+        },
+        {
+          "name": "programVkey",
+          "type": "bytes32"
+        },
+        {
+          "name": "aiRegistry",
+          "type": "address"
+        },
+        {
+          "name": "renderer",
+          "type": "address"
+        },
+        {
+          "name": "runner",
+          "type": "address"
+        },
+        {
+          "name": "tags",
+          "type": "address"
+        },
+        {
+          "name": "vault",
+          "type": "address"
+        },
+        {
+          "name": "windowBlocks",
+          "type": "uint256"
+        },
+        {
+          "name": "targetShares",
+          "type": "uint256"
+        },
+        {
+          "name": "maxShareSubmissions",
+          "type": "uint256"
+        },
+        {
+          "name": "initialTarget",
+          "type": "uint256"
+        },
+        {
+          "name": "minTarget",
+          "type": "uint256"
+        },
+        {
+          "name": "maxTarget",
+          "type": "uint256"
+        },
+        {
+          "name": "penaltyN",
+          "type": "uint256"
+        }
+      ],
+      "linkReferences": [
+        {
+          "name": "HahaDecode",
+          "placeholder": "__$bf43bd12d81d79849e378cf95fe94b6705$__"
+        }
+      ]
+    },
+    "HahaChainVault": {
+      "bytecodeBytes": 13388,
+      "bytecodeSha256": "6b4d6e0746dd099302ed1d60d348f70994f1f2ed2cc58d27009d222e69527a9a",
+      "constructor": [
+        {
+          "name": "chain",
+          "type": "address"
+        },
+        {
+          "name": "maxSwapBatch",
+          "type": "uint256"
+        }
+      ],
+      "linkReferences": []
+    }
+  }
+}

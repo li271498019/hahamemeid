@@ -1,0 +1,65 @@
+# haha-miner config template. Copy to miner.toml and fill in.
+# Never put a private key in this file -- only the PATH to the key file.
+# The key file must be mode 0600:  chmod 600 ~/.haha-miner/key.txt
+
+# BSC JSON-RPC endpoints (public, no keys). First working one wins.
+rpc_urls = [
+  "https://bsc-dataseed.binance.org",
+  "https://bsc-dataseed1.defibit.io",
+  "https://bsc.publicnode.com",
+]
+
+# HahaChain contract address on BSC mainnet. STILL UNSET on purpose:
+# no HahaChain is deployed yet (2026-12-06). 等部署地址填上即可；
+# the miner refuses to start with 0x0.
+chain_address = "0x0000000000000000000000000000000000000000"
+
+# Private key file: one hex key, with or without 0x, nothing else.
+# chmod 600 this file. The miner never logs or uploads the key.
+key_file = "~/.haha-miner/key.txt"
+
+# Where the prove queue + proof JSON files live.
+data_dir = "~/.haha-miner"
+
+# haha-prove binary (B's prover, hahachain/prover). PATH name or full path.
+haha_prove = "haha-prove"
+
+# Low-memory mode: ON by default (spec SS5.6, prover/lowmem.env.example).
+# Every SP1_WORKER_* = 1, SP1_PROVER=cpu. Turn off only on a 32 GB+
+# machine (see README "hardware").
+lowmem = true
+
+# Prove wins on this machine: true = mine + prove (needs haha-prove
+# and ~15 GB peak RAM, spec SS5.6); false = mine only. An 8 GB home
+# machine MUST set false: wins stay queued in data_dir/proofs and can
+# be proved later on a bigger machine (copy the data dir and run
+# `worker` there), or by anyone else -- HAT still mints to the sealed
+# winner (spec SS6.5), whoever submits the proof.
+prove_enabled = true
+
+# Low process priority: off by default. Set true on a laptop you
+# also use for other work (POSIX: nice 10; Windows: below-normal).
+# Best-effort: a failed priority change never stops the miner.
+# Home laptop (i5-8250U, 4 cores / 8 threads): also set workers = 4
+# below, so half the machine stays free for other work.
+low_priority = false
+
+# Share-search processes: 0 = auto (all CPU cores). On a home laptop
+# leave headroom for the machine itself: i5-8250U (4 cores / 8
+# threads) runs well with workers = 4.
+workers = 0
+
+# Seconds between window polls.
+poll_interval_seconds = 5
+
+# Max submitShare txs per window (1 = first valid share only).
+max_submits_per_window = 1
+
+# How many times a failed proof is retried before it stays "failed".
+prove_max_attempts = 3
+
+# Never pay more than this gas price (gwei). BSC is ~0.05 gwei.
+gas_price_cap_gwei = 1
+
+# Seconds to wait for a tx receipt before giving up on that tick.
+receipt_timeout_seconds = 180

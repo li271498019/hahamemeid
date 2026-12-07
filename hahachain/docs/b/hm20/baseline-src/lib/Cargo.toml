@@ -1,0 +1,10 @@
+[package]
+name = "hahachain-core"
+version = "0.1.0"
+edition = "2021"
+description = "HahaChain game rules + HahaAgent v6 integer inference (bit-exact with HahaAgent.infer) shared by the SP1 guest and the host."
+
+[dependencies]
+alloy-sol-types = { workspace = true }
+alloy-primitives = "1"
+tiny-keccak = { workspace = true }

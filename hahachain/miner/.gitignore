@@ -1,0 +1,7 @@
+# Local miner state: key file, queue, proofs. Never commit.
+miner.toml
+key.txt
+*.key
+.haha-miner/
+__pycache__/
+*.pyc

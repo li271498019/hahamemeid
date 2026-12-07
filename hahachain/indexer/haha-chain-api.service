@@ -1,0 +1,17 @@
+[Unit]
+Description=HahaChain indexer read-only API (spec 15.2 page data)
+After=network-online.target postgresql.service haha-chain-indexer.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=haha
+Group=haha
+EnvironmentFile=/etc/haha/haha-chain-indexer.env
+WorkingDirectory=/opt/haha-chain-indexer
+ExecStart=/usr/bin/python3 /opt/haha-chain-indexer/api.py --port 8788
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

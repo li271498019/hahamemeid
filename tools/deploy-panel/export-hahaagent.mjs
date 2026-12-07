@@ -24,7 +24,7 @@ const outDir = join(__dirname, "public", "agent");
 mkdirSync(outDir, { recursive: true });
 
 // 复制权重 bin（数据合约 runtime code）
-const binSrc = join(ROOT, "hahachain-continued", "weights", "weights-int8.bin");
+const binSrc = join(ROOT, "hahachain", "weights", "weights-int8.bin");
 copyFileSync(binSrc, join(outDir, "weights-int8.bin"));
 const binBytes = readFileSync(binSrc);
 

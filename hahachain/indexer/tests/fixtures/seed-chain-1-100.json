@@ -1,0 +1,411 @@
+{
+  "count": 100,
+  "domainSeed": "0xb53258b5c826dc129d5a87d64c41943a6e8d905911e2de2bdd4b30cac4d9b439",
+  "domainSeedPreimage": "HAHA_CHAIN_SEED_V1",
+  "formula": "seed_1 = GENESIS_SEED = keccak256(\"haha.meme\"); seed_k = keccak256(abi.encode(DOMAIN_SEED, seed_{k-1}, k)) for k >= 2 (abi.encode(bytes32,bytes32,uint256) = 96 bytes)",
+  "genesisSeed": "0x98bd5f74b3de60112d763c48396460a0d4315f4042e28f16b999d79a34f40295",
+  "seeds": [
+    {
+      "height": 1,
+      "seed": "0x98bd5f74b3de60112d763c48396460a0d4315f4042e28f16b999d79a34f40295"
+    },
+    {
+      "height": 2,
+      "seed": "0x42317cfbd6f6aaa09528b566a578f70a2daafc544a4d829de02080066e931d16"
+    },
+    {
+      "height": 3,
+      "seed": "0x5aed3f79efb32973ec170cf7e9477d53b625553f8fe70dc0beb344e6036a6259"
+    },
+    {
+      "height": 4,
+      "seed": "0x914ddc7db532d8d58515a4fd805aa89c1350c29fbc38174a12ce5a261c678056"
+    },
+    {
+      "height": 5,
+      "seed": "0xfe8940c55e4e8eb0e5be7957a63202403931d14301564cf213ab40138cc26a67"
+    },
+    {
+      "height": 6,
+      "seed": "0xc4d629b295b42bb5d7521645e7dcdc08f3dbb865199b383f97e30eed4a2696ff"
+    },
+    {
+      "height": 7,
+      "seed": "0xd76b8dda1f5104db98a8f8ae17a69e0b400c95864c6fbb2089833d3d52995abe"
+    },
+    {
+      "height": 8,
+      "seed": "0x0db48a97cd8d5f056746782e94389bb28af899305e13daac57d73a84fd37b5c9"
+    },
+    {
+      "height": 9,
+      "seed": "0xf18e96e36a5b6f92e03cd64692fbf30318c57c37e31b95ee1e61d3316bb002f5"
+    },
+    {
+      "height": 10,
+      "seed": "0x3f270f4d2ef3bf6fa8b1fd78d1e19033363e9e844a4749638b1804d9d9e65d11"
+    },
+    {
+      "height": 11,
+      "seed": "0x1492863dc20e319f49d6e839e87df1250b193e9ac9b82020bf8d0321cecced7e"
+    },
+    {
+      "height": 12,
+      "seed": "0x5803a8c050e5b17c43feef484cda1c31808e63fe9db2f40f681ae47e5fbf7589"
+    },
+    {
+      "height": 13,
+      "seed": "0x5564d957a243d1bc4f2aedd21671e77744a288b4e295bfeb0e58fa69f52b9b73"
+    },
+    {
+      "height": 14,
+      "seed": "0xe656b529a4c6576ab1f383e24e17bc48d4f415b778efe65500e25760f7f3a16f"
+    },
+    {
+      "height": 15,
+      "seed": "0xd04de1c3c1697b6022a3d04ce98ea1c0041c3441ebb3b3b620ef9d6daa817522"
+    },
+    {
+      "height": 16,
+      "seed": "0xd3d071e05dc1ee753b991bc9b9cd51b15c1bfcffb6e7947f132a8515d218e4c6"
+    },
+    {
+      "height": 17,
+      "seed": "0x36e88bbcf45f62f1b2a27c7e87ede993ca90433cebd5a260fe29e37719d5142e"
+    },
+    {
+      "height": 18,
+      "seed": "0x9dac77f3fdbaae0d9bbd4ad5cc34768c6c60303166a045efad0ed8092a654acf"
+    },
+    {
+      "height": 19,
+      "seed": "0x7081005d89b976ebd1ea052494cfba53d9f78070348b0f6202ee1bfff960fd42"
+    },
+    {
+      "height": 20,
+      "seed": "0xaa4ff824dcbd91e5082cd4731f57217fa729048ddd13331803c6ad788c15ff0b"
+    },
+    {
+      "height": 21,
+      "seed": "0xd4c8ab47d9d4f6f6e9b3353046bff956c90a59ea93f7cd28c808ca4a5566d74d"
+    },
+    {
+      "height": 22,
+      "seed": "0xbb3f0202713ad5c050672b4d2479819452c4d1d41402e5a36f932f6d4d244d4c"
+    },
+    {
+      "height": 23,
+      "seed": "0x0f2954b641df013a7c34e4069b9b78ad6660e771be963fe865c901837200f030"
+    },
+    {
+      "height": 24,
+      "seed": "0x7f51969b689159ccdccdcd0440d18f55d7df0366dd416a279eac77b3ebe1aaf8"
+    },
+    {
+      "height": 25,
+      "seed": "0x8bfeb2fae283fb1a93104bea115253f131fc7b1e404fad985d55d30923442285"
+    },
+    {
+      "height": 26,
+      "seed": "0x746d1d412f93d72b6c486d6c6860bf14a0ca32e5532180aa84df1ec104cb0d2b"
+    },
+    {
+      "height": 27,
+      "seed": "0x33e1eefa723e139f661b01fc5a284236eadf68cb268fe7553af9b0aa4cd559a5"
+    },
+    {
+      "height": 28,
+      "seed": "0xe6bbb7cffa9dc3029b2eb0b684a2150a2a6f887324b48d5ccd567da7406a8523"
+    },
+    {
+      "height": 29,
+      "seed": "0xab289bf7175b24e351fe53960f69c4791054a4e5ae44da8e2d8cd532e939a01a"
+    },
+    {
+      "height": 30,
+      "seed": "0x17e7a44548a53fc4e120cc87018c243b1aa0123b3d81f8b8baee751399546869"
+    },
+    {
+      "height": 31,
+      "seed": "0x0d941e794114fa6a7c58b22ab388bf292ad1948774a994a2dc46a2158be18b43"
+    },
+    {
+      "height": 32,
+      "seed": "0x63bd73752a5a3a3973a8814a9e6ac8951d05474be0849db610eb249dfdff1978"
+    },
+    {
+      "height": 33,
+      "seed": "0x023f77dffca02f88397f12a7c3f73787a413ea9d2edaace32609723cb9f21f54"
+    },
+    {
+      "height": 34,
+      "seed": "0x96b2138e04cd10434f6fb25d5ff96673e25be3833cfd6c6d83cc780c9f3cbe74"
+    },
+    {
+      "height": 35,
+      "seed": "0x2b343f0acac3ff7f8f53a2562fbc38442896bc5798ebf5f9f0444f2d3476b61f"
+    },
+    {
+      "height": 36,
+      "seed": "0xc3ba5f04f997413926f26e2514c71f90d653ab7578f31c3eea2239aed2dbed21"
+    },
+    {
+      "height": 37,
+      "seed": "0x0ac01f0c443e2c6cfcdce0a6271aca2d4282786396f3cf3f5defe8bfe2eeb97b"
+    },
+    {
+      "height": 38,
+      "seed": "0x739a6690e9052de0e650bf9e9f7b10a370ae04415451b4a8e572f8bee04729cd"
+    },
+    {
+      "height": 39,
+      "seed": "0x792042538cdbf4949e75e459e0a67681fd6b353e5653779fb451171a1ec62ede"
+    },
+    {
+      "height": 40,
+      "seed": "0x020319ebf3c277cb9929be408e6c97e2ed60b3ad6d8311f751af61698608fa73"
+    },
+    {
+      "height": 41,
+      "seed": "0x21fb7d0e51be911239b42e9fd1056100520aff70af4dc73a937159539366bbab"
+    },
+    {
+      "height": 42,
+      "seed": "0x542993cf70cd92aa854896e87bd7f76b927aae99d3567b1728f5d2f080cfbec3"
+    },
+    {
+      "height": 43,
+      "seed": "0xb5ef86dd8829552826a32d25b221e90bfce030ee90652667c66f6a4493eae977"
+    },
+    {
+      "height": 44,
+      "seed": "0xfdbc25ffc3b673b9dc97b8fb7c81b07f8483ea2a5738b37400893d9b3ae87ac3"
+    },
+    {
+      "height": 45,
+      "seed": "0x3b448294d0adcaf6d859371a98a83793e05b151adb138b2eda82aa5d85cf7cdd"
+    },
+    {
+      "height": 46,
+      "seed": "0xd3e90b3b6ee5195b524f462097edef18a9857424c3791aa6478bffe57091c2ae"
+    },
+    {
+      "height": 47,
+      "seed": "0xf35989b056adf6ca6da03278f3fe6cc95cec8ec1e71253777d763fcd12b80dc0"
+    },
+    {
+      "height": 48,
+      "seed": "0x0a3afa670ffe12be9e690b87f6e18318661b84a36c863f43aaab0125b4ddfab4"
+    },
+    {
+      "height": 49,
+      "seed": "0xa572293a8cb3d1923d01a09199ec63e19985fcb61b4d530acc96dd84319ac49b"
+    },
+    {
+      "height": 50,
+      "seed": "0x4851c6a632e92747c6751da3facb2c832bb99406cd37058c642fe1cf339ee603"
+    },
+    {
+      "height": 51,
+      "seed": "0x6cd51699c77187b03beb7748fbafc0adcab2ac9230eedbbc0f666a22a39aed90"
+    },
+    {
+      "height": 52,
+      "seed": "0x5b7a13cac2c61114029d9d59b037885a3055644060c7c5133d05abc2c654180d"
+    },
+    {
+      "height": 53,
+      "seed": "0xd06fbb16eee16134bf6d8cc9bee209d21aecf4e82cce59bf70f766c576525c5c"
+    },
+    {
+      "height": 54,
+      "seed": "0xb651f179b632f7d105a93a91bd3e9b5cd40761f8d539af433cad63d0d4939249"
+    },
+    {
+      "height": 55,
+      "seed": "0xedb0883381e4dcdac09f24dd6c38cc771f4ffefbb3d4d0d6b037f7b81517e5ac"
+    },
+    {
+      "height": 56,
+      "seed": "0x65e2dcf492f6ba508a44e979ee2c7d57d461c9964aa52991795e5274d7e5e9f7"
+    },
+    {
+      "height": 57,
+      "seed": "0x23f7e3ce25234edcb71fb21a4109950cc9e8615983c8806227b3094ae404972c"
+    },
+    {
+      "height": 58,
+      "seed": "0xcb2d38f92f10adae7532a9fb557a6583691c307ad88d54c77d7c45d78d9e3498"
+    },
+    {
+      "height": 59,
+      "seed": "0x8abf66f2e5b6304461f048226f04dcccb23b88e529f13ac00d582778a769d926"
+    },
+    {
+      "height": 60,
+      "seed": "0xd38a0b3340b33671e26640dd7722e12d25ad68a6caaf26880b290a47b99c17f4"
+    },
+    {
+      "height": 61,
+      "seed": "0xdc3dfd5f2bef26d7efd1581b0ec041719f8561cc09618af4b4354dbb571c3b7b"
+    },
+    {
+      "height": 62,
+      "seed": "0x22003b2b3acbba9d46a6dc22fc3fc7a1de7ac9c619ce345aee32e74f7b446f31"
+    },
+    {
+      "height": 63,
+      "seed": "0xd2c33149c1406ba989171d994281112ea084010db62a393e1895bf1569f09915"
+    },
+    {
+      "height": 64,
+      "seed": "0x9d27f094f14c8087f90800160ed4143ee3c95fb45e813d6892c1442ab5c38821"
+    },
+    {
+      "height": 65,
+      "seed": "0xf8c39b75b44fadee491b861dda83374dbe8c8358d166f466f17a9098188610a6"
+    },
+    {
+      "height": 66,
+      "seed": "0x404a3e3c17dbf4782786b3f1b38aacdd5444a979d38d41e75a14f9d11cabb2dc"
+    },
+    {
+      "height": 67,
+      "seed": "0x83551546cab53866ec09437f2f703f28758a8ee043b9aa1e5b20e4ffc6637c5f"
+    },
+    {
+      "height": 68,
+      "seed": "0xfa85345abe18bdaa898b8f4035bebb85a085c9afeaea5aa98644410fc4b47ac5"
+    },
+    {
+      "height": 69,
+      "seed": "0x42af1a39ab3777d0aed48c8c7d2fca8929ebfc12b8c34ac72ef1cbb165688189"
+    },
+    {
+      "height": 70,
+      "seed": "0x3f1807162dca338136bdd1b3096a6580bbe62ed0a63b290340da8e2c7efaec7e"
+    },
+    {
+      "height": 71,
+      "seed": "0x95c16b53fd86f995fccc97c14bcb52bb9e645bfc8f4dcf32b3e3cd943fb8fce8"
+    },
+    {
+      "height": 72,
+      "seed": "0xa8c1d0ae3a5eee32329aa50ac63e10caa93e6021da17a5a844ea8da9e3c4d10c"
+    },
+    {
+      "height": 73,
+      "seed": "0x4da10f8dfa44e96f2e3232442b4d4814f206d951ee3b086357b34c7401806032"
+    },
+    {
+      "height": 74,
+      "seed": "0xa4c174b5bb1fb3f04309a6a09e6b1d3ebf845f7892c59ce9154b7f80341192aa"
+    },
+    {
+      "height": 75,
+      "seed": "0x3d9685f60ae4589e4b0360f076f3ef89ee1d9cad98e5a83606384af6c2d736ee"
+    },
+    {
+      "height": 76,
+      "seed": "0xbbb94a59ff640b9a6c69a97d7ae968ada69081e48b052f012603757b540f8d55"
+    },
+    {
+      "height": 77,
+      "seed": "0x527cc52aac137f1f6f34a0e2b72f6b866463040d668f30924b9a4b2fe45ec638"
+    },
+    {
+      "height": 78,
+      "seed": "0x7fed76c1749fe315219ac4af95a79d1254656ccc2e27b197fa51812da2e8ba5a"
+    },
+    {
+      "height": 79,
+      "seed": "0xa3df1fd3de48da42da478dcd5407880c187fad0677d7be1a580dce57ae74352f"
+    },
+    {
+      "height": 80,
+      "seed": "0x6998ca8444fb06e9f267592a927e91c527e7c9aab275492b8bd0f47a30433880"
+    },
+    {
+      "height": 81,
+      "seed": "0x701dc078bd49dd60086fbdc360b8333a44566faa6c77d6c0858a1f2190578523"
+    },
+    {
+      "height": 82,
+      "seed": "0x57e06063285994115e4a078110903eb19a30c9371b0dd7c5dd12f5d4b3246233"
+    },
+    {
+      "height": 83,
+      "seed": "0xab57b4adbf45b9ca9c2a1049a5b2b4dcd719238f4c257fccc8003642175e5f1c"
+    },
+    {
+      "height": 84,
+      "seed": "0x70cacdb5a42752e7756f2b3509224d739717dfa7028652646761600090a2fa07"
+    },
+    {
+      "height": 85,
+      "seed": "0x25dcd30929cf29434a08cbfccd59e66011e72502f626ecbfaecccc02ba82a8aa"
+    },
+    {
+      "height": 86,
+      "seed": "0xf7080eae67aa6a991eca03762833a5d34bc141d45b4e038016814265985f35bf"
+    },
+    {
+      "height": 87,
+      "seed": "0x83d64fb12a5dd493ebc5352f684e97e6971c7491fa5de043359aad66f4155a81"
+    },
+    {
+      "height": 88,
+      "seed": "0x8554755699861c15b541088a41cd0d76cff721f6a2585727426dd6754828c078"
+    },
+    {
+      "height": 89,
+      "seed": "0x51d88567aeae23792337ebcadb0976cd183584e580886419cc9d80c1373074c7"
+    },
+    {
+      "height": 90,
+      "seed": "0x282a79e080216a6baf278f9c8f86dadeef8cbb2077ef4ee9e69d3b098ecfd55b"
+    },
+    {
+      "height": 91,
+      "seed": "0x63801634e91403e2a035c37d9b94a2c1819cd6d86c7c105d2a85fa645fe8e20a"
+    },
+    {
+      "height": 92,
+      "seed": "0xf96e7b317b8eefa5282d8034214f4becb0ddd39bfc5c1832b9dcc4fffc511f2e"
+    },
+    {
+      "height": 93,
+      "seed": "0x64a269583cd501730f16082cd1be7286f38201046e2a28076c4f455f2e368bad"
+    },
+    {
+      "height": 94,
+      "seed": "0x2bd6b30c86b0d9d8e700fe469810e1b4cace8429652afe748aa9b3d6f6179c64"
+    },
+    {
+      "height": 95,
+      "seed": "0x567c3e47a6d7b94365ff815037cc10b4cba2deecc747c2cc62fc1cf14a568a43"
+    },
+    {
+      "height": 96,
+      "seed": "0x14ba7c34f688e24beefa07782f782c9371d5baae4f8a36ff60982a2b28190a15"
+    },
+    {
+      "height": 97,
+      "seed": "0xa79d9c8f0d8605a2df00d5c2f3c5ba98960a5b200ea7fd6611b7618769de014f"
+    },
+    {
+      "height": 98,
+      "seed": "0x91237885c8fbe11d559b216fec41e70373afddbee08e6d6169dcfc351d8b48cd"
+    },
+    {
+      "height": 99,
+      "seed": "0x5bbf5dd74cd7ffe36abcc6ca88d01fa9d1ec04b32a9f166487d177fd4c3ddc55"
+    },
+    {
+      "height": 100,
+      "seed": "0x8f0311526bc3bb1bb8728c0d31c741d5cc1f10111b3f9ab38f50aa4ee2ac8200"
+    }
+  ],
+  "spec": "HAHA_CHAIN_SPEC v1.2 §4.1 / §13.6",
+  "version": 1
+}

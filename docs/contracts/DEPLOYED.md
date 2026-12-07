@@ -111,23 +111,48 @@
 
 ## 7. 回执文件
 
-完整机器可读回执：`deployment-56.json`（含全部交易哈希、区块、验证状态）。
+完整机器可读回执：`deployment-56.json`（含全部交易哈希、区块、验证状态）。上面第 1–6 节只覆盖 2026-11-21 的 haha id 合约。下面两节是后来部署的链上模型。
 
-## 8. Haha Dog（BSC 主网）
+## 8. Haha Dog / Haha AI（BSC 主网）
 
-Haha AI 的链上模型与 Haha Dog NFT 于主网另一次部署，不属于上面的 haha id 合约组。四个合约不可升级、无管理员。规格见 `haha-dog/SPEC.md`。
+Haha AI 的链上模型和 Haha Dog NFT 是另一次部署，不属于上面的 haha id 合约组。四个合约不可升级，没有管理员。规格在 `haha-dog/SPEC.md`。页面是 https://haha.meme/ai 。
 
 | 合约 | 地址 |
 | --- | --- |
 | HahaDogModel | `0x3277990797Ed8B15B3674ee0C557011F5a1eCCC9` |
 | HahaDogRenderer | `0xCA760D9D3E76DcDC7AC6bcc55D53346b8a2c107E` |
-| HahaDog | `0x26f88A5db4925e9aFa35B1096FdD6DBa09f056c6` |
+| HahaDog（NFT） | `0x26f88A5db4925e9aFa35B1096FdD6DBa09f056c6` |
 | HahaDogMarket | `0xD7F5502Bd7a52E17959bF4b7F1180f6e3611fd49` |
 
-权重文件 `haha-ai/weights-int8.json`（与 `haha-dog/model/weights-int8.json` 字节相同）的 keccak256：
+| 项 | 值 |
+| --- | --- |
+| 链 | BSC 主网，chainId 56 |
+| 结构 | 8→64→32→224 int8 MLP，生成 16×16 像素狗 |
+| 开始时间 | 2026-11-28 10:47:48（UTC+8），即 2026-11-28 02:47:48Z |
+| 部署区块 | 136153154（skill.md 记录的 HahaDog 部署区块） |
+| 权重文件 keccak256 | `0x1d2239644b5273c4f1925c489d32900a564262bce6597f94a929489cfbe58078`（`haha-ai/weights-int8.json`，与 `haha-dog/model/weights-int8.json` 字节相同） |
+| `MODEL_DATA_HASH()` | `0x72f92c628a64bc0d5652d285c6789fa0f84cb462d328604cf3dcff224704f8da`（selector `0x5e3b773d`） |
 
-`0x1d2239644b5273c4f1925c489d32900a564262bce6597f94a929489cfbe58078`
+2026-12-07 对公开 BSC RPC 的 `eth_call`：`MODEL_DATA_HASH()` 返回上表的哈希。
 
-链上 `HahaDogModel.MODEL_DATA_HASH()`：
+## 9. HahaAgent 模型（BSC 主网，v6）
 
-`0x72f92c628a64bc0d5652d285c6789fa0f84cb462d328604cf3dcff224704f8da`
+这是链上贪吃蛇 AI，不是 ERC-8004 身份合约 `HahaAgentIdentity`。只有读接口。页面是 https://haha.meme/hahaagent.html 。训练工程在 `HahaAgent/`。合约源码在 `src/hahachain/HahaAgent.sol`。
+
+| 项 | 值 |
+| --- | --- |
+| 链 | BSC 主网，chainId 56 |
+| 逻辑合约 HahaAgent | `0x5EbfAAB62168C4349391ba8c3285320A906dD026` |
+| 权重合约 HahaAgentWeights（SSTORE2） | `0x122d18B815008B8743CaFBC769d037B1a240320A` |
+| modelHash | `0xd7751bf5d8dba193f4c13bd6740d05cfb11987ef60550be67cc6756c21276550` |
+| 结构 | 153→96→56→4，int8，20,444 个参数，权重 20,936 字节 |
+| `modelHash()` | selector `0x1b2ccc09` |
+| `weights()` | selector `0xc649f040` |
+| `infer(bytes)` | selector `0x67e950a8`，输入 153 字节，返回 4 个 int256，只读 `eth_call` |
+| 站点记录的上线日 | 2026-12-01（`web/site/how.html` 时间线） |
+
+权重合约的运行时代码就是权重字节。逻辑合约构造时要求 `keccak256(权重代码) == modelHash`，并且代码长度是 20,936 字节。
+
+2026-12-07 对公开 BSC RPC 的 `eth_call`：`modelHash()` 返回上表的 modelHash，`weights()` 返回上表的权重合约。本文件没有单独的部署交易哈希；核对以 BscScan 代码页和上面的 `eth_call` 为准。
+
+HahaChain 协议 v1.2（`hahachain/`）使用这个已部署的模型，但协议合约本身没有部署。不要把本节读成 HahaChain 已上线。

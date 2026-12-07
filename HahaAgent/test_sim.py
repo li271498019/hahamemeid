@@ -1,6 +1,10 @@
 """Rule locks, determinism, and int8 forward agreement."""
 from __future__ import annotations
 
+import json
+import os
+from concurrent.futures import ProcessPoolExecutor
+
 import numpy as np
 
 from expert import Expert
@@ -23,6 +27,7 @@ from rules import (
     PACE_STEPS_PER_SEC,
     PARAMS,
     SPAWN_ZONE,
+    Result,
     apply,
     board_bytes,
     canonical_bytes,
@@ -34,6 +39,8 @@ from rules import (
     new_game,
     obstacle_count,
     play,
+    rebuild_grid,
+    result_hash,
     tagged,
 )
 
@@ -278,6 +285,188 @@ def test_chain_body_and_state_root():
         pass
 
 
+# ---------------------------------------------------------------------------
+# Stepwise regression (spec section 3.1 / Q14, L approved 2026-12-05).
+#
+# play() used to fast-forward when (snake, food, score) repeated. That key
+# omits dry_steps and last_rel (model inputs 151/152), so the same key can
+# recur with different model inputs and different subsequent play. The
+# fast-forward is gone; these tests lock the stepwise semantics in.
+# ---------------------------------------------------------------------------
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TAG_V2 = b"haha-greedy-dog-test-v2"
+
+
+def _seed_v2(i: int) -> bytes:
+    return keccak256(TAG_V2 + int(i).to_bytes(32, "big"))
+
+
+def _v6_model() -> IntModel:
+    wpath = os.path.join(HERE, "weights", "weights-int8.json")
+    return IntModel(json.load(open(wpath, encoding="utf-8")))
+
+
+def _play_fast_forward(seed: bytes, decide, limit: int = MAX_STEPS) -> Result:
+    """Faithful re-implementation of the pre-fix play(detect_loop=True).
+
+    Kept here ONLY so the regression tests can prove the old semantics
+    differed (spec 3.1). It fast-forwards on a repeated
+    (snake, food, score) to the exact state at `limit` and records
+    CLEARED + repeated. Do NOT use it for real games.
+    """
+    st = new_game(seed)
+    obs = np.empty(IN_DIM, np.int64)
+    seen: dict[tuple, int] = {}
+    snaps: list[tuple] = []
+    while st.steps < limit:
+        token = (tuple(st.snake), st.food, st.score)
+        prev = seen.get(token)
+        if prev is not None:
+            period = st.steps - prev
+            offset = (limit - prev) % period
+            snap = snaps[prev + offset]
+            snake, food, food_k, score, dry_steps, last_rel = snap
+            st.snake = list(snake)
+            st.food = food
+            st.food_k = food_k
+            st.score = score
+            st.steps = limit
+            st.outcome = CLEARED
+            st.fatal = 255
+            st.repeated = True
+            st.dry_steps = dry_steps
+            st.last_rel = last_rel
+            rebuild_grid(st)
+            break
+        seen[token] = st.steps
+        snaps.append((token[0], st.food, st.food_k, st.score, st.dry_steps, st.last_rel))
+        encode(st, obs)
+        action = decide(st, obs)
+        if action is None:
+            action = 0
+        if apply(st, int(action)):
+            break
+    else:
+        st.outcome = CLEARED
+        st.fatal = 255
+    if len(st.snake) != 3 + st.score:
+        raise RuntimeError("length != 3 + score")
+    board = board_bytes(st)
+    digest = result_hash(st, board)
+    return Result(st, board, digest)
+
+
+def test_stepwise_seed_230():
+    """Spec 3.1: seed #230 stepwise dies at step 283 on an obstacle,
+    score 8. The old fast-forward wrongly reported it cleared, score 7."""
+    model = _v6_model()
+    seed = _seed_v2(230)
+    r = play(seed, model.decide)
+    assert r.outcome == DEATH_OBSTACLE
+    assert r.steps == 283
+    assert r.score == 8
+    assert r.repeated is False
+    assert r.board[r.snake[0]] == 5
+    # The old semantics really did differ on this seed (the bug).
+    ff = _play_fast_forward(seed, model.decide)
+    assert ff.outcome == CLEARED
+    assert ff.steps == 12600
+    assert ff.score == 7
+    assert ff.repeated is True
+
+
+def test_stepwise_seed_84_board_hash_differs_from_fast_forward():
+    """Spec 3.1: seed #84 clears under both semantics, but the final
+    board hash differs - the fast-forward jumped to a different board."""
+    model = _v6_model()
+    seed = _seed_v2(84)
+    r = play(seed, model.decide)
+    ff = _play_fast_forward(seed, model.decide)
+    assert r.outcome == CLEARED == ff.outcome
+    assert r.steps == 12600 == ff.steps
+    assert r.score == 12  # agrees with the literal1000 baseline row
+    assert r.repeated is False
+    assert ff.repeated is True
+    assert r.result_hash != ff.result_hash
+    assert r.board != ff.board
+
+
+# Spec 3.1 / Q14: the 10 seeds whose results differ between the old
+# fast-forward semantics and stepwise execution (B's equivalence
+# vectors, loopDisagreeSeeds). Pinned by seed as
+# (score, steps, outcome); outcome 2 = obstacle, 4 = cleared.
+LOOP_DISAGREE_SEEDS = {
+    84: (12, 12600, 4),
+    230: (8, 283, 2),
+    402: (2, 250, 2),
+    498: (1, 12600, 4),
+    604: (9, 372, 2),
+    638: (7, 12600, 4),
+    682: (3, 12600, 4),
+    713: (17, 724, 2),
+    899: (8, 202, 2),
+    925: (16, 12600, 4),
+}
+
+
+def test_loop_disagree_seeds():
+    """Spec 3.1: all 10 loop-disagree seeds play stepwise to their
+    pinned rows, never repeat, and differ from the old fast-forward,
+    which reported every one of them cleared at step 12600."""
+    model = _v6_model()
+    for i, (score, steps, outcome) in LOOP_DISAGREE_SEEDS.items():
+        seed = _seed_v2(i)
+        r = play(seed, model.decide)
+        assert (r.score, r.steps, r.outcome) == (score, steps, outcome), i
+        assert r.repeated is False, i
+        ff = _play_fast_forward(seed, model.decide)
+        assert ff.outcome == CLEARED, i
+        assert ff.steps == 12600, i
+        assert ff.repeated is True, i
+        if outcome == CLEARED:
+            assert ff.result_hash != r.result_hash, i
+            assert ff.board != r.board, i
+        else:
+            assert (ff.score, ff.steps) != (score, steps), i
+
+
+def _literal1000_job(payload):
+    s, wdict = payload
+    model = IntModel(wdict)
+    r = play(s, model.decide)
+    return (r.score, r.steps, r.outcome, bool(r.repeated))
+
+
+def test_literal1000_baseline():
+    """Spec 3.1: a stepwise 1,000-seed run (test-v2 tag) must reproduce
+    hahachain/docs/measurements/literal1000.json exactly, row by row.
+
+    Opt-in: the __main__ runner only calls this when HAHA_RUN_LITERAL1000=1,
+    because a full 1,000-game run takes ~12 min and is too heavy for the
+    daily regression. Run it on demand with:
+        HAHA_RUN_LITERAL1000=1 python test_sim.py
+    """
+    wpath = os.path.join(HERE, "weights", "weights-int8.json")
+    basepath = os.path.join(
+        HERE, "..", "hahachain", "docs", "measurements", "literal1000.json"
+    )
+    wdict = json.load(open(wpath, encoding="utf-8"))
+    baseline = json.load(open(basepath, encoding="utf-8"))
+    seeds = [_seed_v2(i) for i in range(1000)]
+    with ProcessPoolExecutor(max_workers=4) as ex:
+        rows = list(ex.map(_literal1000_job, [(s, wdict) for s in seeds], chunksize=1))
+    assert all(rep is False for _sc, _st, _oc, rep in rows)
+    got = [[i, sc, st, oc] for i, (sc, st, oc, _rep) in enumerate(rows)]
+    assert got == baseline["rows"]
+    summary = baseline["summary"]
+    assert summary["n"] == 1000
+    assert summary["mean_steps"] == 1100.73
+    assert summary["mean_score"] == 42.133
+    assert summary["sum_steps"] == 1100730
+    assert summary["outcomes"] == {"3": 657, "2": 330, "4": 5, "1": 8}
+
+
 if __name__ == "__main__":
     test_constants()
     test_keccak_empty()
@@ -290,4 +479,15 @@ if __name__ == "__main__":
     test_int_forward_matches_and_roundtrips()
     test_params_formula()
     test_chain_body_and_state_root()
+    test_stepwise_seed_230()
+    test_stepwise_seed_84_board_hash_differs_from_fast_forward()
+    test_loop_disagree_seeds()
+    # The 1,000-game baseline takes ~12 min; it is opt-in so the daily
+    # regression stays fast. Run it on demand with:
+    #     HAHA_RUN_LITERAL1000=1 python test_sim.py
+    if os.environ.get("HAHA_RUN_LITERAL1000") == "1":
+        test_literal1000_baseline()
+    else:
+        print("skip test_literal1000_baseline "
+              "(set HAHA_RUN_LITERAL1000=1 to run the 1,000-game baseline)")
     print("ok")

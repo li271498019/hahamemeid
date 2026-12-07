@@ -12,7 +12,7 @@ contract DeployHahaAgent is Script {
 
     function run() external returns (HahaAgent agent, address weightsData) {
         uint256 pk = vm.envUint("DEPLOYER_PK");
-        bytes memory bin = vm.readFileBinary("hahachain-continued/weights/weights-int8.bin");
+        bytes memory bin = vm.readFileBinary("hahachain/weights/weights-int8.bin");
         require(keccak256(bin) == MODEL_HASH, "weights bin hash mismatch");
 
         vm.startBroadcast(pk);

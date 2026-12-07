@@ -1,0 +1,4 @@
+{"cycles":279483239,"cycles_per_step":153477.89071938494,"exec_seconds":10.251556298,"gameHash":"0x5b6d5ccec81f5278c422c7d7b4633e1f90cf4952b208f7717e4b15fb944e3175","height":1,"outcome":3,"pv_bytes":1504,"pv_equal_native":true,"score":66,"steps":1821}
+{"cycle_tracker":[{"cycles":958608,"name":"apply","per_step":526.4184514003294},{"cycles":90622978,"name":"encode","per_step":49765.50137287205},{"cycles":185443732,"name":"logits","per_step":101836.20647995606}],"height":1}
+{"cycles":121708506,"cycles_per_step":153285.27204030225,"exec_seconds":4.326250136,"gameHash":"0x3325b06b90ea7fb72d316d5aca2585003c97f29c8a9eeb8888ea0357a85e248e","height":2,"outcome":3,"pv_bytes":1184,"pv_equal_native":true,"score":32,"steps":794}
+{"cycle_tracker":[{"cycles":424055,"name":"apply","per_step":534.0743073047859},{"cycles":39373201,"name":"encode","per_step":49588.41435768262},{"cycles":80426435,"name":"logits","per_step":101292.73929471032}],"height":2}

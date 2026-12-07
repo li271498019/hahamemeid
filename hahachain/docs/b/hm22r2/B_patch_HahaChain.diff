@@ -1,0 +1,25 @@
+--- p184/hahachain/contracts/src/HahaChain.sol	2026-12-05 19:28:02.871546781 +0800
++++ p184x/hahachain/contracts/src/HahaChain.sol	2026-12-05 19:34:04.508625271 +0800
+@@ -251,11 +251,11 @@
+         end = w.end + uint64(extension * WINDOW_BLOCKS);
+         target = w.shareTarget;
+         for (uint256 i; i < extension; ++i) {
+-            target = target * 4;
+-            if (target > MAX_TARGET) {
++            if (target > MAX_TARGET / 4) {
+                 target = MAX_TARGET;
+                 break;
+             }
++            target = target * 4;
+         }
+     }
+ 
+@@ -288,6 +288,8 @@
+         // `_effectiveWindow` returns the nominal end, so the guard below is stable.
+         if (w.shareCount == 0 && block.number >= w.end) {
+             w.extended = true;
++            w.end = end;
++            w.shareTarget = target;
+             emit WindowExtended(w.height, end, target);
+         }
+ 

@@ -1,0 +1,44 @@
+2026-12-05T07:38:44.453363Z  INFO initializing cpu prover
+setup 2.5s, programVkey 0x002bda8985ecbcab43e991a60c567a44e6eb85314ef49807268e6eed85d1d432
+height 3 steps 1054 score 50 outcome 2
+2026-12-05T07:39:19.044830Z  INFO public_value_stream: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 56, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 192, 222, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 125, 59, 136, 178, 246, 34, 108, 179, 146, 130, 42, 229, 168, 28, 231, 31, 225, 28, 165, 29, 160, 107, 168, 246, 153, 130, 37, 160, 234, 53, 200, 32, 132, 140, 129, 15, 90, 49, 37, 135, 222, 227, 186, 169, 103, 238, 120, 199, 196, 119, 140, 176, 18, 9, 67, 30, 192, 103, 139, 198, 47, 223, 172, 68, 215, 117, 27, 245, 216, 219, 161, 147, 244, 193, 59, 214, 116, 13, 5, 207, 177, 25, 135, 239, 96, 85, 11, 230, 124, 198, 117, 108, 33, 39, 101, 80, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 56, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 53, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 30, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 119, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 160, 122, 42, 26, 160, 175, 127, 76, 252, 91, 215, 98, 112, 175, 5, 123, 25, 61, 31, 15, 31, 199, 48, 105, 192, 192, 16, 54, 232, 149, 206, 142, 90, 240, 134, 142, 90, 189, 13, 136, 92, 41, 196, 189, 61, 221, 140, 147, 61, 197, 48, 96, 194, 164, 106, 57, 150, 54, 97, 134, 147, 13, 200, 11, 196, 230, 76, 153, 194, 36, 50, 215, 82, 56, 85, 117, 88, 141, 72, 237, 228, 242, 85, 47, 172, 132, 142, 78, 12, 254, 115, 82, 85, 25, 125, 198, 72, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 28, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 152, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 106, 31, 31, 30, 31, 30, 30, 29, 30, 29, 29, 28, 29, 28, 28, 27, 28, 27, 27, 26, 27, 26, 26, 26, 25, 26, 24, 25, 24, 25, 23, 25, 22, 24, 22, 24, 21, 24, 20, 24, 19, 24, 18, 24, 17, 24, 16, 24, 15, 24, 14, 24, 13, 24, 12, 24, 11, 24, 10, 24, 9, 23, 9, 23, 8, 23, 7, 22, 7, 22, 6, 21, 6, 21, 5, 20, 5, 20, 4, 19, 4, 19, 3, 18, 3, 17, 3, 17, 4, 17, 5, 18, 5, 18, 6, 18, 7, 17, 7, 16, 7, 15, 7, 14, 7, 14, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 8, 60, 192, 195, 193, 170, 102, 170, 106, 170, 106, 64, 12, 0, 3, 3, 51, 15, 240, 102, 170, 170, 170, 90, 207, 5, 85, 17, 86, 170, 170, 240, 5, 21, 81, 0, 21, 63, 207, 48, 195, 195, 234, 170, 170, 169, 106, 81, 17, 17, 0, 4, 90, 170, 170, 170, 170, 250, 144, 80, 3, 0, 0, 0, 0, 22, 170, 174, 239, 255, 255, 255, 63, 204, 63, 255, 195, 1, 0, 5, 86, 149, 85, 89, 85, 85, 85, 89, 174, 255, 207, 250, 195, 48, 0, 255, 250, 250, 254, 85, 85, 85, 85, 89, 69, 170, 234, 170, 170, 170, 175, 48, 48, 0, 0, 243, 51, 252, 3, 250, 106, 91, 255, 252, 255, 204, 250, 170, 165, 106, 165, 81, 86, 80, 0, 63, 4, 0, 0, 251, 239, 233, 170, 170, 105, 0, 64, 17, 5, 101, 102, 86, 102, 90, 149, 107, 255, 255, 62, 192, 16, 80, 65, 85, 1, 70, 170, 187, 170, 239, 191, 255, 252, 251, 192, 16, 4, 80, 85, 85, 81, 21, 171, 239, 174, 238, 174, 255, 255, 190, 239, 171, 192, 0, 3, 48, 58, 169, 187, 170, 165, 106, 85, 85, 89, 86, 85, 111, 255, 63, 207, 255, 188, 192, 0, 0, 0, 4, 48, 1, 85, 85, 85, 85, 85, 85, 86, 175, 170, 187, 234, 187, 187, 187, 190, 186, 171, 240, 192, 15, 59, 186, 239, 234, 192, 0, 0, 68, 81, 5, 21, 17, 84, 48, 89, 153, 154, 106, 170, 170, 166, 154, 153, 153, 144, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+2026-12-05T07:39:19.931822Z  INFO execute_program: close time.busy=1.65ms time.idle=1.03s
+2026-12-05T07:39:19.931950Z  INFO starting proof generation mode=Compressed
+2026-12-05T07:39:34.453267Z  WARN Memory usage is high: 87.22%, we recommend using the prover network
+2026-12-05T07:39:44.463344Z  WARN Memory usage is high: 98.04%, we recommend using the prover network
+2026-12-05T07:39:54.471713Z  WARN Memory usage is high: 97.81%, we recommend using the prover network
+2026-12-05T07:40:04.472101Z  WARN Memory usage is high: 97.82%, we recommend using the prover network
+2026-12-05T07:40:14.472650Z  WARN Memory usage is high: 97.69%, we recommend using the prover network
+2026-12-05T07:40:24.474828Z  WARN Memory usage is high: 98.07%, we recommend using the prover network
+2026-12-05T07:40:34.520338Z  WARN Memory usage is high: 98.23%, we recommend using the prover network
+2026-12-05T07:40:44.560666Z  WARN Memory usage is high: 90.25%, we recommend using the prover network
+2026-12-05T07:41:24.564378Z  WARN Memory usage is high: 97.44%, we recommend using the prover network
+2026-12-05T07:41:34.600857Z  WARN Memory usage is high: 98.31%, we recommend using the prover network
+2026-12-05T07:42:44.657132Z  WARN Memory usage is high: 80.25%, we recommend using the prover network
+2026-12-05T07:42:54.657421Z  WARN Memory usage is high: 81.32%, we recommend using the prover network
+2026-12-05T07:43:04.657619Z  WARN Memory usage is high: 81.36%, we recommend using the prover network
+2026-12-05T07:43:14.667624Z  WARN Memory usage is high: 98.16%, we recommend using the prover network
+2026-12-05T07:43:24.687559Z  WARN Memory usage is high: 97.95%, we recommend using the prover network
+2026-12-05T07:43:34.690745Z  WARN Memory usage is high: 88.18%, we recommend using the prover network
+2026-12-05T07:44:04.692337Z  WARN Memory usage is high: 88.94%, we recommend using the prover network
+2026-12-05T07:50:58.810258Z  WARN Memory usage is high: 98.23%, we recommend using the prover network
+2026-12-05T07:51:08.824733Z  WARN Memory usage is high: 97.80%, we recommend using the prover network
+2026-12-05T07:51:18.831081Z  WARN Memory usage is high: 98.22%, we recommend using the prover network
+2026-12-05T07:51:28.837827Z  WARN Memory usage is high: 98.22%, we recommend using the prover network
+2026-12-05T07:53:18.865160Z  WARN Memory usage is high: 88.91%, we recommend using the prover network
+2026-12-05T07:53:28.877028Z  WARN Memory usage is high: 98.24%, we recommend using the prover network
+2026-12-05T07:53:38.883160Z  WARN Memory usage is high: 98.13%, we recommend using the prover network
+2026-12-05T07:53:48.886655Z  WARN Memory usage is high: 92.13%, we recommend using the prover network
+2026-12-05T07:54:28.888758Z  WARN Memory usage is high: 98.10%, we recommend using the prover network
+2026-12-05T07:54:38.897517Z  WARN Memory usage is high: 98.21%, we recommend using the prover network
+2026-12-05T07:54:48.915759Z  WARN Memory usage is high: 98.29%, we recommend using the prover network
+2026-12-05T07:56:18.925580Z  WARN Memory usage is high: 80.10%, we recommend using the prover network
+2026-12-05T07:56:28.932705Z  WARN Memory usage is high: 98.20%, we recommend using the prover network
+2026-12-05T07:56:38.937660Z  WARN Memory usage is high: 97.97%, we recommend using the prover network
+2026-12-05T07:56:48.941094Z  WARN Memory usage is high: 97.70%, we recommend using the prover network
+2026-12-05T07:57:39.646057Z  WARN Memory usage is high: 86.82%, we recommend using the prover network
+2026-12-05T08:01:31.878941Z  WARN Memory usage is high: 84.32%, we recommend using the prover network
+2026-12-05T08:01:41.906929Z  WARN Memory usage is high: 98.16%, we recommend using the prover network
+2026-12-05T08:01:51.929688Z  WARN Memory usage is high: 98.18%, we recommend using the prover network
+2026-12-05T08:02:01.945849Z  WARN Memory usage is high: 98.13%, we recommend using the prover network
+2026-12-05T08:02:12.172883Z  WARN Memory usage is high: 90.17%, we recommend using the prover network

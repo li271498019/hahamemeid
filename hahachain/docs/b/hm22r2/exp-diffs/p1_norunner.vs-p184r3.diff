@@ -1,0 +1,89 @@
+diff -ruN p184r3/hahachain/contracts/src/HahaChain.sol exp_p1_norunner/hahachain/contracts/src/HahaChain.sol
+--- p184r3/src/HahaChain.sol	2026-12-05 20:37:41.043038029 +0800
++++ exp_p1_norunner/src/HahaChain.sol	2026-12-05 20:43:51.396046106 +0800
+@@ -48,10 +48,7 @@
+ /// @notice The HahaChainRunner (optional hardcore mode). May be address(0).
+ interface IHahaChainRunner {
+     /// @dev Returns the completed game result for `height`, or reverts RunnerNotDone.
+-    function result(uint256 height)
+-        external
+-        view
+-        returns (HahaDecode.PublicValues memory pv, HahaDecode.ExtraStats memory stats);
++    function resultBytes(uint256 height) external view returns (bytes memory);
+ }
+ 
+ /// @title HahaChain
+@@ -371,15 +368,25 @@
+     // ================= Finalize (ZK proof) =================
+ 
+     function finalize(uint256 height, bytes calldata publicValues, bytes calldata proof) external nonReentrant {
++        (HahaDecode.PublicValues memory pv, HahaDecode.ExtraStats memory stats, bytes32 gHash) = _decodeAndCheck(height, publicValues);
++        SP1_VERIFIER.verifyProof(PROGRAM_VKEY, publicValues, proof);
++        _seal(height, gHash, pv, stats, T.MODE_ZK, msg.sender);
++    }
++
++    function finalizeFromRunner(uint256 height) external nonReentrant { revert(); }
++
++    function _decodeAndCheck(uint256 height, bytes memory publicValues)
++        internal
++        view
++        returns (HahaDecode.PublicValues memory pv, HahaDecode.ExtraStats memory stats, bytes32 gHash)
++    {
+         Window storage w = _window;
+         if (height != w.height) revert WrongHeight();
+         if (w.shareCount == 0) revert NoShares();
+         (uint64 end,) = _effectiveWindow();
+         if (block.number < end) revert WindowNotEnded();
+         if (_headers[height].blockHash != bytes32(0)) revert AlreadySealed(height);
+-
+-        (HahaDecode.PublicValues memory pv, HahaDecode.ExtraStats memory stats) =
+-            HahaDecode.decodePublicValues(publicValues);
++        (pv, stats) = HahaDecode.decodePublicValues(publicValues);
+ 
+         // ---- Cheap checks first (section 5.3 step 2) ----
+         if (pv.version != 1) revert BadVersion();
+@@ -408,43 +415,9 @@
+         if (keccak256(pv.actionsPacked) != pv.actionsHash) revert BadActions();
+ 
+         // ---- Independently recompute gameHash (section 4.1) and compare ----
+-        bytes32 gHash = _computeGameHash(height, pv);
+-        if (gHash != pv.gameHash) revert BadGameHash();
+-
+-        // ---- Verify the proof (section 5.3 step 3) ----
+-        // The real SP1 verifier has no return value and reverts on failure; a require on a
+-        // returned bool would decode empty return data and revert every valid proof.
+-        SP1_VERIFIER.verifyProof(PROGRAM_VKEY, publicValues, proof);
+-
+-        _seal(height, gHash, pv, stats, T.MODE_ZK, msg.sender);
+-    }
+-
+-    function finalizeFromRunner(uint256 height) external nonReentrant {
+-        if (RUNNER == address(0)) revert RunnerDisabled();
+-        Window storage w = _window;
+-        if (height != w.height) revert WrongHeight();
+-        if (w.shareCount == 0) revert NoShares();
+-        (uint64 end,) = _effectiveWindow();
+-        if (block.number < end) revert WindowNotEnded();
+-        if (_headers[height].blockHash != bytes32(0)) revert AlreadySealed(height);
+-
+-        // Read the completed result from the runner.
+-        (HahaDecode.PublicValues memory pv, HahaDecode.ExtraStats memory stats) = IHahaChainRunner(RUNNER).result(height);
+-
+-        // Same validation as the zk path (minus proof), and same gameHash recomputation.
+-        if (pv.height != height) revert WrongHeight();
+-        if (pv.prevGameHash != _gameHashOf(height - 1)) revert BadPrevGame();
+-        if (pv.seed != _seedOf(height)) revert BadSeed();
+-        if (pv.modelHash != MODEL_HASH) revert BadModel();
+-        if (pv.length != 3 + pv.score) revert BadLength();
+-        if (pv.finalBodyPacked.length != 2 * pv.length) revert BadBody();
+-        uint256 expectedActionLen = (pv.steps + (pv.outcome != C.OUTCOME_CLEARED ? 1 : 0) + 3) / 4;
+-        if (pv.actionsPacked.length != expectedActionLen) revert BadActions();
+-        if (keccak256(pv.actionsPacked) != pv.actionsHash) revert BadActions();
+-        bytes32 gHash = _computeGameHash(height, pv);
++        gHash = _computeGameHash(height, pv);
+         if (gHash != pv.gameHash) revert BadGameHash();
+ 
+-        _seal(height, gHash, pv, stats, T.MODE_RUNNER, msg.sender);
+     }
+ 
+     // ================= Internal: sealing =================

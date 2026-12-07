@@ -13,10 +13,10 @@ contract HahaAgentTest is Test {
     string internal vectors;
 
     function setUp() public {
-        bin = vm.readFileBinary("hahachain-continued/weights/weights-int8.bin");
+        bin = vm.readFileBinary("hahachain/weights/weights-int8.bin");
         weightsAddr = SSTORE2.write(bin);
         agent = new HahaAgent(weightsAddr);
-        vectors = vm.readFile("hahachain-continued/weights/test-vectors.json");
+        vectors = vm.readFile("hahachain/weights/test-vectors.json");
     }
 
     function test_constants() public view {

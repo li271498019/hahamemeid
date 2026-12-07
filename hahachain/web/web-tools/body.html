@@ -1,0 +1,187 @@
+<main><section class="page" id="hahachain-page">
+
+  <div class="hc-simbar" id="hc-simbar" role="note">
+    <b class="hc-simbadge" data-i18n="hc.simBadge">模拟数据</b>
+    <span data-i18n="hc.simNote">合约还没部署。下面的区块、份额、金库都是按 v1.1 规则生成的模拟数据；对局是真实的 HahaAgent v6 对局（逐步执行，可回放、可用链上合约逐步核对）。</span>
+  </div>
+
+  <div class="hc-hero">
+    <p class="kicker" data-i18n="hc.kicker">HAHACHAIN · BSC 二层 NFT 链</p>
+    <h1>HahaChain</h1>
+    <p class="hc-tagline" data-i18n="hc.tagline">一局贪吃蛇就是一个块，一个块就是一枚 HAT。</p>
+    <p class="lede" data-i18n="hc.lede">持有 .ai 的矿工用 PoW 竞争每一块，约 10 分钟出一块；赢家的这一局由链上已部署的 HahaAgent v6 模型决定，证明通过才铸造。合约里没有任何接受外部结果的入口，假块从根上造不出来。</p>
+    <div class="hc-stats" id="hc-stats">
+      <div class="stat"><b id="s-tip">—</b><span data-i18n="hc.sTip">链高（已封块）</span></div>
+      <div class="stat"><b id="s-next">—</b><span data-i18n="hc.sNext">下一块大约还要</span></div>
+      <div class="stat"><b id="s-diff">—</b><span data-i18n="hc.sDiff">每个 share 平均要算的哈希</span></div>
+      <div class="stat"><b id="s-hash">—</b><span data-i18n="hc.sHash">全网算力估计</span></div>
+      <div class="stat"><b id="s-vault">—</b><span data-i18n="hc.sVault">金库里的 HAT</span></div>
+      <div class="stat"><b id="s-ev">—</b><span data-i18n="hc.sEv">每抽一次的期望（HAHA）</span></div>
+    </div>
+  </div>
+
+  <!-- Block row: projected | mined -->
+  <div class="panel hc-chain-panel" id="hc-chain">
+    <div class="section-head"><h2 data-i18n="hc.chainTitle">区块</h2><span class="muted" data-i18n="hc.chainSub">左边是还没出的块，右边是已封的块。点一块看它的“一块一笔”。</span></div>
+    <div class="hc-blockrow" id="hc-blockrow">
+      <div class="hc-projected" id="hc-projected"></div>
+      <div class="hc-divider" aria-hidden="true"><span></span></div>
+      <div class="hc-mined" id="hc-mined"></div>
+    </div>
+  </div>
+
+  <!-- One block, one tx map -->
+  <div class="panel" id="hc-map">
+    <div class="section-head">
+      <h2 data-i18n="hc.mapTitle">一块一笔</h2>
+      <div class="hc-seg" id="hc-colormode" role="group">
+        <button type="button" data-mode="fee" class="on" data-i18n="hc.cFee">按费率</button>
+        <button type="button" data-mode="quality" data-i18n="hc.cQuality">按 share 质量</button>
+        <button type="button" data-mode="type" data-i18n="hc.cType">按类型</button>
+      </div>
+    </div>
+    <p class="hc-note" data-i18n="hc.mapNote">每一笔和 HahaChain 有关的 BSC 交易是一个小方块。方块面积 = 这笔交易的 gasUsed（相当于 mempool.space 的 vB），颜色默认按 gas 价格。</p>
+    <div class="hc-mapgrid">
+      <div class="hc-mapcol">
+        <div class="hc-maphead"><b id="map-title">—</b><span id="map-sub" class="muted"></span><button type="button" class="btn light ha-mini" id="map-back" hidden data-i18n="hc.mapBack">回到当前窗口</button></div>
+        <div class="hc-box" id="map-main"></div>
+      </div>
+      <div class="hc-mapcol hc-queuecol">
+        <div class="hc-maphead"><b data-i18n="hc.queueTitle">排队</b><span class="muted" data-i18n="hc.queueSub">还没生效的</span></div>
+        <div class="hc-queue" id="map-queue"></div>
+      </div>
+    </div>
+    <div class="hc-legend" id="hc-legend"></div>
+    <div class="hc-tip" id="hc-tip" role="tooltip" hidden></div>
+  </div>
+
+  <!-- Mining -->
+  <div class="panel" id="hc-mining">
+    <div class="section-head"><h2 data-i18n="hc.mineTitle">挖矿</h2><span class="muted" data-i18n="hc.mineSub">只认 BSC 块号，不用时间戳；1333 个 BSC 块 × 0.45 秒 ≈ 10 分钟</span></div>
+    <div class="hc-wincard">
+      <div class="hc-winhead"><b id="w-title">—</b><span id="w-phase" class="hc-pill"></span></div>
+      <div class="hc-winbar"><div id="w-bar"></div><div id="w-ext"></div></div>
+      <div class="hc-winmeta"><span id="w-blocks">—</span><span id="w-eta">—</span></div>
+      <div class="hc-wingrid">
+        <div><span data-i18n="hc.wShares">本窗口 share</span><b id="w-shares">—</b><div class="hc-mini"><i id="w-sharesbar"></i></div></div>
+        <div><span data-i18n="hc.wTarget">准入门槛 target</span><b id="w-target">—</b><em id="w-retarget"></em></div>
+        <div><span data-i18n="hc.wLeader">当前领先</span><b id="w-leader">—</b><em id="w-leadmeta"></em></div>
+        <div><span data-i18n="hc.wHash">本窗口算力估计</span><b id="w-hash">—</b><em data-i18n="hc.wHashNote">= share 数 × 2²⁵⁶/target ÷ 已过时间</em></div>
+      </div>
+    </div>
+    <div class="hc-charts">
+      <figure class="hc-chart"><figcaption data-i18n="hc.chDiff">难度（每个 share 的期望哈希数，log₂）与算力</figcaption><div id="ch-diff"></div></figure>
+      <figure class="hc-chart"><figcaption data-i18n="hc.chInt">出块间隔（分钟）与每窗 share 数</figcaption><div id="ch-int"></div></figure>
+    </div>
+    <div class="hc-two">
+      <div>
+        <h3 class="hc-h3" data-i18n="hc.winnersTitle">最近 32 块的赢家</h3>
+        <p class="hc-note" data-i18n="hc.winnersNote">防垄断：赢过 w 次的 .ai，有效哈希要乘 (1+w)，相当于要多 w 倍算力才能保持原来的胜率。</p>
+        <div class="hc-winners" id="hc-winners"></div>
+      </div>
+      <div>
+        <h3 class="hc-h3" data-i18n="hc.rulesTitle">出块规则</h3>
+        <ul class="hc-rules">
+          <li data-i18n="hc.rule1">只有持有 .ai 的地址能提交 share；h = keccak(高度, 上一块哈希, 地址, nonce) 小于门槛就收。</li>
+          <li data-i18n="hc.rule2">窗口结束时，有效哈希最小的人赢得这一块：赢面和算力成正比，不是先到先得。</li>
+          <li data-i18n="hc.rule3">难度每块双向调整：share 多于 64 就升，少于 64 就降，单次最多 4 倍。</li>
+          <li data-i18n="hc.rule4">一个 share 都没有时窗口顺延 1333 块，门槛放宽 4 倍，链不会卡死。</li>
+          <li data-i18n="hc.rule5">种子只由上一局决定，和矿工、nonce 无关：谁都挑不了局，0 分局也照常出块。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vault -->
+  <div class="panel" id="hc-vault">
+    <div class="section-head"><h2 data-i18n="hc.vaultTitle">金库与抽奖</h2><span class="muted" data-i18n="hc.vaultSub">HAT 单向换 HAHA；44 HAHA 抽金库里随机一枚 HAT</span></div>
+    <div class="hc-vstats" id="hc-vstats"></div>
+    <div class="hc-evbox" id="hc-evbox"></div>
+    <div class="hc-vgrid">
+      <figure class="hc-chart"><figcaption data-i18n="hc.histTitle">金库里 HAT 的分数分布</figcaption><div id="ch-hist"></div></figure>
+      <div>
+        <h3 class="hc-h3" data-i18n="hc.checkTitle">记账校验（由事件重算）</h3>
+        <div class="hc-checks" id="hc-checks"></div>
+      </div>
+    </div>
+    <div class="hc-vgrid3">
+      <div><h3 class="hc-h3" data-i18n="hc.topScore">金库里分数最高</h3><div class="hc-list" id="v-topscore"></div></div>
+      <div><h3 class="hc-h3" data-i18n="hc.topTrait">金库里特征最稀有</h3><div class="hc-list" id="v-toptrait"></div></div>
+      <div><h3 class="hc-h3" data-i18n="hc.tierDist">金库里的稀有度分布</h3><div class="hc-list" id="v-tiers"></div></div>
+    </div>
+    <div class="hc-vgrid">
+      <div>
+        <h3 class="hc-h3" data-i18n="hc.ticketsTitle">抽奖票</h3>
+        <div class="hc-tickets" id="v-tickets"></div>
+      </div>
+      <div>
+        <h3 class="hc-h3" data-i18n="hc.quoteTitle">换币预览（quoteSwap）</h3>
+        <form class="toolbar hc-quote" id="quote-form">
+          <input id="quote-in" autocomplete="off" spellcheck="false" placeholder="HAT 高度，用逗号分隔，例如 12, 40, 41" data-i18n-placeholder="hc.quotePh">
+          <button class="btn" type="submit" data-i18n="hc.quoteGo">预览</button>
+        </form>
+        <div class="hc-quote-out" id="quote-out"></div>
+        <p class="hc-warn" data-i18n="hc.swapWarn">换币是单向的：HAT 会锁进金库，成为抽奖奖池里的一枚，币不能换回指定的 HAT。0 分的 HAT 换到 0 个 HAHA。</p>
+      </div>
+    </div>
+    <h3 class="hc-h3" data-i18n="hc.tagsInVault">金库里的标签（按稀有度）</h3>
+    <div class="hc-tagcloud" id="v-tags"></div>
+    <h3 class="hc-h3" data-i18n="hc.eventsTitle">最近的金库事件</h3>
+    <div class="hc-events" id="v-events"></div>
+  </div>
+
+  <!-- HAT gallery -->
+  <div class="panel" id="hc-hats">
+    <div class="section-head"><h2 data-i18n="hc.hatsTitle">HAT</h2><span class="muted" data-i18n="hc.hatsSub">每一枚 HAT 就是一块：真实分数、真实轨迹、真实身长</span></div>
+    <div class="hc-filters" id="hc-filters">
+      <div class="hc-seg" role="group" id="f-set">
+        <button type="button" data-v="all" class="on" data-i18n="hc.fAll">全部</button>
+        <button type="button" data-v="vault" data-i18n="hc.fVault">在金库</button>
+        <button type="button" data-v="rare" data-i18n="hc.fRare">Rare 及以上</button>
+        <button type="button" data-v="first" data-i18n="hc.fFirst">带首发标签</button>
+      </div>
+      <div class="hc-seg" role="group" id="f-sort">
+        <button type="button" data-v="height" class="on" data-i18n="hc.sHeight">最新</button>
+        <button type="button" data-v="score" data-i18n="hc.sScore">分数</button>
+        <button type="button" data-v="trait" data-i18n="hc.sTrait">特征点</button>
+      </div>
+    </div>
+    <div class="hc-gallery" id="hc-gallery"></div>
+    <div class="hc-more"><button type="button" class="btn light" id="g-more" data-i18n="hc.more">加载更多</button></div>
+  </div>
+
+  <div class="panel" id="hc-about">
+    <div class="section-head"><h2 data-i18n="hc.aboutTitle">这页怎么读</h2></div>
+    <div class="hc-about">
+      <p data-i18n="hc.about1">“一块一笔”：mempool.space 用虚拟字节 vB 定方块大小；BSC 上计费的是 gas，所以这里用每笔交易回执里的 gasUsed 定方块面积，颜色用 effectiveGasPrice。BSC 上几乎所有交易都是 0.05 gwei，颜色可能都一样，可以切到“按 share 质量”：越亮表示这个 share 的哈希比准入门槛小得越多。</p>
+      <p data-i18n="hc.about2">“进下一块”的是当前窗口里已经上链的 share 和交易；最小有效哈希那一份（金色描边）就是现在的领先者。“排队”里是还没被 BSC 打包的交易，以及在等开奖块的抽奖票。</p>
+      <p data-i18n="hc.about3">未来几局可以提前算出来：种子只取决于上一局，所以下一块的对局能在本地预演，标为“预演，未证明”。挖矿决定这一块归谁，不决定这一局长什么样。</p>
+      <p class="hc-simline" data-i18n="hc.about4">模拟数据说明：对局取自 1,000 局实测（HahaAgent v6，逐步执行，平均 42.13 分），创世块是种子 keccak256("haha.meme") 的真实对局；块哈希、地址、交易哈希、算力曲线、金库行为是模拟的。上线后这一页改为读取索引器和合约事件，界面不变。</p>
+    </div>
+  </div>
+
+  <div class="hc-modal" id="hc-modal" hidden role="dialog" aria-modal="true">
+    <div class="hc-modal-card">
+      <button type="button" class="hc-close" id="m-close" aria-label="close">×</button>
+      <div class="hc-modal-grid">
+        <div class="hc-modal-board">
+          <canvas id="m-board"></canvas>
+          <div class="hc-replay">
+            <button class="btn" type="button" id="r-play" data-i18n="hc.rPlay">回放</button>
+            <button class="btn light" type="button" id="r-step" data-i18n="hc.rStep">单步</button>
+            <button class="btn light" type="button" id="r-speed">4x</button>
+            <button class="btn light" type="button" id="r-end" data-i18n="hc.rEnd">终局</button>
+            <span class="hc-rstat" id="r-stat">—</span>
+          </div>
+          <div class="ha-progress"><div id="r-bar"></div></div>
+          <div class="hc-verify">
+            <button class="btn light" type="button" id="r-verify" data-i18n="hc.rVerify">用链上合约核对这一步</button>
+            <div class="hc-vout" id="r-vout" hidden></div>
+          </div>
+        </div>
+        <div class="hc-modal-info" id="m-info"></div>
+      </div>
+    </div>
+  </div>
+
+</section></main>

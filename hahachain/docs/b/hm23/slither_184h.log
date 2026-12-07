@@ -1,0 +1,199 @@
+Failed to resolved name for reference id 514 in /workspace/hm23/p184h/lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol.
+Failed to resolved name for reference id 18651 in /workspace/hm23/p184h/lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol.
+Failed to resolved name for reference id 18235 in /workspace/hm23/p184h/lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol.
+Failed to resolved name for reference id 18878 in /workspace/hm23/p184h/lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol.
+Failed to resolved name for reference id 18303 in /workspace/hm23/p184h/lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol.
+Failed to resolved name for reference id 19339 in /workspace/hm23/p184h/lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol.
+Failed to resolved name for reference id 18199 in /workspace/hm23/p184h/lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol.
+Failed to resolved name for reference id 18906 in /workspace/hm23/p184h/lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol.
+Failed to resolved name for reference id 1820 in /workspace/hm23/p184h/lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol.
+Failed to resolved name for reference id 18983 in /workspace/hm23/p184h/lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol.
+Failed to resolved name for reference id 19303 in /workspace/hm23/p184h/lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol.
+Failed to resolved name for reference id 18096 in /workspace/hm23/p184h/lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol.
+Failed to resolved name for reference id 19327 in /workspace/hm23/p184h/lib/openzeppelin-contracts/contracts/token/ERC721/ERC721.sol.
+Failed to resolved name for reference id 514 in /workspace/hm23/p184h/hahachain/contracts/src/HAHA.sol.
+Failed to resolved name for reference id 18235 in /workspace/hm23/p184h/hahachain/contracts/src/HAHA.sol.
+Failed to resolved name for reference id 18878 in /workspace/hm23/p184h/hahachain/contracts/src/HAHA.sol.
+Failed to resolved name for reference id 18651 in /workspace/hm23/p184h/hahachain/contracts/src/HAHA.sol.
+Failed to resolved name for reference id 18303 in /workspace/hm23/p184h/hahachain/contracts/src/HAHA.sol.
+Failed to resolved name for reference id 19339 in /workspace/hm23/p184h/hahachain/contracts/src/HahaChain.sol.
+Failed to resolved name for reference id 18199 in /workspace/hm23/p184h/hahachain/contracts/src/HahaChain.sol.
+Failed to resolved name for reference id 1820 in /workspace/hm23/p184h/hahachain/contracts/src/HahaChain.sol.
+Failed to resolved name for reference id 3495 in /workspace/hm23/p184h/hahachain/contracts/src/HahaChain.sol.
+Failed to resolved name for reference id 18983 in /workspace/hm23/p184h/hahachain/contracts/src/HahaChain.sol.
+Failed to resolved name for reference id 18096 in /workspace/hm23/p184h/hahachain/contracts/src/HahaChain.sol.
+Failed to resolved name for reference id 18906 in /workspace/hm23/p184h/hahachain/contracts/src/HahaChain.sol.
+Failed to resolved name for reference id 19303 in /workspace/hm23/p184h/hahachain/contracts/src/HahaChain.sol.
+Failed to resolved name for reference id 19327 in /workspace/hm23/p184h/hahachain/contracts/src/HahaChain.sol.
+Failed to resolved name for reference id 514 in /workspace/hm23/p184h/hahachain/contracts/src/HahaChainVault.sol.
+Failed to resolved name for reference id 1820 in /workspace/hm23/p184h/hahachain/contracts/src/HahaChainVault.sol.
+Failed to resolved name for reference id 18235 in /workspace/hm23/p184h/hahachain/contracts/src/HahaChainVault.sol.
+Failed to resolved name for reference id 18878 in /workspace/hm23/p184h/hahachain/contracts/src/HahaChainVault.sol.
+Failed to resolved name for reference id 592 in /workspace/hm23/p184h/hahachain/contracts/src/HahaChainVault.sol.
+Failed to resolved name for reference id 18651 in /workspace/hm23/p184h/hahachain/contracts/src/HahaChainVault.sol.
+Failed to resolved name for reference id 18303 in /workspace/hm23/p184h/hahachain/contracts/src/HahaChainVault.sol.
+Missing inheritance ERC20Permit (e3eba4d914746999)
+Missing inheritance ID: 18199
+Inheritance found:
+	 - Nonces (ID 4650)
+	 - EIP712 (ID 5938)
+	 - IERC20Permit (ID 4312)
+	 - ERC20 (ID 4172)
+
+Missing inheritance ERC721 (e3eba4d914746999)
+Missing inheritance ID: 19339
+Inheritance found:
+	 - IERC721Errors (ID 3610)
+	 - IERC721Metadata (ID 4475)
+	 - IERC721 (ID 4429)
+	 - ERC165 (ID 6036)
+	 - Context (ID 4582)
+
+Missing inheritance HAHA (e3eba4d914746999)
+Missing inheritance ID: 18199
+Inheritance found:
+	 - ERC20Permit (ID 746)
+	 - ERC20 (ID 4172)
+
+Missing inheritance HahaChain (e3eba4d914746999)
+Missing inheritance ID: 18199
+Inheritance found:
+	 - ReentrancyGuard (ID 1889)
+	 - ERC721 (ID 1703)
+
+Missing params '_msgSender()' ../../lib/openzeppelin-contracts/contracts/token/ERC20/extensions/ERC20Permit.sol#20-83 (1 - 2)
+Missing params 'nonces(address)' src/HAHA.sol#11-30 (1 - 2)
+Missing params 'name()' src/HahaChain.sol#65-776 (1 - 2)
+Function not found balanceOf
+Impossible to generate IR for HahaChainVault._swapBatch (src/HahaChainVault.sol#133-192):
+ 'NoneType' object has no attribute 'type'
+Function not found transferFrom
+Impossible to generate IR for HahaChainVault.draw (src/HahaChainVault.sol#196-223):
+ 'NoneType' object has no attribute 'type'
+Function not found balanceOf
+Impossible to generate IR for HahaChainVault.quoteSwap (src/HahaChainVault.sol#334-341):
+ 'NoneType' object has no attribute 'type'
+Function not found balanceOf
+Impossible to generate IR for HahaChainVault.tokenBalance (src/HahaChainVault.sol#353-355):
+ 'NoneType' object has no attribute 'type'
+
+Detector: arbitrary-send-erc20
+HahaChainVault.settle(uint256) (src/HahaChainVault.sol#225-253) uses arbitrary from in transferFrom: HAT.transferFrom(address(this),t.to,id) (src/HahaChainVault.sol#245)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#arbitrary-from-in-transferfrom
+
+Detector: reentrancy-no-eth
+Reentrancy in HahaChainVault.settle(uint256) (src/HahaChainVault.sol#225-253):
+	External calls:
+	- HAT.transferFrom(address(this),t.to,id) (src/HahaChainVault.sol#245)
+	State variables written after the call(s):
+	- _removeSlot(id) (src/HahaChainVault.sol#240)
+		- _fenwick[idx] += uint256(delta) (src/HahaChainVault.sol#284)
+		- _fenwick[idx] -= uint256(- delta) (src/HahaChainVault.sol#285)
+	HahaChainVault._fenwick (src/HahaChainVault.sol#46) can be used in cross function reentrancies:
+	- HahaChainVault.constructor(address,uint256) (src/HahaChainVault.sol#103-114)
+	- _removeSlot(id) (src/HahaChainVault.sol#240)
+		- _slots[idx - 1].id = 0 (src/HahaChainVault.sol#274)
+	HahaChainVault._slots (src/HahaChainVault.sol#44) can be used in cross function reentrancies:
+	- HahaChainVault.vaultedIds(uint256,uint256) (src/HahaChainVault.sol#319-332)
+	- liveCount -= 1 (src/HahaChainVault.sol#242)
+	HahaChainVault.liveCount (src/HahaChainVault.sol#34) can be used in cross function reentrancies:
+	- HahaChainVault.liveCount (src/HahaChainVault.sol#34)
+	- liveScoreSum -= _scoreOf(id) (src/HahaChainVault.sol#243)
+	HahaChainVault.liveScoreSum (src/HahaChainVault.sol#36) can be used in cross function reentrancies:
+	- HahaChainVault.liveScoreSum (src/HahaChainVault.sol#36)
+	- nextTicketToSettle += 1 (src/HahaChainVault.sol#249)
+	HahaChainVault.nextTicketToSettle (src/HahaChainVault.sol#61) can be used in cross function reentrancies:
+	- HahaChainVault.nextTicketToSettle (src/HahaChainVault.sol#61)
+	- reservedCount -= 1 (src/HahaChainVault.sol#241)
+	HahaChainVault.reservedCount (src/HahaChainVault.sol#35) can be used in cross function reentrancies:
+	- HahaChainVault.reservedCount (src/HahaChainVault.sol#35)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-2
+
+Detector: calls-loop
+HahaChainVault._swapBatch(uint256[],address) (src/HahaChainVault.sol#133-192) has external calls inside a loop: HAT.ownerOf(ids[i]) != msg.sender (src/HahaChainVault.sol#143)
+	Calls stack containing the loop:
+		HahaChainVault.swap(uint256,address)
+HahaChainVault._scoreOf(uint256) (src/HahaChainVault.sol#359-361) has external calls inside a loop: CHAIN.headerOf(id).score (src/HahaChainVault.sol#360)
+	Calls stack containing the loop:
+		HahaChainVault.swap(uint256,address)
+		HahaChainVault._swapBatch(uint256[],address)
+HahaChainVault._swapBatch(uint256[],address) (src/HahaChainVault.sol#133-192) has external calls inside a loop: HAT.transferFrom(msg.sender,address(this),ids[i_scope_2]) (src/HahaChainVault.sol#162)
+	Calls stack containing the loop:
+		HahaChainVault.swap(uint256,address)
+HahaChainVault._swapBatch(uint256[],address) (src/HahaChainVault.sol#133-192) has external calls inside a loop: HAT.ownerOf(ids[i]) != msg.sender (src/HahaChainVault.sol#143)
+	Calls stack containing the loop:
+		HahaChainVault.swapBatch(uint256[],address)
+HahaChainVault._scoreOf(uint256) (src/HahaChainVault.sol#359-361) has external calls inside a loop: CHAIN.headerOf(id).score (src/HahaChainVault.sol#360)
+	Calls stack containing the loop:
+		HahaChainVault.swapBatch(uint256[],address)
+		HahaChainVault._swapBatch(uint256[],address)
+HahaChainVault._swapBatch(uint256[],address) (src/HahaChainVault.sol#133-192) has external calls inside a loop: HAT.transferFrom(msg.sender,address(this),ids[i_scope_2]) (src/HahaChainVault.sol#162)
+	Calls stack containing the loop:
+		HahaChainVault.swapBatch(uint256[],address)
+HahaChainVault.settle(uint256) (src/HahaChainVault.sol#225-253) has external calls inside a loop: CHAIN.tip() < t.resolveHeight (src/HahaChainVault.sol#231)
+HahaChainVault._drawEntropyOf(uint256) (src/HahaChainVault.sol#363-365) has external calls inside a loop: CHAIN.headerOf(height).drawEntropy (src/HahaChainVault.sol#364)
+	Calls stack containing the loop:
+		HahaChainVault.settle(uint256)
+HahaChainVault._scoreOf(uint256) (src/HahaChainVault.sol#359-361) has external calls inside a loop: CHAIN.headerOf(id).score (src/HahaChainVault.sol#360)
+	Calls stack containing the loop:
+		HahaChainVault.settle(uint256)
+HahaChainVault.settle(uint256) (src/HahaChainVault.sol#225-253) has external calls inside a loop: HAT.transferFrom(address(this),t.to,id) (src/HahaChainVault.sol#245)
+HahaChainVault._scoreOf(uint256) (src/HahaChainVault.sol#359-361) has external calls inside a loop: CHAIN.headerOf(id).score (src/HahaChainVault.sol#360)
+	Calls stack containing the loop:
+		HahaChainVault.quoteSwap(uint256[])
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation/#calls-inside-a-loop
+
+Detector: reentrancy-events
+Reentrancy in HahaChainVault._swapBatch(uint256[],address) (src/HahaChainVault.sol#133-192):
+	External calls:
+	- HAT.transferFrom(msg.sender,address(this),ids[i_scope_2]) (src/HahaChainVault.sol#162)
+	Event emitted after the call(s):
+	- Swapped(msg.sender,to,ids[i_scope_2],_scoreOf(ids[i_scope_2])) (src/HahaChainVault.sol#163)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+
+Detector: costly-loop
+HahaChainVault.settle(uint256) (src/HahaChainVault.sol#225-253) has costly operations inside a loop:
+	- reservedCount -= 1 (src/HahaChainVault.sol#241)
+HahaChainVault.settle(uint256) (src/HahaChainVault.sol#225-253) has costly operations inside a loop:
+	- liveCount -= 1 (src/HahaChainVault.sol#242)
+HahaChainVault.settle(uint256) (src/HahaChainVault.sol#225-253) has costly operations inside a loop:
+	- liveScoreSum -= _scoreOf(id) (src/HahaChainVault.sol#243)
+HahaChainVault.settle(uint256) (src/HahaChainVault.sol#225-253) has costly operations inside a loop:
+	- nextTicketToSettle += 1 (src/HahaChainVault.sol#249)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#costly-operations-inside-a-loop
+
+Detector: cyclomatic-complexity
+HahaTags.compute(HahaDecode.TagInput) (src/HahaTags.sol#52-196) has a high cyclomatic complexity (121).
+HahaTags._geometry(bytes) (src/HahaTags.sol#280-313) has a high cyclomatic complexity (13).
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cyclomatic-complexity
+
+Detector: dead-code
+HahaChainVault._appendSlot(uint256,uint16) (src/HahaChainVault.sol#257-269) is never used and should be removed
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dead-code
+
+Detector: missing-inheritance
+HahaChainRunner (src/HahaChainRunner.sol#15-134) should inherit from IHahaChainRunner (src/HahaChain.sol#49-55)
+HahaTags (src/HahaTags.sol#13-542) should inherit from IHahaTags (src/HahaChain.sol#16-46)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-inheritance
+
+Detector: naming-convention
+Variable HahaChainRenderer.CHAIN (src/HahaChainRenderer.sol#17) is not in mixedCase
+Variable HahaChainRunner.HAHA_AGENT (src/HahaChainRunner.sol#16) is not in mixedCase
+Variable HahaChainVault.HAT (src/HahaChainVault.sol#23) is not in mixedCase
+Variable HahaChainVault.HAHA_TOKEN (src/HahaChainVault.sol#25) is not in mixedCase
+Variable HahaChainVault.DRAW_PRICE (src/HahaChainVault.sol#27) is not in mixedCase
+Variable HahaChainVault.MIN_VAULT_FOR_DRAW (src/HahaChainVault.sol#28) is not in mixedCase
+Variable HahaChainVault.MAX_DRAW_BATCH (src/HahaChainVault.sol#29) is not in mixedCase
+Variable HahaChainVault.MAX_DRAWS_PER_HEIGHT (src/HahaChainVault.sol#30) is not in mixedCase
+Variable HahaChainVault.MAX_SWAP_BATCH (src/HahaChainVault.sol#31) is not in mixedCase
+Variable HahaChainVault.CHAIN (src/HahaChainVault.sol#101) is not in mixedCase
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions
+
+Detector: too-many-digits
+HahaTags._isCube(uint256) (src/HahaTags.sol#375-381) uses literals with too many digits:
+	- i > 1000000 (src/HahaTags.sol#378)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#too-many-digits
+. analyzed (47 contracts with 102 detectors), 34 result(s) found
+'forge clean' running (wd: /workspace/hm23/p184h/hahachain/contracts)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./test/** ./script/** --force' running (wd: /workspace/hm23/p184h/hahachain/contracts)

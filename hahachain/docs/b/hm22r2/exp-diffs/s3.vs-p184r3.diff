@@ -1,0 +1,60 @@
+diff -ruN p184r3/hahachain/contracts/src/HahaChain.sol exp_s3/hahachain/contracts/src/HahaChain.sol
+--- p184r3/src/HahaChain.sol	2026-12-05 20:37:41.043038029 +0800
++++ exp_s3/src/HahaChain.sol	2026-12-05 20:42:58.260475366 +0800
+@@ -694,9 +694,7 @@
+ 
+     // ================= Views =================
+ 
+-    function headerOf(uint256 h) external view returns (T.Header memory) {
+-        return _headers[h];
+-    }
++    function headerOf(uint256 h) external view returns (T.Header memory) { revert(); }
+ 
+     function blockHashOf(uint256 h) external view returns (bytes32) {
+         return _headers[h].blockHash;
+@@ -726,41 +724,13 @@
+             bytes32 bestHash,
+             uint256 bestEff
+         )
+-    {
+-        Window storage w = _window;
+-        (end, shareTarget) = _effectiveWindow();
+-        return (
+-            w.height,
+-            w.prevBlockHash,
+-            w.seed,
+-            w.start,
+-            end,
+-            shareTarget,
+-            w.shareCount,
+-            w.bestMiner,
+-            w.bestAiId,
+-            w.bestHash,
+-            w.bestEff
+-        );
+-    }
++    { revert(); }
+ 
+-    function isEligibleMiner(address a) external view returns (bool ok, bytes32 aiId, string memory handle) {
+-        HahaAiIdentity.Result memory id = HahaAiIdentity.aiIdentityOf(AI_REGISTRY, a);
+-        return (id.ok, id.aiId, id.handle);
+-    }
++    function isEligibleMiner(address a) external view returns (bool ok, bytes32 aiId, string memory handle) { revert(); }
+ 
+-    function bodyOf(uint256 h) external view returns (bytes memory) {
+-        address p = _headers[h].bodyPointer;
+-        if (p == address(0)) return new bytes(0);
+-        return SSTORE2.read(p);
+-    }
++    function bodyOf(uint256 h) external view returns (bytes memory) { revert(); }
+ 
+-    function tokenURI(uint256 h) public view override returns (string memory) {
+-        if (RENDERER == address(0)) return "";
+-        (bool ok, bytes memory data) = RENDERER.staticcall(abi.encodeWithSignature("tokenURI(uint256)", h));
+-        if (!ok) return "";
+-        return abi.decode(data, (string));
+-    }
++    function tokenURI(uint256 h) public view override returns (string memory) { revert(); }
+ 
+     // ================= ERC-721 guard: no direct transfer into vault =================
+ 

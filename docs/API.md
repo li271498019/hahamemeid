@@ -1,5 +1,7 @@
 # haha.meme API 文档 / API Reference
 
+> 状态（2026-12-07）：本文是索引器的 HTTP API。链上模型地址和核对方法在仓库根 README。HahaChain 协议 v1.2 没有部署，这里没有它的主网 API。
+
 > 本文档为中英双语。中文在前，英文在后。
 > This document is bilingual. Chinese first, English second.
 

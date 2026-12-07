@@ -16,6 +16,18 @@ Pace and clear cap (L, 2026-11-30):
 Reaching MAX_STEPS still alive is CLEARED (通关胜利), a valid final
 state that can be submitted and minted. It is not a death and not an
 expiry. The cap is a safety net against a dead loop, not a target.
+
+Stepwise semantics (spec section 3.1, Q14, approved by L 2026-12-05):
+one game is the stepwise execution of these rules, with NO loop
+detection and NO fast-forward. An earlier play() fast-forwarded when
+(snake, food, score) repeated, but that key omits dry_steps and
+last_rel (model inputs 151/152, added in v5/v6), so the same key can
+recur with different model inputs and different subsequent play. On
+1,000 test-v2 seeds the 10 fast-forwarded games ALL differed from
+stepwise play (e.g. seed #230: fast-forward cleared, score 7;
+stepwise dies step 283 on an obstacle, score 8). The fast-forward
+was removed. `repeated` is kept (always False) only so existing
+callers that read it (eval.py, train.py, test1000.py) keep working.
 """
 from __future__ import annotations
 
@@ -202,6 +214,8 @@ class State:
         self.outcome = 0
         self.fatal = 255
         self.fur = 0
+        # No loop detection any more (spec 3.1): always False. Kept so
+        # Result and callers that read `.repeated` keep working.
         self.repeated = False
         # v5: steps since last food (0 at game start, reset to 0 on eat),
         # and the previous step's relative action (-127 left / 0 straight /
@@ -607,45 +621,20 @@ class Result:
         self.obst = bytes(st.obst)
 
 
-def _restore_cycle(st: State, snap: tuple, limit: int) -> None:
-    snake, food, food_k, score, dry_steps, last_rel = snap
-    st.snake = list(snake)
-    st.food = food
-    st.food_k = food_k
-    st.score = score
-    st.steps = limit
-    st.outcome = CLEARED
-    st.fatal = 255
-    st.repeated = True
-    st.dry_steps = dry_steps
-    st.last_rel = last_rel
-    rebuild_grid(st)
+def play(seed: bytes, decide, limit: int = MAX_STEPS) -> Result:
+    """Play until death or `limit` living steps, stepwise only.
 
-
-def play(seed: bytes, decide, limit: int = MAX_STEPS, detect_loop: bool = True) -> Result:
-    """Play until death or `limit` living steps.
+    Spec section 3.1 / Q14: one game is the stepwise execution of these
+    rules - encode, integer inference, argmax, apply - with NO loop
+    detection and NO fast-forward. A repeated (snake, food, score) is
+    just a state like any other: the dog keeps playing step by step
+    until it dies or reaches `limit` alive (CLEARED).
 
     `decide(state, obs) -> action`. Official games pass limit=MAX_STEPS.
-    A repeated (snake, food, score) is a no-eat loop: the sim fast-forwards
-    to the exact state at `limit` and records CLEARED + repeated. The loop
-    is not punished and not rewarded inside the rules; the flag is only so
-    training and the report can tell a dead loop from a real clear.
     """
     st = new_game(seed)
     obs = np.empty(IN_DIM, np.int64)
-    seen: dict[tuple, int] = {}
-    snaps: list[tuple] = []
     while st.steps < limit:
-        if detect_loop:
-            token = (tuple(st.snake), st.food, st.score)
-            prev = seen.get(token)
-            if prev is not None:
-                period = st.steps - prev
-                offset = (limit - prev) % period
-                _restore_cycle(st, snaps[prev + offset], limit)
-                break
-            seen[token] = st.steps
-            snaps.append((token[0], st.food, st.food_k, st.score, st.dry_steps, st.last_rel))
         encode(st, obs)
         action = decide(st, obs)
         if action is None:

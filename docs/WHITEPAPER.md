@@ -1,5 +1,7 @@
 # haha.meme 白皮书 / Whitepaper
 
+> 状态（2026-12-07）：本文是已经上线的 haha id 身份协议。两个已部署的链上模型（HahaAgent v6、Haha AI / HahaDogModel）见仓库根 README。HahaChain 协议 v1.2 在 `hahachain/`，没有部署。
+
 > 本文档为中英双语。中文在前，英文在后。
 > This document is bilingual. Chinese first, English second.
 

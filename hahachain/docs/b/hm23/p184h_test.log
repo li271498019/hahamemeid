@@ -1,0 +1,482 @@
+Compiling 87 files with Solc 0.8.28
+Solc 0.8.28 finished in 30.60s
+Compiler run successful with warnings:
+Warning (2519): This declaration shadows an existing declaration.
+   --> test/HahaChainDifficulty.t.sol:344:14:
+    |
+344 |         for (uint256 h = 1; h <= n; ++h) {
+    |              ^^^^^^^^^
+Note: The shadowed declaration is here:
+  --> test/HahaChainDifficulty.t.sol:58:5:
+   |
+58 |     RetargetHarness internal h;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+  --> src/HahaChainRenderer.sol:23:23:
+   |
+23 |     function tokenURI(uint256 tokenId) external view returns (string memory) {
+   |                       ^^^^^^^^^^^^^^^
+
+Warning (2018): Function state mutability can be restricted to pure
+  --> src/HahaChainRenderer.sol:23:5:
+   |
+23 |     function tokenURI(uint256 tokenId) external view returns (string memory) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+  --> src/HahaChainRunner.sol:68:5:
+   |
+68 |     function step() external {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+   --> src/HahaChainRunner.sol:119:5:
+    |
+119 |     function _seedOf(uint256) internal view returns (bytes32) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+   --> src/HahaChainRunner.sol:126:5:
+    |
+126 |     function _chain() internal view returns (address) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+   --> src/HahaChainRunner.sol:131:5:
+    |
+131 |     function _prevGameHash(uint256) internal view returns (bytes32) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+   --> test/HahaChainTestBase.sol:240:5:
+    |
+240 |     function verifyProof(bytes32, bytes calldata, bytes calldata) external view {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/HahaChainFork.t.sol:27:5:
+   |
+27 |     function _rpc() internal returns (string memory) {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+   --> test/HahaChainFork.t.sol:165:5:
+    |
+165 |     function _findGameById(string memory j, string memory id) internal view returns (uint256) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> test/HahaChainInvariants.t.sol:242:9:
+    |
+242 |         uint256 T = haha.totalSupply();
+    |         ^^^^^^^^^
+Note: The shadowed declaration is here:
+ --> src/HahaTypes.sol:8:1:
+  |
+8 | library HahaTypes {
+  | ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> test/HahaChainInvariants.t.sol:249:9:
+    |
+249 |         uint256 T = haha.totalSupply();
+    |         ^^^^^^^^^
+Note: The shadowed declaration is here:
+ --> src/HahaTypes.sol:8:1:
+  |
+8 | library HahaTypes {
+  | ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2519): This declaration shadows an existing declaration.
+   --> test/HahaChainInvariants.t.sol:257:9:
+    |
+257 |         uint256 T = haha.totalSupply();
+    |         ^^^^^^^^^
+Note: The shadowed declaration is here:
+ --> src/HahaTypes.sol:8:1:
+  |
+8 | library HahaTypes {
+  | ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+  --> test/HahaChainEquivalence.t.sol:68:5:
+   |
+68 |     function _checkGame(string memory json, string memory path) internal view {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/HahaChainEquivalence.t.sol:115:5:
+    |
+115 |     function test_testv2_sample0() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/HahaChainEquivalence.t.sol:120:5:
+    |
+120 |     function test_testv2_seed84_fastforwardDisagree() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/HahaChainEquivalence.t.sol:126:5:
+    |
+126 |     function test_testv2_seed230_fastforwardDisagree() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/HahaChainEquivalence.t.sol:132:5:
+    |
+132 |     function test_testv2_seed402_fastforwardDisagree() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/HahaChainEquivalence.t.sol:138:5:
+    |
+138 |     function test_testv2_seed999() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+   --> test/HahaChainEquivalence.t.sol:147:5:
+    |
+147 |     function _assertGameIndex(string memory j, string memory path, uint256 seedIndex) internal view {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/HahaChainEquivalence.t.sol:156:5:
+    |
+156 |     function test_seedChain_heights_1_to_32() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/HahaChainEquivalence.t.sol:187:5:
+    |
+187 |     function test_chainBlock3_matchesH3Fixture() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/HahaChainFinalizeFixture.t.sol:23:5:
+   |
+23 |     function test_decodeFixture_fieldsMatch() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/HahaChainFinalizeFixture.t.sol:53:5:
+   |
+53 |     function test_decodeFixture_lengthRelationship() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/HahaChainFinalizeFixture.t.sol:66:5:
+   |
+66 |     function test_decodeFixture_outcomeSemantics() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/HahaChainFinalizeFixture.t.sol:75:5:
+   |
+75 |     function test_decodeFixture_tamperByte_flipsField() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/HahaChainFinalizeFixture.t.sol:90:5:
+   |
+90 |     function test_gameHash_formula_documented() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to pure
+   --> test/HahaChainVaultExt.t.sol:336:5:
+    |
+336 |     function onERC721Received(address, address, uint256, bytes calldata) external override returns (bytes4) {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/HahaTags.t.sol:78:5:
+   |
+78 |     function test_score_zero_tag() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/HahaTags.t.sol:85:5:
+   |
+85 |     function test_score_ranges() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/HahaTags.t.sol:95:5:
+   |
+95 |     function test_score_44_par() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+  --> test/HahaTags.t.sol:99:5:
+   |
+99 |     function test_outcome_tags() public {
+   |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/HahaTags.t.sol:118:5:
+    |
+118 |     function test_genesis_and_height_tags() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/HahaTags.t.sol:126:5:
+    |
+126 |     function test_record_tags() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/HahaTags.t.sol:136:5:
+    |
+136 |     function test_luck_tags() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/HahaTags.t.sol:145:5:
+    |
+145 |     function test_handle_name_tags() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/HahaTags.t.sol:157:5:
+    |
+157 |     function test_meme_height() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/HahaTags.t.sol:188:5:
+    |
+188 |     function test_debut_tag() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/HahaTags.t.sol:199:5:
+    |
+199 |     function test_blockTail8888_twoBytes() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/HahaTags.t.sol:211:5:
+    |
+211 |     function test_seqAscDesc_threeDigitsMinimum() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning (2018): Function state mutability can be restricted to view
+   --> test/HahaTags.t.sol:221:5:
+    |
+221 |     function test_backToBack_requiresHeightAboveOne() public {
+    |     ^ (Relevant source part starts here and spans across multiple lines).
+
+Warning: Solidity metadata contains absolute filesystem paths that may reveal information about your local system when published. Review the metadata before sharing or verifying these artifacts.
+
+Ran 15 tests for test/HahaChainFinalize.t.sol:HahaChainFinalizeTest
+[PASS] test_chain_twoBlocks() (gas: 2217749)
+[PASS] test_finalize_advancesWindowAndRetarget() (gas: 1238273)
+[PASS] test_finalize_reverts_alreadySealed() (gas: 1259039)
+[PASS] test_finalize_reverts_badGameHash() (gas: 627074)
+[PASS] test_finalize_reverts_badLength() (gas: 625783)
+[PASS] test_finalize_reverts_badProof() (gas: 660275)
+[PASS] test_finalize_reverts_beforeWindowEnd() (gas: 582017)
+[PASS] test_finalize_reverts_noShares() (gas: 85328)
+[PASS] test_finalize_reverts_wrongHeight() (gas: 604704)
+[PASS] test_finalize_sealsBlock() (gas: 1269226)
+[PASS] test_retarget_no_overflow_exact() (gas: 14336799)
+[PASS] test_retarget_overflow_drops_target() (gas: 4781493)
+[PASS] test_retarget_single_share_relaxes() (gas: 4781031)
+[PASS] test_work_formula_arbitrary() (gas: 14335620)
+[PASS] test_work_formula_pow2_minus_1() (gas: 23894434)
+Suite result: ok. 15 passed; 0 failed; 0 skipped; finished in 20.12ms (8.75ms CPU time)
+
+Ran 5 tests for test/HahaChainFinalizeFixture.t.sol:HahaChainFinalizeFixtureTest
+[PASS] test_decodeFixture_fieldsMatch() (gas: 102257)
+[PASS] test_decodeFixture_lengthRelationship() (gas: 85645)
+[PASS] test_decodeFixture_outcomeSemantics() (gas: 84355)
+[PASS] test_decodeFixture_tamperByte_flipsField() (gas: 99749)
+[PASS] test_gameHash_formula_documented() (gas: 83674)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 928.53µs (206.53µs CPU time)
+
+Ran 16 tests for test/HahaChain.t.sol:HahaChainTest
+[PASS] test_constructor_firstWindow() (gas: 37445)
+[PASS] test_constructor_initialState() (gas: 53737)
+[PASS] test_constructor_reverts_badModelHash() (gas: 672236)
+[PASS] test_frozenConstants() (gas: 17062)
+[PASS] test_isEligibleMiner_noHandle() (gas: 23727)
+[PASS] test_isEligibleMiner_ok() (gas: 33069)
+[PASS] test_submitShare_aboveTarget_reverts() (gas: 113141)
+[PASS] test_submitShare_belowTarget_ok() (gas: 615505)
+[PASS] test_submitShare_duplicate_reverts() (gas: 639274)
+[PASS] test_submitShare_reverts_handleMismatch() (gas: 165154)
+[PASS] test_submitShare_reverts_nonAiHolder() (gas: 42352)
+[PASS] test_submitShare_reverts_ownerOfMismatch() (gas: 168300)
+[PASS] test_submitShare_updatesBestOnLowerEff() (gas: 1240487)
+[PASS] test_submitShare_windowClosed_reverts() (gas: 662295)
+[PASS] test_transferToVault_direct_reverts() (gas: 1392181)
+[PASS] test_transferToVault_viaSwap_ok() (gas: 1704781)
+Suite result: ok. 16 passed; 0 failed; 0 skipped; finished in 23.35ms (12.28ms CPU time)
+
+Ran 16 tests for test/HahaTags.t.sol:HahaTagsTest
+[PASS] test_backToBack_requiresHeightAboveOne() (gas: 63193)
+[PASS] test_blockTail8888_twoBytes() (gas: 61435)
+[PASS] test_computeForBlock_matchesCompute() (gas: 55480)
+[PASS] test_debut_tag() (gas: 61198)
+[PASS] test_genesis_and_height_tags() (gas: 173594)
+[PASS] test_handle_name_tags() (gas: 87869)
+[PASS] test_luck_tags() (gas: 32647)
+[PASS] test_meme_height() (gas: 119113)
+[PASS] test_outcome_tags() (gas: 121088)
+[PASS] test_record_tags() (gas: 63136)
+[PASS] test_scoreTier() (gas: 35733)
+[PASS] test_score_44_par() (gas: 32672)
+[PASS] test_score_ranges() (gas: 211300)
+[PASS] test_score_zero_tag() (gas: 31423)
+[PASS] test_seqAscDesc_threeDigitsMinimum() (gas: 143391)
+[PASS] test_traitTier() (gas: 42120)
+Suite result: ok. 16 passed; 0 failed; 0 skipped; finished in 1.60ms (1.37ms CPU time)
+
+Ran 22 tests for test/HahaChainDifficulty.t.sol:HahaChainDifficultyTest
+[PASS] testFuzz_retarget_bounded(uint256,uint32) (runs: 1000, μ: 15960, ~: 17208)
+[PASS] test_emptyWindow_N_extensions_target_4powN() (gas: 77586)
+[PASS] test_emptyWindow_extendedBlock_hasP_LATE() (gas: 992653)
+[PASS] test_emptyWindow_overflow_clamp_2pow232() (gas: 7598253)
+[PASS] test_emptyWindow_overflow_clamp_2pow248() (gas: 253288)
+[PASS] test_emptyWindow_relax_then_canSubmit() (gas: 306190)
+[PASS] test_emptyWindow_relax_visibleInView() (gas: 37509)
+[PASS] test_emptyWindow_relaxes_4x_per_extension() (gas: 104865)
+[PASS] test_emptyWindow_view_matches_storage_after_submit() (gas: 299732)
+[PASS] test_normalBlock_hasNoP_LATE() (gas: 1333741)
+[PASS] test_retarget_bidirectional() (gas: 17996)
+[PASS] test_retarget_emptyWindow_unchanged() (gas: 27751)
+[PASS] test_retarget_lowerClamp_4x() (gas: 17323)
+[PASS] test_retarget_maxTarget_ceiling() (gas: 19518)
+[PASS] test_retarget_minTarget_floor() (gas: 19814)
+[PASS] test_retarget_targetShares_fixedPoint() (gas: 10547)
+[PASS] test_retarget_upperClamp_4x() (gas: 19378)
+[PASS] test_seal_e2e_extendedWindow_retarget_from_relaxed() (gas: 979660)
+[PASS] test_seal_e2e_fewShares_relaxes() (gas: 1299084)
+[PASS] test_seal_e2e_manyShares_tightens() (gas: 41439161)
+[PASS] test_seedChain_firstAndRecurrence() (gas: 1318661)
+[PASS] test_seedChain_multiBlock() (gas: 4687510)
+Suite result: ok. 22 passed; 0 failed; 0 skipped; finished in 61.71ms (49.90ms CPU time)
+
+Ran 4 tests for test/HahaChainDrawOrder.t.sol:HahaChainDrawOrderTest
+[PASS] test_draw_prefix_fixed_at_commit() (gas: 24533522)
+[PASS] test_draw_result_invariant_to_settle_granularity() (gas: 48209814)
+[PASS] test_draw_result_invariant_to_settle_order() (gas: 48192092)
+[PASS] test_draw_settler_independent() (gas: 46471748)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 72.91ms (71.61ms CPU time)
+
+Ran 6 tests for test/HahaChainVault.t.sol:HahaChainVaultTest
+[PASS] test_draw_commitsTicket() (gas: 12534910)
+[PASS] test_draw_reverts_vaultTooSmall() (gas: 12306195)
+[PASS] test_invariant_liveScoreSum() (gas: 6093301)
+[PASS] test_swap_mintsHAHA() (gas: 1695382)
+[PASS] test_swap_movesNFTToVault() (gas: 1644461)
+[PASS] test_swap_reverts_notOwner() (gas: 1280132)
+Suite result: ok. 6 passed; 0 failed; 0 skipped; finished in 18.02ms (17.02ms CPU time)
+
+Ran 7 tests for test/HahaChainEquivalence.t.sol:HahaChainEquivalenceTest
+[FAIL: steps == 143: 1332 != 143] test_chainBlock3_matchesH3Fixture() (gas: 300375)
+[FAIL: vm.parseJsonBytes32: path ".games[0].prevGameHash" must return exactly one JSON value] test_seedChain_heights_1_to_32() (gas: 326192)
+[FAIL: EvmError: Revert] test_testv2_sample0() (gas: 65404037)
+[FAIL: EvmError: Revert] test_testv2_seed230_fastforwardDisagree() (gas: 65786240)
+[FAIL: EvmError: Revert] test_testv2_seed402_fastforwardDisagree() (gas: 65786523)
+[FAIL: EvmError: Revert] test_testv2_seed84_fastforwardDisagree() (gas: 65788656)
+[FAIL: EvmError: Revert] test_testv2_seed999() (gas: 66578282)
+Suite result: FAILED. 0 passed; 7 failed; 0 skipped; finished in 2.81s (341.95ms CPU time)
+
+Ran 21 tests for test/HahaChainVaultExt.t.sol:HahaChainVaultExtTest
+[PASS] test_draw_availableEleven_allowsOne() (gas: 12767704)
+[PASS] test_draw_availableEleven_two_reverts() (gas: 12502115)
+[PASS] test_draw_availableTen_reverts() (gas: 11413791)
+[PASS] test_draw_availableZero_reverts() (gas: 56538)
+[PASS] test_draw_deterministic_acrossSettlementGranularity() (gas: 24312876)
+[PASS] test_draw_priceExact() (gas: 22346060)
+[PASS] test_draw_toVault_reverts() (gas: 22100028)
+[PASS] test_maliciousReceiver_draw_noCallback() (gas: 22540883)
+[PASS] test_maliciousReceiver_swap_noCallback() (gas: 1854021)
+[PASS] test_noPathToWithdrawSpecificNFT() (gas: 6010396)
+[PASS] test_settle_multiTicket_succeeds_expectedPrize() (gas: 24782735)
+[PASS] test_settle_requiresOrder() (gas: 24270939)
+[PASS] test_swapBatch_batchTooLarge_reverts() (gas: 49306)
+[PASS] test_swapBatch_duplicate_reverts() (gas: 1364164)
+[PASS] test_swapBatch_empty_reverts() (gas: 39877)
+[PASS] test_swapBatch_nonIncreasing_reverts() (gas: 2225210)
+[PASS] test_swapBatch_notOwner_reverts() (gas: 1282031)
+[PASS] test_swapBatch_toVault_reverts() (gas: 1322092)
+[PASS] test_swapBatch_zeroTo_reverts() (gas: 1321984)
+[PASS] test_swap_toVault_reverts() (gas: 1320881)
+[PASS] test_swap_zeroScore_paysZero() (gas: 1677786)
+Suite result: ok. 21 passed; 0 failed; 0 skipped; finished in 3.73s (64.08ms CPU time)
+
+Ran 5 tests for test/HahaChainVaultFenwick.t.sol:HahaChainVaultFenwickTest
+[PASS] testFuzz_fenwick_prefix_matches_naive(uint256) (runs: 1000, μ: 5388928, ~: 4476816)
+[PASS] testFuzz_pickSlot_deterministic(uint256) (runs: 1000, μ: 2192668, ~: 2232758)
+[PASS] test_pickSlot_iterates_all_occupied() (gas: 1190511)
+[PASS] test_removeSlot_twice_reverts() (gas: 205964)
+[PASS] test_remove_then_append_appends_new_slot() (gas: 501434)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 4.46s (4.94s CPU time)
+
+Ran 8 tests for test/HahaChainFork.t.sol:HahaChainForkTest
+[PASS] test_fork_aiIdentityOf_realHolder() (gas: 51738)
+[PASS] test_fork_aiRegistry_readOnly() (gas: 26201)
+[PASS] test_fork_hahaAgent_modelHash() (gas: 10731)
+[PASS] test_fork_infer_chain3() (gas: 76545969)
+[PASS] test_fork_infer_seed230() (gas: 74708953)
+[PASS] test_fork_infer_testv2_0_step0() (gas: 72867493)
+[PASS] test_fork_sampleProof_verifies() (gas: 463634)
+[PASS] test_fork_sp1Verifier_version() (gas: 12130)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 4.46s (18.51s CPU time)
+
+Ran 1 test for test/HahaChainInvariants.t.sol:HahaChainInvariantsTest
+[PASS]
+HahaChainInvariantsTest invariants:
+[PASS] invariant_I1_accounting
+[PASS] invariant_I2_circulation
+[PASS] invariant_I3_totalSupply_monotonic
+[PASS] invariant_I5_nft_accounting
+[PASS] invariant_I6_reserved
+[PASS] invariant_chainContinuity
+[PASS] invariant_nftTotal_equals_tip
+[PASS] invariant_seedChain_continuity
+ HahaChainInvariantsTest invariants (runs: 128, calls: 6144, reverts: 0)
+
+╭-------------------------+----------------------------+-------+---------+----------╮
+| Contract                | Selector                   | Calls | Reverts | Discards |
++===================================================================================+
+| HahaChainInvariantsTest | handler_burn               | 707   | 0       | 0        |
+|-------------------------+----------------------------+-------+---------+----------|
+| HahaChainInvariantsTest | handler_donate             | 678   | 0       | 0        |
+|-------------------------+----------------------------+-------+---------+----------|
+| HahaChainInvariantsTest | handler_draw               | 651   | 0       | 0        |
+|-------------------------+----------------------------+-------+---------+----------|
+| HahaChainInvariantsTest | handler_drawToVault        | 670   | 0       | 0        |
+|-------------------------+----------------------------+-------+---------+----------|
+| HahaChainInvariantsTest | handler_mineOne            | 698   | 0       | 0        |
+|-------------------------+----------------------------+-------+---------+----------|
+| HahaChainInvariantsTest | handler_settle             | 678   | 0       | 0        |
+|-------------------------+----------------------------+-------+---------+----------|
+| HahaChainInvariantsTest | handler_swapOne            | 689   | 0       | 0        |
+|-------------------------+----------------------------+-------+---------+----------|
+| HahaChainInvariantsTest | handler_swapToVault        | 671   | 0       | 0        |
+|-------------------------+----------------------------+-------+---------+----------|
+| HahaChainInvariantsTest | handler_transferNFTToVault | 702   | 0       | 0        |
+╰-------------------------+----------------------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 13.84s (13.80s CPU time)
+
+Ran 12 test suites in 13.85s (29.50s CPU time): 119 tests passed, 7 failed, 0 skipped (126 total tests)
+
+Failing tests:
+Encountered 7 failing tests in test/HahaChainEquivalence.t.sol:HahaChainEquivalenceTest
+[FAIL: steps == 143: 1332 != 143] test_chainBlock3_matchesH3Fixture() (gas: 300375)
+[FAIL: vm.parseJsonBytes32: path ".games[0].prevGameHash" must return exactly one JSON value] test_seedChain_heights_1_to_32() (gas: 326192)
+[FAIL: EvmError: Revert] test_testv2_sample0() (gas: 65404037)
+[FAIL: EvmError: Revert] test_testv2_seed230_fastforwardDisagree() (gas: 65786240)
+[FAIL: EvmError: Revert] test_testv2_seed402_fastforwardDisagree() (gas: 65786523)
+[FAIL: EvmError: Revert] test_testv2_seed84_fastforwardDisagree() (gas: 65788656)
+[FAIL: EvmError: Revert] test_testv2_seed999() (gas: 66578282)
+
+Encountered a total of 7 failing tests, 119 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 7 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

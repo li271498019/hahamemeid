@@ -1,0 +1,20 @@
+   Compiling sp1-core-executor-runner v6.1.0
+   Compiling sp1-prover-types v6.1.0
+   Compiling sp1-recursion-gnark-ffi v6.1.0
+   Compiling async-scoped v0.9.0
+   Compiling symlink v0.1.0
+   Compiling sp1-build v6.1.0
+   Compiling reqwest v0.12.28
+   Compiling lru v0.12.5
+   Compiling tracing-appender v0.2.5
+   Compiling sp1-core-machine v6.1.0
+   Compiling hahachain-script v0.1.0 (/workspace/haha-chain/prover/script)
+   Compiling sp1-recursion-compiler v6.1.0
+   Compiling sp1-recursion-circuit v6.1.0
+   Compiling sp1-prover v6.1.0
+   Compiling sp1-sdk v6.1.0
+warning: hahachain-script@0.1.0: rustc +succinct --version: "rustc 1.93.0-dev\n"
+warning: hahachain-script@0.1.0: hahachain-program built at 2026-12-05 09:51:26
+    Finished `release` profile [optimized] target(s) in 1m 07s
+warning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`

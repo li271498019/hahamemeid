@@ -1,0 +1,39 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["../../lib"]
+solc_version = "0.8.28"
+optimizer = true
+optimizer_runs = 200
+# via-ir 与主工程一致（见 hahameme/foundry.toml 的说明）。
+via_ir = true
+evm_version = "cancun"
+remappings = [
+    "@openzeppelin/contracts/=../../lib/openzeppelin-contracts/contracts/",
+    "forge-std/=../../lib/forge-std/src/",
+]
+fs_permissions = [
+    { access = "read", path = "./" },
+    { access = "read", path = "../prover/fixtures/" },
+]
+# 注意：不设置全局 code_size_limit（会作用于所有合约+测试，把 initcode 上限也压到 40,960，
+# 导致 forge test 在 setUp/constructor 阶段 CreateContractSizeLimit 失败）。
+# HahaChain 运行时字节码在 CI 里单独检查（当前 v1.2 约 18.8 KB，门槛仍是 20,480 B）。
+# 若以后超过 20,480 B，约定上限是 23,500 B（其余合约仍是 EIP-170 的 24,576 B）。不要设全局 code_size_limit。
+
+[profile.ci]
+fuzz = { runs = 5000 }
+invariant = { runs = 256, depth = 64 }
+
+[fuzz]
+runs = 1000
+
+[invariant]
+runs = 128
+depth = 48
+fail_on_revert = false
+
+[rpc_endpoints]
+bsc = "${BSC_RPC_URL}"

@@ -1,0 +1,17 @@
+{
+  "literal1000": {
+    "compared": 1000,
+    "mismatches": []
+  },
+  "n": 1000,
+  "native_seconds": 1.7155141280000001,
+  "py_ref": {
+    "compared": 1000,
+    "mismatches": []
+  },
+  "tagfacts1000": {
+    "compared": 1000,
+    "mismatches": []
+  },
+  "total_steps": 1100730
+}

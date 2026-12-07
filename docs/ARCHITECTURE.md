@@ -1,5 +1,7 @@
 # haha.meme · 架构 / Architecture
 
+> 状态（2026-12-07）：下面的目录树是身份协议那一部分。本仓库的线上站源码在 `web/site/`（不是 `website/`）。HahaAgent v6 的训练在 `HahaAgent/`，模型合约在 `src/hahachain/HahaAgent.sol`。Haha AI 的训练在 `haha-ai/`。HahaChain 协议 v1.2 在 `hahachain/`，没有部署，`DEFAULT_SOURCE` 仍是 `"sim"`。skill 全文是 `web/site/skill.md`（v25），`docs/skill.md` 是同一份。
+
 > 本文档为中英双语。中文在前，英文在后。
 > This document is bilingual. Chinese first, English second.
 

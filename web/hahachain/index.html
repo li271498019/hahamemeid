@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="color-scheme" content="dark">
+<title>HahaChain · 链浏览器</title>
+<meta name="description" content="HahaChain 配套页：mempool 式出块条、金色像素狗现场 4 步/秒、浏览器内确定性重放验真。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0a0c'/%3E%3Crect x='3' y='4' width='10' height='7' fill='%23f4b928'/%3E%3Crect x='5' y='6' width='2' height='2' fill='%2317131c'/%3E%3Crect x='9' y='6' width='2' height='2' fill='%2317131c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/hahachain.css">
+</head>
+<body>
+<div class="boot" id="boot">
+  <p class="kicker">HAHA CHAIN</p>
+  <h1>HahaChain</h1>
+  <p id="boot-msg">正在加载 HahaChainModel 的 int8 权重…</p>
+</div>
+<header class="topbar">
+  <a class="brand" href="#explorer">
+    <canvas id="mark" width="36" height="36" aria-hidden="true"></canvas>
+    <span><b>HAHA CHAIN</b><span id="brand-sub">HahaChainModel · 147→64→32→4</span></span>
+  </a>
+  <nav class="tabs" aria-label="HahaChain">
+    <button type="button" data-tab="explorer"><span data-i18n="tab.explorer">链浏览器</span><small>Explorer</small></button>
+    <button type="button" data-tab="block"><span data-i18n="tab.block">区块详情</span><small>Replay</small></button>
+    <button type="button" data-tab="mint"><span data-i18n="tab.mint">铸造</span><small>.ai Mint</small></button>
+    <button type="button" data-tab="leaderboard"><span data-i18n="tab.board">排行榜</span><small>Board</small></button>
+    <button type="button" data-tab="protocol"><span data-i18n="tab.proto">模型与接口</span><small>Protocol</small></button>
+  </nav>
+  <div class="top-right">
+    <div class="status-pill" id="status-pill"><i></i><span id="status-text">DEMO</span></div>
+    <button type="button" class="lang" id="lang-switch">EN</button>
+    <a class="lang" href="https://haha.meme/" style="text-decoration:none">haha.meme</a>
+  </div>
+</header>
+<main id="app" hidden>
+  <div class="page">
+    <p class="lede" data-i18n="lede"></p>
+    <section id="view-explorer"></section>
+    <section id="view-block" hidden></section>
+    <section id="view-mint" hidden></section>
+    <section id="view-leaderboard" hidden></section>
+    <section id="view-protocol" hidden></section>
+    <p class="foot" data-i18n="foot"></p>
+  </div>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

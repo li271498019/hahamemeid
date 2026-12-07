@@ -1,0 +1,48 @@
+--- p184/hahachain/contracts/test/HahaChainInvariants.t.sol	2026-12-05 19:28:03.343542968 +0800
++++ p184x/hahachain/contracts/test/HahaChainInvariants.t.sol	2026-12-05 19:32:26.901413798 +0800
+@@ -47,13 +47,20 @@
+         for (uint256 i = 1; i < _minerCount; ++i) {
+             _miners[i] = _registerMiner2(string.concat("miner", vm.toString(i)));
+         }
+-        // handler_* 函数会被 invariant fuzzer 自动纳入调用序列，无需 target 配置。
++        targetContract(address(this));
++        bytes4[] memory sels = new bytes4[](6);
++        sels[0] = this.handler_mineOne.selector; sels[1] = this.handler_swapOne.selector;
++        sels[2] = this.handler_draw.selector; sels[3] = this.handler_settle.selector;
++        sels[4] = this.handler_donate.selector; sels[5] = this.handler_burn.selector;
++        targetSelector(FuzzSelector({addr: address(this), selectors: sels}));
+     }
+ 
+     // ================= Handlers =================
+ 
+     /// @dev 完整挖一块：找到 winning nonce、提交 share、滚过窗口、finalize。
+     ///      复用 test base 已验证的 _rollPastWindow（相对 roll），避免手写 roll 出错。
++    uint256 public cMine; uint256 public cSwap; uint256 public cDraw; uint256 public cSettle;
++    function afterInvariant() public { emit log_named_uint('mined',cMine); emit log_named_uint('swapped',cSwap); emit log_named_uint('draws',cDraw); emit log_named_uint('tip',chain.tip()); }
+     function handler_mineOne(uint256 minerIdx) public {
+         address m = _miners[minerIdx % _minerCount];
+         (uint256 height, bytes32 prev,, uint256 target) = _windowFull();
+@@ -66,6 +73,7 @@
+         // submitShare 不改变 height（未封块），窗口高度仍是 height。
+         HahaDecode.PublicValues memory pv = _validPv(height);
+         chain.finalize(height, abi.encode(pv), hex"deadbeef");
++        cMine++;
+     }
+ 
+     /// @dev 矿工 swap 一枚已封块的 NFT 进金库（成功才更新 ghost）。
+@@ -97,6 +105,7 @@
+             minted = payout - V_before;
+             fromBalance = V_before;
+         }
++        cSwap++;
+         ghostS_all += score;
+         ghostB += fromBalance;
+         ghostMn += minted;
+@@ -121,6 +130,7 @@
+         haha.approve(address(vault), type(uint256).max);
+         vm.prank(m);
+         vault.draw(n, m);
++        cDraw++;
+         ghostD += n;
+     }
+ 

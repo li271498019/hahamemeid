@@ -1,0 +1,21 @@
+{
+ "verifier": "0xb69f2584CBcFf99a58C4e7002E8b89Af54a6f4e2",
+ "VERSION": "v6.1.0",
+ "VERIFIER_HASH": "0x4388a21c687fdd5f218d7e3d13190cac4c5355818d3605fd5fb811df468ee696",
+ "proof_prefix": "0x4388a21c",
+ "valid_call": {
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": "0x"
+ },
+ "estimateGas": 265277,
+ "tampered_call": {
+  "jsonrpc": "2.0",
+  "id": 1,
+  "error": {
+   "code": 3,
+   "message": "execution reverted: 0x7fcdd1f4",
+   "data": "0x7fcdd1f4"
+  }
+ }
+}

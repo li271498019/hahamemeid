@@ -1,0 +1,7 @@
+nproc=8
+CPU(s):                                  8
+Model name:                              Intel(R) Xeon(R) Processor
+Thread(s) per core:                      1
+avx512 avx512bw avx512cd avx512dq avx512f avx512ifma avx512vbmi avx512vl 
+               total        used        free      shared  buff/cache   available
+Mem:              15           2          11           0           1          13

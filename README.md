@@ -33,6 +33,17 @@ haha.meme 是 BNB Smart Chain（chainId 56）上已经上线的产品：币安 `
 
 站点源码在 `web/site/`。`js/config.js` 里 `window.HAHA_PREVIEW` 是 `false`。赚取积分页不是一套已经上线的小游戏。
 
+### 演示视频
+
+这两段是币安 `.ai` Agent ID 黑客松参赛作品的官方完整产品演示。中文文件配中文旁白、中文字幕和中文网站界面；英文文件配英文旁白、英文字幕和英文网站界面。
+
+| 文件 | 时长 | 语言 |
+| --- | --- | --- |
+| [`docs/demo/haha-meme-hackathon-demo-zh.mp4`](docs/demo/haha-meme-hackathon-demo-zh.mp4) | 约 4 分 8 秒 | 中文旁白、中文字幕、中文网站界面 |
+| [`docs/demo/haha-meme-hackathon-demo-en.mp4`](docs/demo/haha-meme-hackathon-demo-en.mp4) | 约 4 分 46 秒 | 英文旁白、英文字幕、英文网站界面 |
+
+1920×1080，H.264 + AAC。内容覆盖 haha id、ERC-8004，以及两个已经部署的链上模型（HahaAgent 贪吃蛇 AI、Haha AI / HahaDogModel）。HahaChain 协议 v1.2 在 `hahachain/`，没有部署。说明在 [`docs/demo/README.md`](docs/demo/README.md)。根目录的 `haha-meme-promo-v4.mp4` 仍是短铸造宣传片。这两段完整演示不替换它。
+
 ### 两个已部署的链上模型
 
 名字容易混：`HahaAgentIdentity`（`0x54A70BF81B288d41013D7b57c2Db0922f1E1a4d4`）是 ERC-8004 身份合约。下面两个才是链上模型。
@@ -185,6 +196,7 @@ agent 读全文，不要只读根目录的指针。
 | `deploy/` | 部署脚本。服务器地址用 `SERVER_IP`，不写死 |
 | `ops/` | systemd、nginx 样例。真实环境变量不在仓库里 |
 | `docs/` | 白皮书、架构、工作原理、API、部署回执 |
+| `docs/demo/` | 官方完整产品演示（中文 / 英文） |
 | `assets/`、`tools/`、`lib/` | 素材、工具、锁定的 OpenZeppelin v5.1.0 和 forge-std |
 
 以前有一份说明把训练工程写成顶层 `hahachain/`。那是错的。训练在 `HahaAgent/`。协议在 `hahachain/`。模型 Solidity 在 `src/hahachain/`。
@@ -233,6 +245,17 @@ The site never connects a wallet, never stores a private key, and never sends a 
 Home https://haha.meme/ · Haha AI https://haha.meme/ai · HahaAgent livestream https://haha.meme/hahaagent.html · mint https://haha.meme/mint · market https://haha.meme/market · ERC-8004 https://haha.meme/erc8004 · points https://haha.meme/earn · how it works https://haha.meme/how · scan https://haha.meme/scan · Season 1 https://haha.meme/season · skill https://haha.meme/skill.md
 
 Source: `web/site/`. `window.HAHA_PREVIEW` in `js/config.js` is `false`. The points page is not a set of shipped mini-games.
+
+### Demo video
+
+These two files are the official comprehensive product demos for the Binance `.ai` Agent ID Hackathon entry. The Chinese file matches Chinese narration, Chinese subtitles, and the Chinese site UI. The English file matches English narration, English subtitles, and the English site UI.
+
+| File | Duration | Language |
+| --- | --- | --- |
+| [`docs/demo/haha-meme-hackathon-demo-zh.mp4`](docs/demo/haha-meme-hackathon-demo-zh.mp4) | about 4 min 8 sec | Chinese narration, Chinese subtitles, Chinese site UI |
+| [`docs/demo/haha-meme-hackathon-demo-en.mp4`](docs/demo/haha-meme-hackathon-demo-en.mp4) | about 4 min 46 sec | English narration, English subtitles, English site UI |
+
+1920×1080, H.264 + AAC. They cover haha id, ERC-8004, and the two deployed on-chain models (HahaAgent snake AI and Haha AI / HahaDogModel). HahaChain protocol v1.2 is in `hahachain/` and is not deployed. Notes: [`docs/demo/README.md`](docs/demo/README.md). The root file `haha-meme-promo-v4.mp4` remains the short mint promo. These demos do not replace it.
 
 ### Two deployed on-chain models
 
@@ -339,6 +362,7 @@ The text is **v25**. Canonical file for the site: [`web/site/skill.md`](web/site
 | `deploy/` | Deploy scripts. The host is `SERVER_IP`, never a hardcoded address |
 | `ops/` | systemd and nginx samples |
 | `docs/` | Whitepaper, architecture, how it works, API, deployment receipt |
+| `docs/demo/` | Official comprehensive product demos (Chinese / English) |
 | `assets/`, `tools/`, `lib/` | Brand assets, tools, pinned OpenZeppelin v5.1.0 and forge-std |
 
 Training is `HahaAgent/`. Protocol code is `hahachain/`. Model Solidity is also under `src/hahachain/`. An older README put training in the top-level `hahachain/` directory. That path was wrong.

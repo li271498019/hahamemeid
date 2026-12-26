@@ -184,3 +184,26 @@
   else paintSession();
   fillSkillUrls();
 })();
+
+/* 活动下拉导航开关 (2026-12-26) */
+(function () {
+  document.querySelectorAll('.nav-drop').forEach(function (drop) {
+    var btn = drop.querySelector('.nav-drop-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = drop.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    drop.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { drop.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+    });
+  });
+  document.addEventListener('click', function () {
+    document.querySelectorAll('.nav-drop.open').forEach(function (drop) {
+      drop.classList.remove('open');
+      var btn = drop.querySelector('.nav-drop-btn');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();

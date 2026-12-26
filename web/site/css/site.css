@@ -585,3 +585,15 @@ p[data-i18n="erc.verifiedLoading"] {
   p[data-i18n="erc.verifiedLoading"] { animation: none !important; }
   a.card:hover, .btn:active, .login button:active { transform: none; }
 }
+
+/* 活动下拉导航 (2026-12-26) */
+.nav-drop { position: relative; display: inline-flex; }
+.nav-drop-btn { padding: 7px 11px; border: 0; border-radius: 999px; background: transparent; color: var(--text); font-size: 14px; font-weight: 650; font-family: inherit; white-space: nowrap; cursor: pointer; }
+.nav-drop-btn:hover { background: rgba(255,255,255,0.06); }
+.nav-drop-btn.is-current { background: var(--gold); color: var(--ink); }
+.nav-drop-btn img { width: 16px; height: 16px; vertical-align: -3px; margin-left: 4px; }
+.nav-drop-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.nav-drop-menu { display: none; position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; min-width: 190px; padding: 6px; background: #111; border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; box-shadow: 0 14px 36px rgba(0,0,0,0.55); }
+.nav-drop-menu a { display: block; border-radius: 9px; }
+.nav-drop:hover .nav-drop-menu, .nav-drop:focus-within .nav-drop-menu, .nav-drop.open .nav-drop-menu { display: block; }
+@media (max-width: 640px) { .nav-drop-btn { padding: 6px 8px; font-size: 13px; } }
